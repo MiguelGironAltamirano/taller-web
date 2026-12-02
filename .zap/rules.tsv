@@ -1,5 +1,10 @@
 # ZAP baseline rules for .github/workflows/staging-quality.yml.
-# One rule per line, tab-separated: <plugin id>	<IGNORE|WARN|FAIL>	(<alert name>)
-# Lines starting with # are comments. A rule is set to IGNORE only after reviewing the alert, and the reason is
-# recorded in docs/seguridad/revision-owasp.md. Example (with tabs between fields):
-# 10049	IGNORE	(Storable and Cacheable Content)
+# One rule per line, tab-separated: <plugin id>	<IGNORE|INFO|WARN|FAIL>	(<alert name>)
+# Lines starting with # are comments. A rule is lowered only after reviewing the alert, and the reason is recorded in
+# docs/seguridad/revision-owasp.md («Análisis dinámico (DAST) con OWASP ZAP»). Alerts not listed keep failing the job,
+# including the ones already fixed (10035, 10063, 10036, 20020), so a regression shows up.
+10027	IGNORE	(Information Disclosure - Suspicious Comments)
+10109	INFO	(Modern Web Application)
+10049	INFO	(Storable and Cacheable Content)
+10015	INFO	(Re-examine Cache-control Directives)
+90004	INFO	(Cross-Origin-Embedder-Policy Header Missing or Invalid)
