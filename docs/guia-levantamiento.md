@@ -114,6 +114,8 @@ bash infra/smoke.sh
 | `FRONTEND_PORT` | Puerto publicado por nginx (por defecto `8089`) |
 | `SMOKE_KEEP_STACK=1` | Deja el stack en ejecución al terminar con éxito, por ejemplo para las pruebas E2E. Elimínalo después con `docker compose -p <proyecto> -f infra/docker-compose.yml down -v` |
 | `SMOKE_SKIP_BUILD=1` | Reutiliza las imágenes ya construidas |
+| `SMOKE_BASE_URL` | Prueba un despliegue que ya está en línea (por ejemplo staging) en lugar de levantar Compose |
+| `SMOKE_EMAIL` y `SMOKE_PASSWORD` | Cuenta con la que inicia sesión; se definen las dos o ninguna. Sin ellas usa `estudiante@unmsm.edu.pe` y comprueba sus datos de demostración. Con una cuenta propia, como la dedicada de staging, solo comprueba el formato de las respuestas, porque una cuenta nueva no tiene solicitudes ni notificaciones. La contraseña nunca se imprime |
 
 Detener el stack:
 
