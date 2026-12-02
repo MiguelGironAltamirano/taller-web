@@ -114,6 +114,8 @@ jobs:
       # `railway up` uploads the code from this runner, so Railway has no Git commit to inject as
       # RAILWAY_GIT_COMMIT_SHA. The backend reads the SHA from APP_COMMIT instead (GET /system/info).
       # --skip-deploys avoids an extra redeploy: the `railway up` below already picks the variable up.
+      - name: Note when the deployment starts
+        run: echo "DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Publish the commit SHA to the backend
         if: matrix.service == 'backend'
         run: railway variables --service "$SERVICE" --set "APP_COMMIT=$GITHUB_SHA" --skip-deploys
@@ -141,3 +143,21 @@ jobs:
           if [ "$SERVICE" = backend ]; then path=/api/v1/system/info; fi
           curl -fsS -o /dev/null --retry 6 --retry-delay 10 --retry-all-errors "$APP_URL$path"
           echo "$APP_URL$path responds"
+      # The API reports the commit it runs (APP_COMMIT, see above): proves the new version is the one serving
+      # traffic, not the previous one. The elapsed time is the deployment time indicator of the automation plan.
+      - name: Verify the public API serves this commit
+        if: matrix.service == 'backend'
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          for _ in $(seq 1 24); do
+            served=$(curl -fsS "$APP_URL/api/v1/system/info" | jq -r '.commit // "none"' || true)
+            if [ "$served" = "$GITHUB_SHA" ]; then
+              echo "Deployed $GITHUB_SHA in $(( $(date +%s) - DEPLOY_STARTED )) s (upload to serving)"
+              exit 0
+            fi
+            echo "serving commit: ${served:-unreachable}"
+            sleep 10
+          done
+          echo "The public API does not serve $GITHUB_SHA after 4 minutes"
+          exit 1
