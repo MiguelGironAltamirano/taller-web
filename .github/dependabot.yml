@@ -1,4 +1,4 @@
-# Dependabot reads this file from the default branch (main): changes take effect after the next release.
+# Dependabot reads this file from the default branch (dev): changes take effect as soon as they are merged.
 # Its pull requests target dev, like every other change (main only receives releases from dev).
 #
 # Policy: version updates run monthly and only for major versions, grouped into one pull request per ecosystem
