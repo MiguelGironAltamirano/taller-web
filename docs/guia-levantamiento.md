@@ -61,6 +61,8 @@ Edita `infra/.env` (no se versiona). Variables principales:
 | `FRONTEND_PORT` | Puerto de la aplicación (por defecto `8088`) |
 | `APP_JWT_SECRET` | Secreto con el que se firman los tokens. Mínimo 32 caracteres y distinto en cada entorno. Nunca lo subas al repositorio |
 | `APP_FLYWAY_LOCATIONS` | Ubicaciones de migraciones de Flyway |
+| `APP_BOOTSTRAP_ADMIN_EMAIL` | Correo `@unmsm.edu.pe` del primer administrador. Solo para el primer arranque de producción sin seeds: se crea si no existe ningún administrador. Déjalo vacío en el resto de entornos |
+| `APP_BOOTSTRAP_ADMIN_PASSWORD` | Contraseña inicial de ese administrador (8 a 72 caracteres, con letras y números). Cámbiala desde la aplicación y elimina ambas variables después del primer arranque |
 | `APP_EVIDENCES_STORAGE_PATH` | Ruta para almacenar las evidencias adjuntas (por defecto `/app/evidences` en Docker o `./evidences` en local) |
 | `APP_WORKFLOW_AUTO_CLOSE_ENABLED` | Activa el cierre automático de solicitudes resueltas sin confirmación (por defecto `true`). El plazo en horas se configura desde la pantalla de administración |
 | `APP_WORKFLOW_AUTO_CLOSE_INTERVAL` | Cada cuánto se revisan las solicitudes por cerrar, en formato ISO-8601 (por defecto `PT15M`, 15 minutos) |
