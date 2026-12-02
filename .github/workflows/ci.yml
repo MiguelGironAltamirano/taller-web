@@ -111,6 +111,12 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install the Railway CLI
         run: npm install --global @railway/cli@5.75.0
+      # `railway up` uploads the code from this runner, so Railway has no Git commit to inject as
+      # RAILWAY_GIT_COMMIT_SHA. The backend reads the SHA from APP_COMMIT instead (GET /system/info).
+      # --skip-deploys avoids an extra redeploy: the `railway up` below already picks the variable up.
+      - name: Publish the commit SHA to the backend
+        if: matrix.service == 'backend'
+        run: railway variables --service "$SERVICE" --set "APP_COMMIT=$GITHUB_SHA" --skip-deploys
       - name: Upload and build
         run: railway up --ci --service "$SERVICE" --message "CI ${GITHUB_SHA::7}"
       # `railway up --ci` returns when the build ends; wait until the new deployment passes its healthcheck.
