@@ -308,7 +308,7 @@ Lectura de datos (sin acceso a tablas de otros módulos):
 |---|---|
 | `name` | Nombre de la aplicación (`spring.application.name`) |
 | `version` | Versión del `pom.xml` |
-| `commit` | SHA del commit desplegado, tomado de la variable `RAILWAY_GIT_COMMIT_SHA` que Railway inyecta en cada despliegue (propiedad `app.commit`). Vale `"unknown"` fuera de Railway (local, Compose, CI). |
+| `commit` | SHA completo (40 caracteres) del commit desplegado (propiedad `app.commit`). Sale de `APP_COMMIT`, que el job de despliegue publica en el servicio antes de `railway up` (esa subida no tiene commit de Git asociado); si falta, de `RAILWAY_GIT_COMMIT_SHA`, que Railway inyecta cuando construye desde un repositorio conectado. Vale `"unknown"` si ninguna existe (local, Compose, CI). |
 
 El workflow `Verify deployment` compara `commit` con el SHA del CI para confirmar que la versión nueva está en línea.
 
