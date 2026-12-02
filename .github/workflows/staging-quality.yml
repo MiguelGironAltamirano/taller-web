@@ -1,0 +1,83 @@
+name: Staging quality
+
+# Light load (k6) and a passive security scan (OWASP ZAP baseline) against the deployed staging.
+# Manual only: staging is up just during the presentation window, so a schedule would fail the rest of the time.
+# Uses the "staging" environment: variable APP_URL and secrets SMOKE_EMAIL / SMOKE_PASSWORD (the dedicated account).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging-quality
+  cancel-in-progress: false
+
+jobs:
+  reachable:
+    name: staging answers
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 5
+    steps:
+      - name: Check that staging is up before testing it
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          if [ -z "$APP_URL" ]; then
+            echo "::error::The staging environment has no APP_URL variable"
+            exit 1
+          fi
+          if ! curl -fsS --retry 3 --retry-delay 5 "$APP_URL/api/v1/system/info" | grep -q '"name":"servicios"'; then
+            echo "::error::$APP_URL does not answer as the application: is the Railway staging running?"
+            exit 1
+          fi
+
+  k6:
+    name: k6 read-only load
+    needs: reachable
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      # Same k6 version as infra/k6/run.sh, so local and staging figures are comparable.
+      - uses: grafana/setup-k6-action@v1
+        with:
+          k6-version: '1.4.2'
+      - name: Run infra/k6/staging.js
+        env:
+          BASE_URL: ${{ vars.APP_URL }}
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+          RESULTS_DIR: ${{ github.workspace }}/k6-results
+        run: |
+          # k6 does not create the folder of the JSON summary, and loses the summary silently if it is missing.
+          mkdir -p "$RESULTS_DIR"
+          k6 run infra/k6/staging.js
+      - name: Upload the k6 summary
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-staging
+          path: k6-results/
+          if-no-files-found: warn
+          retention-days: 30
+
+  zap:
+    name: ZAP baseline
+    needs: reachable
+    runs-on: ubuntu-latest
+    environment: staging
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      # Passive scan: ZAP crawls and inspects the responses, it does not attack. Every alert fails the job until it is
+      # fixed or triaged in .zap/rules.tsv, with the reason in docs/seguridad/revision-owasp.md.
+      - uses: zaproxy/action-baseline@v0.15.0
+        with:
+          target: ${{ vars.APP_URL }}
+          rules_file_name: .zap/rules.tsv
+          fail_action: true
+          allow_issue_writing: false
+          artifact_name: zap-baseline

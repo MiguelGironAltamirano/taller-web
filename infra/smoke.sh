@@ -12,6 +12,11 @@
 #                       docker compose -p <project> -f infra/docker-compose.yml down -v
 #   SMOKE_SKIP_BUILD=1  Reuse already built images
 #   SMOKE_BASE_URL      Check an already running HTTPS deployment instead of starting Compose
+#   SMOKE_EMAIL         Account to log in with, together with SMOKE_PASSWORD: set both or neither. By default the
+#   SMOKE_PASSWORD      demo requester (db/seed-dev) logs in and its demo requests and notifications are checked.
+#                       With an account of your own, such as the dedicated one on a deployed staging, only the response
+#                       contracts are checked, because a fresh account has no requests or notifications yet.
+#                       The password is never printed and never appears in a command line.
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -19,8 +24,22 @@ COMPOSE_FILE="$SCRIPT_DIR/docker-compose.yml"
 PROJECT="${SMOKE_PROJECT:-taller-web-smoke}"
 PORT="${FRONTEND_PORT:-8089}"
 BASE_URL="${SMOKE_BASE_URL:-http://localhost:$PORT}"
-DEMO_EMAIL="estudiante@unmsm.edu.pe"
-DEMO_PASSWORD='Demo12345!'
+
+# "Set" counts even when empty: a CI secret that is missing arrives as an empty variable, and silently falling back to
+# the demo account would hide that mistake.
+if [[ -n "${SMOKE_EMAIL+set}" || -n "${SMOKE_PASSWORD+set}" ]]; then
+  if [[ -z "${SMOKE_EMAIL:-}" || -z "${SMOKE_PASSWORD:-}" ]]; then
+    echo "FAIL: SMOKE_EMAIL and SMOKE_PASSWORD must both be set and non-empty (or both left unset)" >&2
+    exit 2
+  fi
+  LOGIN_EMAIL="$SMOKE_EMAIL"
+  LOGIN_PASSWORD="$SMOKE_PASSWORD"
+  EXPECT_DEMO_DATA=0
+else
+  LOGIN_EMAIL="estudiante@unmsm.edu.pe"
+  LOGIN_PASSWORD='Demo12345!'
+  EXPECT_DEMO_DATA=1
+fi
 
 ENV_FILE="$(mktemp)"
 WORK_DIR="$(mktemp -d)"
@@ -105,31 +124,57 @@ http_get "$BASE_URL/" "$WORK_DIR/index.html"
 grep -q '<div id="root">' "$WORK_DIR/index.html" || fail "index.html does not contain the SPA root"
 echo "    index.html OK"
 
-step "POST /api/v1/auth/login as $DEMO_EMAIL"
-code=$(curl -s -o "$WORK_DIR/login.json" -D "$WORK_DIR/login.headers" -w '%{http_code}' \
-  -H 'Content-Type: application/json' \
-  --data "{\"email\":\"$DEMO_EMAIL\",\"password\":\"$DEMO_PASSWORD\"}" \
-  "$BASE_URL/api/v1/auth/login")
+# Encodes a value as a JSON string literal (quotes and backslashes escaped), so any password can be sent.
+json_string() {
+  local value=${1//\\/\\\\}
+  value=${value//\"/\\\"}
+  printf '"%s"' "$value"
+}
+
+step "POST /api/v1/auth/login as $LOGIN_EMAIL"
+# The body goes through stdin so the password never shows up in the process list.
+code=$(printf '{"email":%s,"password":%s}' "$(json_string "$LOGIN_EMAIL")" "$(json_string "$LOGIN_PASSWORD")" |
+  curl -s -o "$WORK_DIR/login.json" -D "$WORK_DIR/login.headers" -w '%{http_code}' \
+    -H 'Content-Type: application/json' \
+    --data-binary @- \
+    "$BASE_URL/api/v1/auth/login")
 [[ "$code" == "200" ]] || fail "login answered $code: $(cat "$WORK_DIR/login.json")"
 grep -q '"accessToken":"' "$WORK_DIR/login.json" || fail "login response has no accessToken"
 grep -qi '^set-cookie: refresh_token=' "$WORK_DIR/login.headers" || fail "login did not set the refresh cookie"
 echo "    login OK (access token + refresh cookie)"
 
-step "GET /api/v1/requests returns the demo requests of $DEMO_EMAIL"
 token=$(sed -n 's/.*"accessToken":"\([^"]*\)".*/\1/p' "$WORK_DIR/login.json")
+
+if [[ "$EXPECT_DEMO_DATA" == "1" ]]; then
+  step "GET /api/v1/requests returns the demo requests of $LOGIN_EMAIL"
+else
+  step "GET /api/v1/requests returns a page of requests for $LOGIN_EMAIL"
+fi
 code=$(curl -s -o "$WORK_DIR/requests.json" -w '%{http_code}' -H "Authorization: Bearer $token" \
   "$BASE_URL/api/v1/requests")
 [[ "$code" == "200" ]] || fail "requests answered $code: $(cat "$WORK_DIR/requests.json")"
-grep -q '"code":"SOL-' "$WORK_DIR/requests.json" || fail "no demo requests (db/seed-demo not applied?)"
-echo "    demo requests OK"
+if [[ "$EXPECT_DEMO_DATA" == "1" ]]; then
+  grep -q '"code":"SOL-' "$WORK_DIR/requests.json" || fail "no demo requests (db/seed-demo not applied?)"
+  echo "    demo requests OK"
+else
+  if ! grep -q '"items":\[' "$WORK_DIR/requests.json" || ! grep -q '"total":[0-9]' "$WORK_DIR/requests.json"; then
+    fail "requests is not a page: $(head -c 300 "$WORK_DIR/requests.json")"
+  fi
+  echo "    requests page OK"
+fi
 
-step "GET /api/v1/notifications requires a session and lists the notifications of $DEMO_EMAIL"
+step "GET /api/v1/notifications requires a session and lists the notifications of $LOGIN_EMAIL"
 code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/api/v1/notifications")
 [[ "$code" == "401" ]] || fail "notifications without a token answered $code (expected 401)"
 code=$(curl -s -o "$WORK_DIR/notifications.json" -w '%{http_code}' -H "Authorization: Bearer $token" \
   "$BASE_URL/api/v1/notifications")
 [[ "$code" == "200" ]] || fail "notifications answered $code: $(cat "$WORK_DIR/notifications.json")"
-grep -q '"requestCode":"SOL-' "$WORK_DIR/notifications.json" || fail "no demo notifications: $(head -c 300 "$WORK_DIR/notifications.json")"
+if [[ "$EXPECT_DEMO_DATA" == "1" ]]; then
+  grep -q '"requestCode":"SOL-' "$WORK_DIR/notifications.json" || fail "no demo notifications: $(head -c 300 "$WORK_DIR/notifications.json")"
+else
+  [[ "$(tr -d ' \t\r\n' <"$WORK_DIR/notifications.json" | head -c 1)" == "[" ]] ||
+    fail "notifications is not a JSON list: $(head -c 300 "$WORK_DIR/notifications.json")"
+fi
 echo "    notifications OK"
 
 step "GET /v3/api-docs returns OpenAPI JSON"
