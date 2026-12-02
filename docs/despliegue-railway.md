@@ -10,7 +10,7 @@ Railway indica una prueba de $5 sin tarjeta durante 30 días, con límites de re
 
 ## Staging (cuenta A)
 
-Responsable: Angela. Es el ambiente de pruebas: sigue la rama `dev` y tiene usuarios de demostración y Swagger. La producción va en otra cuenta (cuenta B).
+La cuenta de Railway es de Miguel. Es el ambiente de pruebas: sigue la rama `dev` y tiene usuarios de demostración y Swagger. La producción va en otra cuenta (cuenta B).
 
 | Dato (consultado el 2026-12-02) | Valor |
 |---|---|
