@@ -137,4 +137,9 @@ http_get "$BASE_URL/v3/api-docs" "$WORK_DIR/api-docs.json"
 grep -q '"openapi"' "$WORK_DIR/api-docs.json" || fail "unexpected api-docs response: $(head -c 200 "$WORK_DIR/api-docs.json")"
 echo "    api-docs OK"
 
+step "GET /healthz exposes only the public health status"
+http_get "$BASE_URL/healthz" "$WORK_DIR/healthz.json"
+grep -q '"status":"UP"' "$WORK_DIR/healthz.json" || fail "unexpected healthz response: $(head -c 200 "$WORK_DIR/healthz.json")"
+echo "    healthz OK: $(cat "$WORK_DIR/healthz.json")"
+
 step "Smoke test passed"
