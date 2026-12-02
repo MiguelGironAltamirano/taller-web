@@ -1,5 +1,6 @@
 package pe.edu.unmsm.servicios.auth.application;
 
+import java.nio.charset.StandardCharsets;
 import java.util.Locale;
 import java.util.regex.Pattern;
 
@@ -32,6 +33,8 @@ public class BootstrapAdmin {
 	private static final Pattern UNIVERSITY_EMAIL = Pattern.compile("^[^@\\s]+@unmsm\\.edu\\.pe$");
 	private static final int MAX_EMAIL_LENGTH = 150;
 	private static final Pattern PASSWORD_POLICY = Pattern.compile("^(?=.*\\p{L})(?=.*\\d).{8,72}$");
+	/** BCrypt rejects passwords longer than 72 bytes, which would abort startup instead of skipping. */
+	private static final int MAX_PASSWORD_BYTES = 72;
 
 	private final UserRepository users;
 	private final PasswordHasher hasher;
@@ -65,8 +68,10 @@ public class BootstrapAdmin {
 					MAX_EMAIL_LENGTH);
 			return Outcome.INVALID_CREDENTIALS;
 		}
-		if (!PASSWORD_POLICY.matcher(password).matches()) {
-			log.warn("Admin bootstrap skipped: the password must have 8 to 72 characters with letters and digits");
+		if (!PASSWORD_POLICY.matcher(password).matches()
+				|| password.getBytes(StandardCharsets.UTF_8).length > MAX_PASSWORD_BYTES) {
+			log.warn("Admin bootstrap skipped: the password must have 8 to 72 characters (at most 72 UTF-8 bytes) "
+					+ "with letters and digits");
 			return Outcome.INVALID_CREDENTIALS;
 		}
 		if (users.findByEmail(email).isPresent()) {

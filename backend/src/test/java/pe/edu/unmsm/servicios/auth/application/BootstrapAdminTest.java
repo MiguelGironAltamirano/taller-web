@@ -103,6 +103,12 @@ class BootstrapAdminTest {
 		assertThat(bootstrapAdmin.execute(EMAIL, "onlyletters")).isEqualTo(Outcome.INVALID_CREDENTIALS);
 		assertThat(bootstrapAdmin.execute(EMAIL, "1234567890")).isEqualTo(Outcome.INVALID_CREDENTIALS);
 		assertThat(bootstrapAdmin.execute(EMAIL, "a1".repeat(37))).isEqualTo(Outcome.INVALID_CREDENTIALS);
+	}
+
+	@Test
+	void rejectsAPasswordLongerThanBcryptAllowsInBytes() {
+		// 38 characters but 75 UTF-8 bytes: BCrypt only accepts 72 bytes and would fail at startup.
+		assertThat(bootstrapAdmin.execute(EMAIL, "ñ".repeat(37) + "1")).isEqualTo(Outcome.INVALID_CREDENTIALS);
 		assertThat(users.users).isEmpty();
 	}
 
