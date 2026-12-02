@@ -57,10 +57,11 @@ Configuración necesaria, sin guardar secretos en Git:
 
 | Dónde | Nombre | Valor |
 |---|---|---|
-| Environment `staging` → secreto | `RAILWAY_TOKEN` | token de proyecto de Railway (Project Settings → Tokens) para el ambiente que se despliega |
+| Environment `staging` → secreto | `RAILWAY_API_TOKEN` | token de workspace de Railway (la prueba gratuita no permite crear tokens de proyecto) |
+| Environment `staging` → variables | `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | identificadores del proyecto y del ambiente; no son secretos |
 | Environment `staging` → variable | `APP_URL` | dominio público del frontend, con `https://` |
 
-El token de proyecto solo da acceso a ese ambiente; se revoca en Railway al apagar la demo. Para desplegar a mano, por ejemplo la primera vez, se usa el mismo comando desde la raíz: `railway up --ci --service backend` y luego `--service frontend`. Si se vuelve a conectar el repositorio en Railway, cada *push* generaría un segundo despliegue paralelo al del CI.
+El token de workspace da acceso a todos los proyectos de la cuenta: vive solo en el environment `staging` de GitHub y se revoca en Railway al apagar la demo. Con este token `railway link` no funciona, por eso cada comando recibe `--project` y `--environment`. Con un plan que permita tokens de proyecto, conviene usar uno de esos en `RAILWAY_TOKEN`, que solo da acceso a un ambiente. Para desplegar a mano se usa el mismo comando desde la raíz: `railway up --ci --project <id> --environment <id> --service backend` y luego `--service frontend`. Si se vuelve a conectar el repositorio en Railway, cada *push* generaría un segundo despliegue paralelo al del CI.
 
 ## Apagar al terminar
 
