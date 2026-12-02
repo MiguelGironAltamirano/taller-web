@@ -104,8 +104,13 @@ jobs:
     concurrency:
       group: deploy-staging-${{ matrix.service }}
       cancel-in-progress: false
+    # The Railway trial cannot create project tokens, so the job uses a workspace token (RAILWAY_API_TOKEN) and
+    # passes the project and environment to every command (`railway link` needs a user and fails with it).
+    # Revoke the token in Railway when the demo is shut down.
     env:
-      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+      PROJECT: ${{ vars.RAILWAY_PROJECT_ID }}
+      ENVIRONMENT: ${{ vars.RAILWAY_ENVIRONMENT_ID }}
       SERVICE: ${{ matrix.service }}
     steps:
       - uses: actions/checkout@v5
@@ -118,14 +123,14 @@ jobs:
         run: echo "DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
       - name: Publish the commit SHA to the backend
         if: matrix.service == 'backend'
-        run: railway variables --service "$SERVICE" --set "APP_COMMIT=$GITHUB_SHA" --skip-deploys
+        run: railway variables --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --set "APP_COMMIT=$GITHUB_SHA" --skip-deploys
       - name: Upload and build
-        run: railway up --ci --service "$SERVICE" --message "CI ${GITHUB_SHA::7}"
+        run: railway up --ci --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --message "CI ${GITHUB_SHA::7}"
       # `railway up --ci` returns when the build ends; wait until the new deployment passes its healthcheck.
       - name: Wait until the deployment is healthy
         run: |
           for _ in $(seq 1 60); do
-            status=$(railway deployment list --service "$SERVICE" --json | jq -r '.[0].status')
+            status=$(railway deployment list --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --json | jq -r '.[0].status')
             echo "$SERVICE: $status"
             case "$status" in
               SUCCESS) exit 0 ;;
