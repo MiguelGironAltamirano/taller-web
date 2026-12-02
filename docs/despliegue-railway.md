@@ -41,7 +41,7 @@ Solo `frontend` tiene dominio público. La SPA llama `/api/` en el mismo origen;
 
    La ubicación `seed-dev` crea los usuarios de [la guía, §6](guia-levantamiento.md#6-usuarios-de-demostración) y `seed-demo` crea solicitudes de ejemplo. **No usar esos seeds en producción.** La imagen del backend incluye la comprobación de salud `/actuator/health/readiness`.
 6. Esperar a que MySQL, backend y frontend estén activos. Revisar los logs del backend para confirmar que Flyway aplica las migraciones y no hay errores. Si el backend no resuelve MySQL o falla la escritura de evidencias, corregir las referencias o el volumen antes de publicar la URL.
-7. Verificar desde una terminal: `curl -i https://<dominio>/api/v1/system/info`, `curl -i https://<dominio>/healthz` (debe responder 200 con `"status":"UP"`, es la URL para el monitor de disponibilidad), `curl -i https://<dominio>/` y `SMOKE_BASE_URL=https://<dominio> bash infra/smoke.sh`. La segunda modalidad de `smoke.sh` prueba la URL existente y no crea ni destruye contenedores locales. En el navegador, iniciar sesión como `estudiante@unmsm.edu.pe`, crear una solicitud y subir una evidencia; recargar y comprobar que se conserva la sesión y el archivo.
+7. Verificar desde una terminal: `curl -i https://<dominio>/api/v1/system/info`, `curl -i https://<dominio>/healthz` (debe responder 200 con `"status":"UP"`, es la URL para el monitor de disponibilidad), `curl -i https://<dominio>/` y `SMOKE_BASE_URL=https://<dominio> SMOKE_EMAIL=<cuenta> SMOKE_PASSWORD=<contraseña> bash infra/smoke.sh`. Con `SMOKE_BASE_URL`, `smoke.sh` prueba la URL existente y no crea ni destruye contenedores locales. Usar la cuenta solicitante dedicada a las pruebas automáticas (`smoke@unmsm.edu.pe` en staging), que nadie usa a mano: si se omiten `SMOKE_EMAIL` y `SMOKE_PASSWORD`, la prueba inicia sesión como `estudiante@unmsm.edu.pe` y falla en cuanto alguien cambia su contraseña. En el navegador, iniciar sesión como `estudiante@unmsm.edu.pe`, crear una solicitud y subir una evidencia; recargar y comprobar que se conserva la sesión y el archivo.
 8. Registrar URL, resultado de las comprobaciones, captura del navegador, logs y consumo medido en [evidencias de Fase III](fase-3/evidencias.md). La demo de Railway cubre T1 parcialmente y aporta evidencia a T7. El pipeline CI existente cubre integración continua; T2 exige todavía un despliegue automático posterior al CI verde.
 
 ## Despliegue continuo desde GitHub Actions
@@ -52,6 +52,7 @@ Los servicios `backend` y `frontend` de Railway **no tienen el repositorio conec
 2. Para cada servicio (primero `backend`, después `frontend`) ejecuta `railway up --ci --service <servicio>` desde la raíz del repositorio; Railway aplica el Root Directory del servicio (`/backend` o `/frontend`).
 3. Espera a que el despliegue quede `SUCCESS` (healthcheck superado) y comprueba la URL pública: `/` para el frontend y `/api/v1/system/info` para el backend.
 4. Cada job usa el environment `staging` de GitHub, así que el despliegue aparece en **Deployments** con el commit y su estado.
+5. Con los dos servicios desplegados, el job `smoke (staging)` ejecuta `infra/smoke.sh` contra el dominio público con la cuenta dedicada (`SMOKE_EMAIL`, `SMOKE_PASSWORD`). Comprueba el login, las solicitudes, las notificaciones, la documentación de la API y `/healthz`. Si falla, el despliegue ya está hecho, pero el CI queda en rojo y avisa que staging no funciona.
 
 Configuración necesaria, sin guardar secretos en Git:
 
@@ -60,6 +61,7 @@ Configuración necesaria, sin guardar secretos en Git:
 | Environment `staging` → secreto | `RAILWAY_API_TOKEN` | token de workspace de Railway (la prueba gratuita no permite crear tokens de proyecto) |
 | Environment `staging` → variables | `RAILWAY_PROJECT_ID`, `RAILWAY_ENVIRONMENT_ID` | identificadores del proyecto y del ambiente; no son secretos |
 | Environment `staging` → variable | `APP_URL` | dominio público del frontend, con `https://` |
+| Environment `staging` → secretos | `SMOKE_EMAIL`, `SMOKE_PASSWORD` | cuenta solicitante dedicada a las pruebas automáticas; la usan `smoke (staging)` y el workflow `Staging quality` |
 
 El token de workspace da acceso a todos los proyectos de la cuenta: vive solo en el environment `staging` de GitHub y se revoca en Railway al apagar la demo. Con este token `railway link` no funciona, por eso cada comando recibe `--project` y `--environment`. Con un plan que permita tokens de proyecto, conviene usar uno de esos en `RAILWAY_TOKEN`, que solo da acceso a un ambiente. Para desplegar a mano se usa el mismo comando desde la raíz: `railway up --ci --project <id> --environment <id> --service backend` y luego `--service frontend`. Si se vuelve a conectar el repositorio en Railway, cada *push* generaría un segundo despliegue paralelo al del CI.
 
