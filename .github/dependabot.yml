@@ -1,38 +1,66 @@
-# Dependabot reads this file from the default branch (main): it starts working after the next release.
+# Dependabot reads this file from the default branch (dev): changes take effect as soon as they are merged.
 # Its pull requests target dev, like every other change (main only receives releases from dev).
+#
+# Policy: version updates run monthly and only for major versions, grouped into one pull request per ecosystem
+# so coupled packages (for example react and react-dom) move together. Minor and patch versions are ignored here.
+# Security fixes are not affected: Dependabot security updates are enabled in the repository settings and open
+# their own pull requests as soon as an advisory is published (`update-types` in `ignore` only applies to version
+# updates).
 version: 2
+
 updates:
   - package-ecosystem: maven
     directory: /backend
     schedule:
-      interval: weekly
+      interval: monthly
     target-branch: dev
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      backend-major:
+        applies-to: version-updates
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-patch']
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
-      interval: weekly
+      interval: monthly
     target-branch: dev
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      frontend-major:
+        applies-to: version-updates
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-patch']
 
   - package-ecosystem: github-actions
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     target-branch: dev
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      actions-major:
+        applies-to: version-updates
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-patch']
 
   - package-ecosystem: docker
-    directory: /backend
+    directories: [/backend, /frontend]
     schedule:
-      interval: weekly
+      interval: monthly
     target-branch: dev
-    open-pull-requests-limit: 5
-
-  - package-ecosystem: docker
-    directory: /frontend
-    schedule:
-      interval: weekly
-    target-branch: dev
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 3
+    groups:
+      docker-major:
+        applies-to: version-updates
+        patterns: ['*']
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-minor', 'version-update:semver-patch']

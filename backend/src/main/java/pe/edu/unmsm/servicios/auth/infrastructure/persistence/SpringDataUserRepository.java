@@ -11,4 +11,6 @@ interface SpringDataUserRepository extends JpaRepository<UserEntity, Long> {
 
 	List<UserEntity> findByRoleAndAreaIdAndActiveTrueOrderByFullName(String role, Long areaId);
 
+	boolean existsByRole(String role);
+
 }

@@ -83,3 +83,86 @@ jobs:
             frontend/playwright-report
             frontend/test-results
           retention-days: 7
+
+  # Continuous delivery to staging: only after every check above is green on a push to dev. Each service is a
+  # separate job so GitHub shows one deployment per service in the staging environment. The Railway services have
+  # no repository source connected; this job is the only way new code reaches them.
+  deploy-staging:
+    name: deploy ${{ matrix.service }} (staging)
+    needs: [backend, frontend, smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        service: [backend, frontend]
+    environment:
+      name: staging
+      url: ${{ vars.APP_URL }}
+    concurrency:
+      group: deploy-staging-${{ matrix.service }}
+      cancel-in-progress: false
+    # The Railway trial cannot create project tokens, so the job uses a workspace token (RAILWAY_API_TOKEN) and
+    # passes the project and environment to every command (`railway link` needs a user and fails with it).
+    # Revoke the token in Railway when the demo is shut down.
+    env:
+      RAILWAY_API_TOKEN: ${{ secrets.RAILWAY_API_TOKEN }}
+      PROJECT: ${{ vars.RAILWAY_PROJECT_ID }}
+      ENVIRONMENT: ${{ vars.RAILWAY_ENVIRONMENT_ID }}
+      SERVICE: ${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the Railway CLI
+        run: npm install --global @railway/cli@5.75.0
+      # `railway up` uploads the code from this runner, so Railway has no Git commit to inject as
+      # RAILWAY_GIT_COMMIT_SHA. The backend reads the SHA from APP_COMMIT instead (GET /system/info).
+      # --skip-deploys avoids an extra redeploy: the `railway up` below already picks the variable up.
+      - name: Note when the deployment starts
+        run: echo "DEPLOY_STARTED=$(date +%s)" >> "$GITHUB_ENV"
+      - name: Publish the commit SHA to the backend
+        if: matrix.service == 'backend'
+        run: railway variables --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --set "APP_COMMIT=$GITHUB_SHA" --skip-deploys
+      - name: Upload and build
+        run: railway up --ci --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --message "CI ${GITHUB_SHA::7}"
+      # `railway up --ci` returns when the build ends; wait until the new deployment passes its healthcheck.
+      - name: Wait until the deployment is healthy
+        run: |
+          for _ in $(seq 1 60); do
+            status=$(railway deployment list --project "$PROJECT" --environment "$ENVIRONMENT" --service "$SERVICE" --json | jq -r '.[0].status')
+            echo "$SERVICE: $status"
+            case "$status" in
+              SUCCESS) exit 0 ;;
+              FAILED|CRASHED|REMOVED|SKIPPED) exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "$SERVICE did not become healthy in 10 minutes"
+          exit 1
+      - name: Check the service through the public domain
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          path=/
+          if [ "$SERVICE" = backend ]; then path=/api/v1/system/info; fi
+          curl -fsS -o /dev/null --retry 6 --retry-delay 10 --retry-all-errors "$APP_URL$path"
+          echo "$APP_URL$path responds"
+      # The API reports the commit it runs (APP_COMMIT, see above): proves the new version is the one serving
+      # traffic, not the previous one. The elapsed time is the deployment time indicator of the automation plan.
+      - name: Verify the public API serves this commit
+        if: matrix.service == 'backend'
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          for _ in $(seq 1 24); do
+            served=$(curl -fsS "$APP_URL/api/v1/system/info" | jq -r '.commit // "none"' || true)
+            if [ "$served" = "$GITHUB_SHA" ]; then
+              echo "Deployed $GITHUB_SHA in $(( $(date +%s) - DEPLOY_STARTED )) s (upload to serving)"
+              exit 0
+            fi
+            echo "serving commit: ${served:-unreachable}"
+            sleep 10
+          done
+          echo "The public API does not serve $GITHUB_SHA after 4 minutes"
+          exit 1

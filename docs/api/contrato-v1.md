@@ -296,6 +296,22 @@ Lectura de datos (sin acceso a tablas de otros módulos):
 - `RequestAnalyticsRow = (code, status, categoryName, priorityName, areaId, areaName, technicianId, technicianName, locationName, createdAt, dueAt, firstResolvedAt)`, donde `firstResolvedAt` es la primera vez que pasó a `RESUELTA` según el historial. Expone `isOpen()`, `isOverdue(now)` (la misma regla `Sla.isOverdue` de `GET /requests`) y `wasAttended()`.
 - El módulo `dashboard` obtiene los nombres de áreas y el orden de prioridades con `CatalogLookup`, y los técnicos activos con `TechnicianDirectory` (módulo `workflow`). Todos los cálculos se hacen en Java puro (`dashboard.domain`) con un `Clock` inyectable; no escribe en ninguna tabla.
 
+## Sistema
+
+`GET /system/info` es público (no exige token) y devuelve la identidad de la versión en línea:
+
+```json
+{ "name": "servicios", "version": "0.0.1-SNAPSHOT", "commit": "3f2a9c1e..." }
+```
+
+| Campo | Significado |
+|---|---|
+| `name` | Nombre de la aplicación (`spring.application.name`) |
+| `version` | Versión del `pom.xml` |
+| `commit` | SHA completo (40 caracteres) del commit desplegado (propiedad `app.commit`). Sale de `APP_COMMIT`, que el job de despliegue publica en el servicio antes de `railway up` (esa subida no tiene commit de Git asociado); si falta, de `RAILWAY_GIT_COMMIT_SHA`, que Railway inyecta cuando construye desde un repositorio conectado. Vale `"unknown"` si ninguna existe (local, Compose, CI). |
+
+El workflow `Verify deployment` compara `commit` con el SHA del CI para confirmar que la versión nueva está en línea.
+
 ## Reglas de acceso reutilizables
 
 Usar siempre estas reglas en lugar de reimplementar las comprobaciones en cada módulo. Están en `pe.edu.unmsm.servicios.shared.domain` (Java puro, sin dependencias de Spring).

@@ -46,6 +46,13 @@ class ApiConventionsTests {
 		assertThat(response.body()).contains("\"name\":\"servicios\"").contains("\"version\":\"0.0.1-SNAPSHOT\"");
 	}
 
+	/** Outside of Railway nothing injects the commit, so the default shows. */
+	@Test
+	void systemInfoReturnsDeployedCommit() throws Exception {
+		HttpResponse<String> response = get("/api/v1/system/info");
+		assertThat(response.body()).contains("\"commit\":\"unknown\"");
+	}
+
 	@org.springframework.beans.factory.annotation.Autowired
 	pe.edu.unmsm.servicios.shared.infrastructure.security.AccessTokenIssuer issuer;
 
