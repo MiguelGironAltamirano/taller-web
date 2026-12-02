@@ -23,7 +23,7 @@
 
 ### Staging actual en Railway con el código de `dev` (2026-11-21)
 
-Proyecto de Railway configurado por Angela con los servicios conectados a la rama `dev` (procedimiento y despliegue continuo en [despliegue en Railway](../despliegue-railway.md)). Verificado desde fuera, sin acceso al panel:
+Proyecto de Railway configurado por Angela con el código de la rama `dev` (procedimiento y despliegue continuo en [despliegue en Railway](../despliegue-railway.md)). Verificado desde fuera, sin acceso al panel:
 
 | Comprobación (2026-11-21 ~05:50 UTC) | Resultado |
 |---|---|
@@ -36,13 +36,24 @@ Proyecto de Railway configurado por Angela con los servicios conectados a la ram
 | Datos | 24 usuarios y solicitudes de la demo anterior (la base proviene del Railway del 2026-11-14) |
 | `infra/smoke.sh` | `SMOKE_BASE_URL=https://frontend-production-5ede5076.up.railway.app bash infra/smoke.sh`: **`Smoke test passed`** — API, SPA, login, solicitudes demo, notificaciones y `api-docs OK` (2026-11-21) |
 
-Pendiente para cerrar la evidencia: capturas del panel de Railway (*Deployments* con *Waiting for CI* → *Active*) que muestren el despliegue continuo.
+Pendiente para cerrar la evidencia: capturas de GitHub (*Actions* y *Deployments*) que muestren el despliegue continuo.
 
 La URL anterior (<https://serviciosuniversitarios.up.railway.app/>) quedó con el frontend actualizado pero el backend de la PR #24: su último despliegue del backend falló.
 
-### Despliegue con Dokploy (pendiente)
+### Despliegue continuo en Railway (2026-12-02)
 
-El despliegue en Dokploy sobre VPS propia requiere acceso al panel (responsable: Miguel). La configuración esperada está documentada en `docs/fase-1/04-arquitectura.md` §8 y en `pendientes-fase-3.md` §T1.
+Railway sustituye a Dokploy. Los servicios `backend` y `frontend` no tienen el repositorio conectado: GitHub Actions les sube el código solo cuando el CI termina en verde. Cumple la función de *Wait for CI* mediante `needs: [backend, frontend, smoke]` en el job `deploy-staging`.
+
+| Comprobación | Resultado |
+|---|---|
+| Servicios del proyecto de staging (API de Railway, solo lectura) | `backend`, `frontend`, `mysql` y `uptime-kuma`, con el último despliegue en `SUCCESS` |
+| Healthcheck del backend | `/actuator/health/readiness` |
+| Volúmenes persistentes | `/app/evidences`, `/var/lib/mysql` y `/app/data` |
+| CI en verde → despliegue | [Ejecución del commit `f1227fd`](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/46981563860); `GET /api/v1/system/info` devuelve ese commit |
+| CI en rojo → sin despliegue | [Ejecución del commit `0b8850e`](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/46987208398): falló `backend`, el despliegue se omitió y staging siguió en `f1227fd` |
+| `GET /` y `GET /healthz` | `200`; `/healthz` responde `"status":"UP"` |
+
+Producción (`main`) se desplegará en otra cuenta de Railway, con la misma lógica que `dev`.
 
 ---
 

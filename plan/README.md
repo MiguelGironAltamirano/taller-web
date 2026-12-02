@@ -27,7 +27,7 @@ Cada integrante es dueño de **módulos completos**: backend, frontend, pruebas 
 - Registro de solicitantes (correo `@unmsm.edu.pe`), inicio y cierre de sesión, autorización por rol.
 - Esquema base de la base de datos y datos de demostración.
 - Frontend: enrutado, layout, navegación por rol, páginas de login y registro, manejo de sesión.
-- CI/CD, despliegue en staging y producción con Dokploy, integración de ramas en `dev`.
+- CI/CD, despliegue en staging y producción con Railway, integración de ramas en `dev`.
 - Seguridad operativa: análisis estático (SAST) en CI, escaneo dinámico (DAST) sobre staging y revisión OWASP Top 10 de la autenticación.
 - Observabilidad: monitoreo con Uptime Kuma, logs estructurados, métricas y alertas.
 - **Spec:** 3.4, 3.5, 4, 5 (auth), 9, 10.
