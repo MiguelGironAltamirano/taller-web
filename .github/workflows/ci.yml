@@ -166,3 +166,22 @@ jobs:
           done
           echo "The public API does not serve $GITHUB_SHA after 4 minutes"
           exit 1
+
+  # Functional check of the deployed staging through its public domain, once both services are up: login, requests,
+  # notifications, API docs and /healthz (infra/smoke.sh). It logs in with the account dedicated to automated checks
+  # (secrets SMOKE_EMAIL / SMOKE_PASSWORD), never with the demo users people may be using.
+  smoke-staging:
+    name: smoke (staging)
+    needs: deploy-staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: staging
+    steps:
+      - uses: actions/checkout@v5
+      - name: Run infra/smoke.sh against the public domain
+        env:
+          SMOKE_BASE_URL: ${{ vars.APP_URL }}
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+        run: bash infra/smoke.sh

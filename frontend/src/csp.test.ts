@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import html from '../index.html?raw'
-import nginx from '../nginx.conf?raw'
+import headers from '../security-headers.conf?raw'
 
 // La CSP de nginx (`default-src 'self'`) bloquea lo que no sea del mismo origen y todo script o estilo en línea.
 describe('index.html respects the Content-Security-Policy', () => {
@@ -15,7 +15,7 @@ describe('index.html respects the Content-Security-Policy', () => {
   })
 
   it('keeps the policy closed: no unsafe-inline, no external hosts', () => {
-    const csp = /Content-Security-Policy "([^"]+)"/.exec(nginx)?.[1] ?? ''
+    const csp = /Content-Security-Policy "([^"]+)"/.exec(headers)?.[1] ?? ''
     expect(csp).toContain("default-src 'self'")
     expect(csp).not.toMatch(/unsafe-inline|unsafe-eval|https?:/)
   })
