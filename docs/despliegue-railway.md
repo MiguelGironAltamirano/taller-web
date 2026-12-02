@@ -8,6 +8,26 @@ Railway permite construir los dos Dockerfiles del monorepo, añadir MySQL con vo
 
 Railway indica una prueba de $5 sin tarjeta durante 30 días, con límites de recursos; el consumo real se consulta en **Workspace Settings → Usage**. Antes de crear servicios, comprobar que la cuenta está en Trial y que hay crédito. No contratar Hobby/Pro ni añadir tarjeta. Los servicios y volúmenes activos consumen recursos de la prueba; apagar los ambientes al terminar. Véanse [Free Trial](https://docs.railway.com/pricing/free-trial) y [Pricing](https://docs.railway.com/pricing).
 
+## Staging (cuenta A)
+
+Responsable: Angela. Es el ambiente de pruebas: sigue la rama `dev` y tiene usuarios de demostración y Swagger. La producción va en otra cuenta (cuenta B).
+
+| Dato (consultado el 2026-12-02) | Valor |
+|---|---|
+| Prueba gratuita | quedan 19 días (vence hacia el 2026-12-21) |
+| Crédito | 4,48 USD de 5 |
+| PR environments | desactivados |
+| Servicios | `mysql`, `backend`, `frontend` y, mientras duren los simulacros, `uptime-kuma` (en la ventana pasa a la cuenta B) |
+| Consumo estimado | unos 2,5 USD por semana encendida, sin contar Kuma |
+
+Reglas:
+
+- La prueba dura 30 días. Al vencer, Railway apaga los servicios y 30 días después borra los datos. Si no alcanza hasta la presentación, staging se levanta en una cuenta nueva una o dos semanas antes.
+- Cada cuenta es de un integrante real.
+- Backend, frontend y base de datos de un ambiente van en el mismo proyecto, porque la red privada no cruza proyectos.
+- Los simulacros se hacen mientras el staging actual siga activo.
+- Después de presentar, exportar las evidencias y eliminar el proyecto.
+
 ## Arquitectura
 
 ```text
@@ -66,15 +86,6 @@ Configuración necesaria, sin guardar secretos en Git:
 | Environment `staging` → secretos | `SMOKE_EMAIL`, `SMOKE_PASSWORD` | cuenta solicitante dedicada a las pruebas automáticas; la usan `smoke (staging)` y el workflow `Staging quality` |
 
 El token de workspace da acceso a todos los proyectos de la cuenta: vive solo en el environment `staging` de GitHub y se revoca en Railway al apagar el ambiente. Con este token `railway link` no funciona, por eso cada comando recibe `--project` y `--environment`. Con un plan que permita tokens de proyecto, conviene usar uno de esos en `RAILWAY_TOKEN`, que solo da acceso a un ambiente. Para desplegar a mano se usa el mismo comando desde la raíz: `railway up --ci --project <id> --environment <id> --service backend` y luego `--service frontend`. Si se vuelve a conectar el repositorio en Railway, cada *push* generaría un segundo despliegue paralelo al del CI.
-
-## Producción (`main`)
-
-Se desplegará en otra cuenta de Railway con la misma lógica que `dev`: despliegue desde GitHub Actions solo con el CI en verde, healthcheck y verificación posterior. Cambian la cuenta, el token, los identificadores y las variables:
-
-- Environment `production` de GitHub, con su propio token, identificadores y `APP_URL`.
-- Contraseñas y `APP_JWT_SECRET` distintos a los de staging.
-- `APP_FLYWAY_LOCATIONS=classpath:db/migration`, sin datos de demostración.
-- Administrador inicial con `APP_BOOTSTRAP_ADMIN_EMAIL` y `APP_BOOTSTRAP_ADMIN_PASSWORD`.
 
 ## Rollback
 
