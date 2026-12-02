@@ -44,7 +44,23 @@ Solo `frontend` tiene dominio público. La SPA llama `/api/` en el mismo origen;
 7. Verificar desde una terminal: `curl -i https://<dominio>/api/v1/system/info`, `curl -i https://<dominio>/` y `SMOKE_BASE_URL=https://<dominio> bash infra/smoke.sh`. La segunda modalidad de `smoke.sh` prueba la URL existente y no crea ni destruye contenedores locales. En el navegador, iniciar sesión como `estudiante@unmsm.edu.pe`, crear una solicitud y subir una evidencia; recargar y comprobar que se conserva la sesión y el archivo.
 8. Registrar URL, resultado de las comprobaciones, captura del navegador, logs y consumo medido en [evidencias de Fase III](fase-3/evidencias.md). La demo de Railway cubre T1 parcialmente y aporta evidencia a T7. El pipeline CI existente cubre integración continua; T2 exige todavía un despliegue automático posterior al CI verde.
 
-La primera carga temporal puede hacerse con `railway up ./backend --path-as-root --service backend` y su equivalente para frontend desde la rama de despliegue basada en `dev`. Una vez integrada la PR a `dev`, conectar cada servicio a `MiguelGironAltamirano/taller-web`, rama `dev`, con Root Directory `/backend` o `/frontend` según corresponda. Esto fija la fuente para futuros despliegues.
+## Despliegue continuo desde GitHub Actions
+
+Los servicios `backend` y `frontend` de Railway **no tienen el repositorio conectado** como fuente. El único camino para que llegue código nuevo es el job `deploy-staging` de `.github/workflows/ci.yml`:
+
+1. Se ejecuta solo en un *push* a `dev` y solo si `backend`, `frontend` y `smoke and e2e` terminaron en verde.
+2. Para cada servicio (primero `backend`, después `frontend`) ejecuta `railway up --ci --service <servicio>` desde la raíz del repositorio; Railway aplica el Root Directory del servicio (`/backend` o `/frontend`).
+3. Espera a que el despliegue quede `SUCCESS` (healthcheck superado) y comprueba la URL pública: `/` para el frontend y `/api/v1/system/info` para el backend.
+4. Cada job usa el environment `staging` de GitHub, así que el despliegue aparece en **Deployments** con el commit y su estado.
+
+Configuración necesaria, sin guardar secretos en Git:
+
+| Dónde | Nombre | Valor |
+|---|---|---|
+| Environment `staging` → secreto | `RAILWAY_TOKEN` | token de proyecto de Railway (Project Settings → Tokens) para el ambiente que se despliega |
+| Environment `staging` → variable | `APP_URL` | dominio público del frontend, con `https://` |
+
+El token de proyecto solo da acceso a ese ambiente; se revoca en Railway al apagar la demo. Para desplegar a mano, por ejemplo la primera vez, se usa el mismo comando desde la raíz: `railway up --ci --service backend` y luego `--service frontend`. Si se vuelve a conectar el repositorio en Railway, cada *push* generaría un segundo despliegue paralelo al del CI.
 
 ## Apagar al terminar
 

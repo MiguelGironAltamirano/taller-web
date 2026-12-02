@@ -83,3 +83,55 @@ jobs:
             frontend/playwright-report
             frontend/test-results
           retention-days: 7
+
+  # Continuous delivery to staging: only after every check above is green on a push to dev. Each service is a
+  # separate job so GitHub shows one deployment per service in the staging environment. The Railway services have
+  # no repository source connected; this job is the only way new code reaches them.
+  deploy-staging:
+    name: deploy ${{ matrix.service }} (staging)
+    needs: [backend, frontend, smoke]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        service: [backend, frontend]
+    environment:
+      name: staging
+      url: ${{ vars.APP_URL }}
+    concurrency:
+      group: deploy-staging-${{ matrix.service }}
+      cancel-in-progress: false
+    env:
+      RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      SERVICE: ${{ matrix.service }}
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install the Railway CLI
+        run: npm install --global @railway/cli@5.75.0
+      - name: Upload and build
+        run: railway up --ci --service "$SERVICE" --message "CI ${GITHUB_SHA::7}"
+      # `railway up --ci` returns when the build ends; wait until the new deployment passes its healthcheck.
+      - name: Wait until the deployment is healthy
+        run: |
+          for _ in $(seq 1 60); do
+            status=$(railway deployment list --service "$SERVICE" --json | jq -r '.[0].status')
+            echo "$SERVICE: $status"
+            case "$status" in
+              SUCCESS) exit 0 ;;
+              FAILED|CRASHED|REMOVED|SKIPPED) exit 1 ;;
+            esac
+            sleep 10
+          done
+          echo "$SERVICE did not become healthy in 10 minutes"
+          exit 1
+      - name: Check the service through the public domain
+        env:
+          APP_URL: ${{ vars.APP_URL }}
+        run: |
+          path=/
+          if [ "$SERVICE" = backend ]; then path=/api/v1/system/info; fi
+          curl -fsS -o /dev/null --retry 6 --retry-delay 10 --retry-all-errors "$APP_URL$path"
+          echo "$APP_URL$path responds"
