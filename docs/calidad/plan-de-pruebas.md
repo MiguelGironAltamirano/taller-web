@@ -34,7 +34,7 @@ Comprobar que el sistema de solicitudes de servicios universitarios cumple los r
 | Testcontainers (MySQL 8.4) | Integración de API en local y en CI | Cada prueba prepara los suyos; migraciones Flyway reales |
 | Frontend con MSW (`pnpm dev:mocks`, pruebas de Vitest) | Componentes y pantallas sin backend | `frontend/src/mocks/` alineados con el contrato |
 | Stack Docker Compose (`infra/docker-compose.yml`) | E2E, carga y pruebas manuales | Usuarios `seed-dev` (contraseña `Demo12345!`, ver `docs/guia-levantamiento.md` §6) y datos de demostración `R__demo_data.sql` |
-| Staging (despliegue de `dev`) | DAST y prueba de humo antes de un release | Datos de demostración |
+| Staging (despliegue de `dev`) | DAST, carga ligera y prueba de humo antes de un release | Datos de demostración y una cuenta solicitante dedicada a las pruebas automáticas, que nadie usa a mano |
 
 Las pruebas no usan datos personales reales.
 
@@ -80,6 +80,15 @@ Consideraciones:
 - Se ejecuta en una máquina sin otras cargas pesadas y se registran sus características en el informe.
 
 **Implementación y resultados (2026-11-20).** Scripts en `infra/k6/` (`smoke`, `load`, `stress` y `spike`, más `run.sh` y los datos de carga `seed-load.sql`); resultados en el [informe de pruebas de carga](informe-pruebas-carga.md). Se agregó una prueba de pico (de 10 a 150 usuarios en 10 s). El escenario de login usa cuentas creadas en cada corrida, una por usuario virtual: así no cierra la sesión que usa la bandeja (sesión única) y no hizo falta subir el límite de intentos. Los umbrales iniciales se confirmaron sin cambios.
+
+**Carga ligera y DAST sobre staging (2026-12-01).** El workflow manual `.github/workflows/staging-quality.yml` (*Actions → Staging quality → Run workflow*) comprueba primero que staging responda y luego ejecuta dos jobs con el environment `staging` de GitHub (variable `APP_URL`, secretos `SMOKE_EMAIL` y `SMOKE_PASSWORD`):
+
+- **k6 (`infra/k6/staging.js`):** 5 usuarios virtuales durante 1 minuto, configurables con `STAGING_VUS` y `STAGING_DURATION`. Recorren la bandeja con sus filtros, los contadores, un detalle, las notificaciones y los catálogos. Se usan los umbrales de esta sección para el listado y los contadores, más `checks` al 100 % y errores < 1 %. El resumen JSON queda como artefacto del workflow.
+  - **Por qué no se usa `smoke.js` contra staging:** inicia sesión con las cuentas demo y, por la sesión única, cerraría la sesión de quien las esté usando, incluso durante una demo. Además crea cuentas con el administrador.
+  - **Qué hace `staging.js` en cambio:** solo lee e inicia sesión una vez, con la cuenta dedicada. Las pruebas de carga, estrés y pico siguen ejecutándose solo en el stack local, porque en staging gastarían el crédito de Railway y medirían la red más que la aplicación.
+- **OWASP ZAP *baseline*:** análisis pasivo (no ataca) de las respuestas de staging. Cualquier alerta hace fallar el job hasta corregirla o clasificarla en `.zap/rules.tsv` como `IGNORE`, con la justificación en `docs/seguridad/revision-owasp.md`. Los reportes HTML, JSON y Markdown quedan como artefacto.
+
+Se ejecuta bajo demanda, no programado: staging solo está encendido durante la ventana de presentación.
 
 ## 7. Accesibilidad
 

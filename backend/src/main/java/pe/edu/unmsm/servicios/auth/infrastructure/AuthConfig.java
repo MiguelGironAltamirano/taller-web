@@ -7,6 +7,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
 import pe.edu.unmsm.servicios.auth.application.AccessTokenGenerator;
+import pe.edu.unmsm.servicios.auth.application.BootstrapAdmin;
 import pe.edu.unmsm.servicios.auth.application.Login;
 import pe.edu.unmsm.servicios.auth.application.LoginAttemptLimiter;
 import pe.edu.unmsm.servicios.auth.application.Logout;
@@ -27,7 +28,8 @@ import pe.edu.unmsm.servicios.auth.application.WebAuthnUserHandles;
 import pe.edu.unmsm.servicios.shared.infrastructure.security.JwtProperties;
 
 @Configuration
-@EnableConfigurationProperties({ AuthProperties.class, LoginLimitProperties.class, WebAuthnProperties.class })
+@EnableConfigurationProperties({ AuthProperties.class, LoginLimitProperties.class, WebAuthnProperties.class,
+		BootstrapAdminProperties.class })
 class AuthConfig {
 
 	@Bean
@@ -38,6 +40,11 @@ class AuthConfig {
 	@Bean
 	RegisterUser registerUser(UserRepository users, PasswordHasher hasher) {
 		return new RegisterUser(users, hasher);
+	}
+
+	@Bean
+	BootstrapAdmin bootstrapAdmin(UserRepository users, PasswordHasher hasher) {
+		return new BootstrapAdmin(users, hasher);
 	}
 
 	@Bean

@@ -12,8 +12,8 @@ class SystemInfoController {
 	private final SystemInfoResponse info;
 
 	SystemInfoController(@Value("${spring.application.name}") String name,
-			@Value("${app.version}") String version) {
-		this.info = new SystemInfoResponse(name, version);
+			@Value("${app.version}") String version, @Value("${app.commit}") String commit) {
+		this.info = new SystemInfoResponse(name, version, commit);
 	}
 
 	@GetMapping("/info")
