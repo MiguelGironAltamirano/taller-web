@@ -91,8 +91,9 @@ docker compose -f infra/docker-compose.yml --env-file infra/.env up -d --build
 
 - Aplicación: <http://localhost:8088>
 - Información del sistema: <http://localhost:8088/api/v1/system/info>
+- Estado de salud: <http://localhost:8088/healthz>
 
-Cada servicio declara una comprobación de salud y el arranque sigue ese orden: `mysql` debe estar sano para iniciar `backend`, y `backend` debe estar sano para iniciar `frontend`. La del backend consulta `/actuator/health/readiness` dentro del contenedor (está definida en `backend/Dockerfile`; como la imagen no incluye `curl` ni `wget`, usa `/dev/tcp` de bash). Actuator no se expone a través de nginx. Para ver el estado:
+Cada servicio declara una comprobación de salud y el arranque sigue ese orden: `mysql` debe estar sano para iniciar `backend`, y `backend` debe estar sano para iniciar `frontend`. La del backend consulta `/actuator/health/readiness` dentro del contenedor (está definida en `backend/Dockerfile`; como la imagen no incluye `curl` ni `wget`, usa `/dev/tcp` de bash). nginx solo expone el estado público en `/healthz` (reenvía a `/actuator/health` y responde solo el estado público, `{"groups":["liveness","readiness"],"status":"UP"}`); ninguna otra ruta de Actuator es accesible desde fuera. Para ver el estado:
 
 ```bash
 docker compose -f infra/docker-compose.yml --env-file infra/.env ps
@@ -102,7 +103,7 @@ Si agregas `--wait` a `up -d --build`, el comando termina cuando todos los servi
 
 ### Prueba de humo
 
-`infra/smoke.sh` construye y levanta un stack aislado con los usuarios y los datos de demostración, espera a que esté sano, comprueba `GET /api/v1/system/info` y la interfaz en `/` a través de nginx, inicia sesión con `estudiante@unmsm.edu.pe`, verifica que `GET /api/v1/requests` devuelva sus solicitudes de demostración y que `GET /api/v1/notifications` exija sesión (401 sin token) y liste sus notificaciones, y finalmente elimina el stack con sus volúmenes. No usa tu `infra/.env`: genera un archivo de entorno temporal con secretos aleatorios. El CI la ejecuta (dentro de `infra/e2e.sh`, ver la sección 8) después de las pruebas del backend y del frontend.
+`infra/smoke.sh` construye y levanta un stack aislado con los usuarios y los datos de demostración, espera a que esté sano, comprueba `GET /api/v1/system/info`, `GET /healthz` y la interfaz en `/` a través de nginx, inicia sesión con `estudiante@unmsm.edu.pe`, verifica que `GET /api/v1/requests` devuelva sus solicitudes de demostración y que `GET /api/v1/notifications` exija sesión (401 sin token) y liste sus notificaciones, y finalmente elimina el stack con sus volúmenes. No usa tu `infra/.env`: genera un archivo de entorno temporal con secretos aleatorios. El CI la ejecuta (dentro de `infra/e2e.sh`, ver la sección 8) después de las pruebas del backend y del frontend.
 
 ```bash
 bash infra/smoke.sh

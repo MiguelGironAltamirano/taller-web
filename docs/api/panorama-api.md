@@ -132,6 +132,7 @@ cliente
         ├── /api/           → proxy_pass al backend (Spring Boot)
         ├── /v3/api-docs    → proxy_pass al backend (OpenAPI)
         ├── /swagger-ui/    → proxy_pass al backend (Swagger UI)
+        ├── /healthz        → /actuator/health del backend (solo el estado público)
         └── /               → SPA estática (React)
 ```
 
