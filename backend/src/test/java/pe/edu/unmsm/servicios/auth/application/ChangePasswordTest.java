@@ -74,6 +74,11 @@ class ChangePasswordTest {
 		}
 
 		@Override
+		public boolean existsByRole(Role role) {
+			return users.stream().anyMatch(u -> u.role() == role);
+		}
+
+		@Override
 		public User register(User user) {
 			users.add(user);
 			return user;

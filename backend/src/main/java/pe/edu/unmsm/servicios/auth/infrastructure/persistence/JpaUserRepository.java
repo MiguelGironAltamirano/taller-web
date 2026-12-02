@@ -39,6 +39,11 @@ class JpaUserRepository implements UserRepository {
 	}
 
 	@Override
+	public boolean existsByRole(Role role) {
+		return repository.existsByRole(role.name());
+	}
+
+	@Override
 	public User register(User user) {
 		if (repository.findByEmail(user.email()).isPresent()) {
 			throw new EmailAlreadyRegisteredException(user.email());
