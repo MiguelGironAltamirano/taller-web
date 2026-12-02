@@ -124,6 +124,34 @@ http_get "$BASE_URL/" "$WORK_DIR/index.html"
 grep -q '<div id="root">' "$WORK_DIR/index.html" || fail "index.html does not contain the SPA root"
 echo "    index.html OK"
 
+# Headers chosen after the OWASP ZAP baseline scan (frontend/security-headers.conf): checked on the real responses,
+# because a header written in nginx.conf can still be lost by a location that sets its own.
+expect_headers() {
+  local file=$1 what=$2
+  shift 2
+  for header in "$@"; do
+    grep -qi "^$header" "$file" || fail "$what lacks '$header': $(tr -d '\r' <"$file" | tr '\n' '|')"
+  done
+}
+
+step "GET / sends the security headers and asks to be revalidated"
+curl -s -o /dev/null -D "$WORK_DIR/root.headers" "$BASE_URL/"
+expect_headers "$WORK_DIR/root.headers" "/" \
+  'content-security-policy: default-src' 'x-frame-options: deny' 'x-content-type-options: nosniff' \
+  'strict-transport-security: max-age=31536000' 'permissions-policy: camera=()' \
+  'cross-origin-opener-policy: same-origin' 'cross-origin-resource-policy: same-origin' 'cache-control: no-cache'
+echo "    security headers OK"
+
+step "GET /assets/* is cached for a year; a missing asset is a 404, not the SPA"
+asset=$(grep -o '/assets/[^"]*\.js' "$WORK_DIR/index.html" | head -1)
+[[ -n "$asset" ]] || fail "index.html references no /assets/*.js"
+curl -s -o /dev/null -D "$WORK_DIR/asset.headers" "$BASE_URL$asset"
+expect_headers "$WORK_DIR/asset.headers" "$asset" \
+  'cache-control: public, max-age=31536000, immutable' 'cross-origin-resource-policy: same-origin'
+code=$(curl -s -o /dev/null -w '%{http_code}' "$BASE_URL/assets/does-not-exist.js")
+[[ "$code" == "404" ]] || fail "a missing asset answered $code (expected 404)"
+echo "    $asset cached, missing asset 404 OK"
+
 # Encodes a value as a JSON string literal (quotes and backslashes escaped), so any password can be sent.
 json_string() {
   local value=${1//\\/\\\\}
