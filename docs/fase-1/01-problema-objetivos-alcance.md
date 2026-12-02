@@ -78,5 +78,5 @@ Las cuentas de Técnico, Supervisor y Administrador las crea un Administrador. E
 |---|---|
 | Poco tiempo entre la Fase I y el MVP | MVP recortado al flujo central; documentación en paralelo |
 | Problemas de despliegue descubiertos tarde | Desplegar un esqueleto en staging desde el Sprint 0 |
-| Recursos limitados de la VPS | Medir el consumo y ajustar la decisión de observabilidad (D3) |
+| Crédito y plazo limitados de la prueba gratuita de Railway | Revisar el consumo y ajustar la decisión de observabilidad (D3) |
 | Incorporación del grupo a mitad del proyecto | Arquitectura por feature, ramas por feature, documentación en `docs/` |

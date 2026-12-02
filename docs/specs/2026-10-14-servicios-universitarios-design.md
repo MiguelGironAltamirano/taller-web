@@ -209,18 +209,19 @@ En cada pull request y push a `dev` o `main`:
 - Frontend: lint, verificación de tipos, pruebas y build.
 - SAST y análisis de dependencias.
 
-### 10.3 CD (Dokploy en VPS propia)
+### 10.3 CD (Railway)
 
-- Dos aplicaciones Docker Compose en Dokploy: **staging** (rama `dev`) y **producción** (rama `main`), con despliegue automático por push.
-- Servicios por entorno: backend, frontend (build estático servido por Nginx) y MySQL con volumen persistente.
-- Variables y secretos configurados en Dokploy, nunca en el repositorio.
-- HTTPS gestionado por Dokploy.
+- Dos ambientes en Railway, en cuentas distintas: **staging** (rama `dev`) y **producción** (rama `main`, se desplegará con la misma lógica).
+- Servicios por entorno: backend, frontend (build estático servido por Nginx) y MySQL con volumen persistente. Railway construye los Dockerfiles del repositorio.
+- Despliegue desde GitHub Actions, solo después de que el CI termine en verde.
+- Variables y secretos configurados en Railway y en GitHub, nunca en el repositorio.
+- HTTPS gestionado por Railway. Procedimiento: [despliegue en Railway](../despliegue-railway.md).
 
 ## 11. Roadmap
 
 | Etapa | Semanas | Entregable | Contenido |
 |-------|---------|------------|-----------|
-| Sprint 0: Base | 8 | Repositorio y despliegue funcionando | Monorepo, `main` y `dev`, CI básico, docker-compose, Flyway, primer despliegue en Dokploy (staging) |
+| Sprint 0: Base | 8 | Repositorio y despliegue funcionando | Monorepo, `main` y `dev`, CI básico, docker-compose, Flyway, primer despliegue en staging |
 | Sprint 1: MVP | 8–9 | MVP de punta a punta | auth, requests (crear, listar, detalle), workflow (estados, asignación, historial), seed de catálogos. Pantallas: login, mis solicitudes, nueva solicitud, bandeja del supervisor y bandeja del técnico |
 | Fase I (en paralelo) | 8–9 | Documento de especificación | Problema, justificación, actores, alcance, requerimientos, épicas, historias de usuario con escenarios BDD, arquitectura, wireframes y prototipo (frontend contra MSW) |
 | Presentación parcial | 10 | Informe y demo | Fase I más evidencia del MVP |
@@ -239,13 +240,13 @@ En cada pull request y push a `dev` o `main`:
 | Riesgo | Mitigación |
 |--------|------------|
 | Dos semanas para Fase I y MVP | MVP recortado al flujo central; documentación de Fase I en paralelo |
-| Problemas de despliegue descubiertos tarde | Desplegar un esqueleto en Dokploy en el Sprint 0 |
-| Recursos limitados de la VPS para staging, producción y observabilidad | Medir consumo en el Sprint 0; ajustar la decisión D3 |
+| Problemas de despliegue descubiertos tarde | Desplegar pronto un esqueleto en staging |
+| Crédito y plazo limitados de la prueba gratuita de Railway | Revisar el consumo y encender producción solo cuando se necesite |
 | Incorporación del grupo a mitad del proyecto | Arquitectura por feature, ramas por feature, documentación en `docs/` |
 
 ## 13. Decisiones abiertas
 
 - **D1 — Repositorio remoto:** cuenta de GitHub, visibilidad del repositorio y credenciales para hacer push con la identidad UNMSM.
-- **D2 — Dominios:** subdominios de staging y producción en la VPS.
-- **D3 — Observabilidad:** Prometheus + Grafana en la misma VPS o un servicio externo, según los recursos medidos en el Sprint 0.
+- **D2 — Dominios:** se usan los dominios que genera Railway; queda abierto un dominio propio.
+- **D3 — Observabilidad:** disponibilidad con Uptime Kuma en Railway; queda abierto dónde alojar Prometheus y Grafana.
 - **D4 — Fechas exactas:** confirmar las fechas de la semana 10 y la semana 16.

@@ -10,14 +10,14 @@ flowchart TB
     subgraph Navegador
         FE["Frontend<br/>React + Vite + TypeScript"]
     end
-    subgraph VPS["VPS con Dokploy (staging y producción)"]
+    subgraph RW["Railway (una cuenta para staging y otra para producción)"]
         NG["Nginx<br/>build estático del frontend"]
         BE["Backend<br/>Spring Boot · API REST /api/v1"]
         DB[("MySQL 8<br/>volumen persistente")]
         VOL[("Volumen de evidencias")]
     end
     OBS["Observabilidad<br/>logs JSON · métricas Prometheus · trazas OpenTelemetry"]
-    CI["GitHub Actions<br/>CI en cada pull request"]
+    CI["GitHub Actions<br/>CI y despliegue"]
 
     U --> FE
     FE -- "HTTPS" --> NG
@@ -25,7 +25,7 @@ flowchart TB
     BE --> DB
     BE --> VOL
     BE -.-> OBS
-    CI -.-> VPS
+    CI -. "despliega tras el CI en verde" .-> RW
 ```
 
 El navegador recibe el frontend como archivos estáticos y habla con la API por HTTPS. El token de acceso vive en memoria; el de renovación, en una cookie `HttpOnly`, `Secure`, `SameSite=Strict`.
@@ -165,8 +165,10 @@ flowchart LR
 
 - Commits con Conventional Commits.
 - **CI** (GitHub Actions) en cada pull request y push a `dev` o `main`: backend con `mvn verify`; frontend con lint, verificación de tipos, pruebas y build.
-- **CD** (Dokploy en una VPS propia): una aplicación Docker Compose por entorno, con backend, frontend servido por Nginx y MySQL con volumen persistente; despliegue automático por push; HTTPS gestionado por Dokploy.
+- **CD** (GitHub Actions y Railway): en cada push a `dev`, el job `deploy-staging` sube el código a Railway solo si `backend`, `frontend` y `smoke and e2e` terminan en verde; después verifica el healthcheck, el commit publicado y ejecuta el smoke sobre staging. Railway construye los Dockerfiles, ejecuta MySQL con volumen persistente y gestiona HTTPS.
+- **Producción** (`main`): se desplegará en otra cuenta de Railway, con la misma lógica que `dev`.
+- Procedimiento y variables: [despliegue en Railway](../despliegue-railway.md).
 
 ## 9. Observabilidad
 
-Logs estructurados en JSON con identificador de traza, métricas con Actuator y Micrometer (endpoint Prometheus) y trazas con OpenTelemetry. Los paneles y las alertas se construyen en la Fase IV (decisión abierta D3: Prometheus y Grafana en la misma VPS o un servicio externo).
+Logs estructurados en JSON con identificador de traza, métricas con Actuator y Micrometer (endpoint Prometheus) y trazas con OpenTelemetry. Los paneles y las alertas se construyen en la Fase IV (decisión abierta D3: Prometheus y Grafana en Railway o un servicio externo).

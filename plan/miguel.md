@@ -21,7 +21,7 @@ Dejar la base sobre la que trabaja el resto del equipo: esquema de base de datos
 - Enrutado, layout, navegación por rol, rutas protegidas, páginas de login y registro, sesión con el token de acceso en memoria y renovación automática (`app/`, `features/auth`).
 
 **Infraestructura y documentación**
-- CI/CD en GitHub Actions y despliegue en Dokploy (staging desde `dev`, producción desde `main`).
+- CI/CD en GitHub Actions y despliegue en Railway (staging desde `dev`, producción desde `main` en otra cuenta).
 - SAST en CI, DAST sobre staging y revisión OWASP Top 10.
 - Observabilidad: Uptime Kuma, logs estructurados con identificador de traza, métricas (Actuator/Micrometer) y alertas.
 - Manual técnico de plataforma, seguridad, despliegue y observabilidad.
@@ -46,7 +46,7 @@ Pantallas: inicio de sesión, registro de solicitante, layout con navegación po
 |---|---|
 | 8–10 | Esquema y usuarios de demostración; seguridad JWT; registro, login, refresh y logout; `GET /me`; shell del frontend con login y registro; integración de las ramas de autenticación en `dev` |
 | 10 | **Presentación parcial** (todos) |
-| 10–12 | Entorno de producción en Dokploy; SAST y análisis de dependencias en CI; revisión OWASP de la autenticación |
+| 10–12 | Entorno de producción en Railway; SAST y análisis de dependencias en CI; revisión OWASP de la autenticación |
 | 13–14 | DAST (OWASP ZAP) sobre staging; Uptime Kuma, logs estructurados, métricas y alertas; soporte de integración y despliegue |
 | 15 | Manual técnico de plataforma, seguridad, despliegue y observabilidad |
 | 16 | **Sustentación final** (todos) |

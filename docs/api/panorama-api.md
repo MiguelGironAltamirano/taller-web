@@ -128,7 +128,7 @@ nginx actúa hoy como gateway liviano para todo el tráfico:
 
 ```
 cliente
-  └── nginx :80 (o :443 vía proxy de Dokploy/Railway)
+  └── nginx :80 (o :443 vía proxy de Railway)
         ├── /api/           → proxy_pass al backend (Spring Boot)
         ├── /v3/api-docs    → proxy_pass al backend (OpenAPI)
         ├── /swagger-ui/    → proxy_pass al backend (Swagger UI)
