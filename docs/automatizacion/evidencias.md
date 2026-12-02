@@ -22,12 +22,9 @@ One section per automation or drill, with date and author. Plan: [`plan-automati
 | Check | Status |
 |---|---|
 | Variable present in the Compose file | Done (edited) |
+| Variable documented in `infra/.env.example` | Done |
 | `docker compose logs backend` shows one JSON line per event | **Pending**: Docker is not installed on the author's machine; to be checked by whoever runs the stack |
-| CI green | Pending (PR not opened yet) |
-
-### Pending
-
-- Document the variable in `infra/.env.example` (the author's tooling could not edit that file).
+| CI green | Done on PR #61, commit `d0126ea` (`backend`, `frontend`, `smoke and e2e`, CodeQL) |
 
 ---
 
