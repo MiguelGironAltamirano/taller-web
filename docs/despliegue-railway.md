@@ -36,6 +36,8 @@ Solo `frontend` tiene dominio público. La SPA llama `/api/` en el mismo origen;
    | `APP_EVIDENCES_STORAGE_PATH` | `/app/evidences` |
    | `APP_AUTH_REFRESH_COOKIE_SECURE` | `true` |
    | `APP_CORS_ALLOWED_ORIGINS` | vacío |
+   | `APP_BOOTSTRAP_ADMIN_EMAIL` | vacío en demo; en producción sin seeds, el correo `@unmsm.edu.pe` del primer administrador (se crea solo si no existe ninguno) |
+   | `APP_BOOTSTRAP_ADMIN_PASSWORD` | vacío en demo; en producción, contraseña inicial (8 a 72 caracteres, letras y números). Cambiarla en la aplicación y eliminar ambas variables tras el primer arranque |
 
    La ubicación `seed-dev` crea los usuarios de [la guía, §6](guia-levantamiento.md#6-usuarios-de-demostración) y `seed-demo` crea solicitudes de ejemplo. **No usar esos seeds en producción.** La imagen del backend incluye la comprobación de salud `/actuator/health/readiness`.
 6. Esperar a que MySQL, backend y frontend estén activos. Revisar los logs del backend para confirmar que Flyway aplica las migraciones y no hay errores. Si el backend no resuelve MySQL o falla la escritura de evidencias, corregir las referencias o el volumen antes de publicar la URL.
