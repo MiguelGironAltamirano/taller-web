@@ -136,3 +136,75 @@ With the backend stopped, requests did not fail at once: they hung until Kuma's 
 
 1. Kuma request timeout lowered to 10 s on every monitor. Expected worst-case detection: about 90 s.
 2. `/healthz` fails fast in nginx when the backend does not answer (PR `fix/healthz-fast-fail`).
+
+---
+
+## Drill 2: the build fails
+
+**Author:** David Sevan · 2026-12-03 (UTC; 2026-12-02 evening in Lima) · staging
+
+Staging is deployed by the `deploy-staging` job of `ci.yml`, which runs `railway up` from the runner. The drill runs the same command from a local branch, so nothing reaches `dev` and no PR is needed. Branch `drill/broken-build` (local only, not pushed) adds `&& exit 1` to the Maven step of `backend/Dockerfile`.
+
+| Event | Time (UTC) | Source |
+|---|---|---|
+| `railway up` for the `backend` service | 00:39:46 | Railway CLI |
+| Deployment `96b7942d` created | 00:39:52 | Railway API |
+| `Build Failed: ... Failed to build an image`, CLI exit code 1 | 00:40:33 | Railway CLI |
+
+Result:
+
+- `96b7942d` is `FAILED`. The previous deployment `bd2f9d3c` stays `SUCCESS`.
+- Right after the failure `/api/v1/system/info` still reported commit `8da684c` and `/healthz` answered `UP`. The Web, API and Salud monitors stayed green.
+- A failed build never touches the running service, so there is no downtime.
+
+---
+
+## Drill 3: the new version does not start
+
+**Author:** David Sevan · 2026-12-03 (UTC) · staging
+
+Branch `drill/no-start` (local only, not pushed): `backend/start.sh` starts Java with `--server.port=not-a-port`. The image builds, but Spring Boot fails at startup.
+
+| Event | Time (UTC) | Source |
+|---|---|---|
+| `railway up` for the `backend` service | 00:41:06 | Railway CLI |
+| Deployment `e0a4ed32` created | 00:41:07 | Railway API |
+| Kuma sends `Staging · Salud` down (`503`) and `Staging · API` down (`timeout of 10000ms exceeded`) | about 00:43 (7:43 PM Lima) | Telegram |
+| `1/1 replicas never became healthy! Healthcheck failed!`, CLI exit code 1 | 00:46:57 | Railway CLI |
+| Restore: `railway up` of `dev` (`8da684c`), deployment `ec824725` | 00:51:28 | Railway CLI |
+| `Deploy complete` | 00:51:53 | Railway CLI |
+| `/healthz` answers `200 UP`, API serves `8da684c` again | 00:52:00 | curl |
+
+![Telegram alerts during drill 3](img/drill-3-telegram.jpg)
+
+Result:
+
+- `e0a4ed32` is `FAILED`: the healthcheck on `/actuator/health/readiness` never passed.
+- **The expected behaviour did not happen.** The plan expected Railway to keep serving the previous version. Instead staging answered `503` from about 00:41 to 00:51 UTC (about 10 minutes; the alert at about 00:43 puts detection at about 2 minutes), until the previous code was deployed again by hand.
+- The `Web` monitor stayed up because nginx keeps serving the SPA.
+
+### Finding
+
+The `backend` service has a volume (`backend-volume`, mounted at `/app/evidences`; checked with the Railway API). A Railway volume can be attached to one running instance at a time, so Railway stops the old instance before it starts the new one. When the new one never becomes healthy there is nothing left serving traffic. The healthcheck stops Railway from marking the new deployment as good, but with a volume it does not keep the old version running.
+
+Consequences:
+
+1. For this service a version that does not start means downtime until someone redeploys or rolls back. Kuma detects it in about 2 minutes, which is what the monitoring is for.
+2. The CI job `deploy-staging` already fails in `Wait until the deployment is healthy` in this case, so the team is told in GitHub as well.
+3. Possible mitigation, not applied: move the uploaded evidence files out of a volume (object storage), so the backend can be deployed without stopping the old instance.
+
+---
+
+## Drill 6: rollback (feasibility check, not yet run)
+
+**Author:** David Sevan · 2026-12-03 (UTC) · staging
+
+Railway API query on the deployments of `backend`:
+
+| Deployment | Status | `canRollback` |
+|---|---|---|
+| `ec824725` (active) | `SUCCESS` | `true` |
+| `bd2f9d3c`, `c7506802`, `24da8246`, `2ea55d32`, `9c1c074f` | `REMOVED` | `true` |
+| `96b7942d` (drill 2) | `FAILED` | `false` |
+
+Older deployments are `REMOVED` but the API still offers rollback on them, so the drill is feasible. Because of the volume (drill 3) a rollback is expected to restart the backend with a short downtime. The drill measures the time from the rollback to `/api/v1/system/info` reporting the previous commit, and whether the rollback restores the `APP_COMMIT` variable that deployment had.
