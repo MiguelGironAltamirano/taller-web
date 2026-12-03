@@ -195,16 +195,27 @@ Consequences:
 
 ---
 
-## Drill 6: rollback (feasibility check, not yet run)
+## Drill 6: rollback
 
 **Author:** David Sevan · 2026-12-03 (UTC) · staging
 
-Railway API query on the deployments of `backend`:
+Plan step "merge a harmless visible change" was replaced by a marker: the drill deploys the same code with `APP_COMMIT=drill6-new-version`, so `GET /api/v1/system/info` shows which version is serving. Staging is deployed with `railway up` (see drill 2), so nothing reached `dev` and no `git revert` was needed. The rollback uses the Railway API mutation `deploymentRollback`, the same action as the **Rollback** button in *Deployments*.
 
-| Deployment | Status | `canRollback` |
+| Event | Time (UTC) | Source |
 |---|---|---|
-| `ec824725` (active) | `SUCCESS` | `true` |
-| `bd2f9d3c`, `c7506802`, `24da8246`, `2ea55d32`, `9c1c074f` | `REMOVED` | `true` |
-| `96b7942d` (drill 2) | `FAILED` | `false` |
+| Before: active deployment `ec824725`, API serves `8da684c` | 00:58:48 | Railway API, curl |
+| New version: `APP_COMMIT=drill6-new-version` and `railway up`, deployment `5d6f4fea` | 00:58:48 | Railway CLI |
+| API serves `drill6-new-version` | 00:59:34 | curl |
+| Rollback to `ec824725` requested (`deploymentRollback` returns `true`), new deployment `ef0e6bf4` | 00:59:40.7 | Railway API |
+| API unreachable in the sample at +16 s | 00:59:57 | curl, sampled every 5 s |
+| API serves `8da684c` again | 01:00:02 | curl |
 
-Older deployments are `REMOVED` but the API still offers rollback on them, so the drill is feasible. Because of the volume (drill 3) a rollback is expected to restart the backend with a short downtime. The drill measures the time from the rollback to `/api/v1/system/info` reporting the previous commit, and whether the rollback restores the `APP_COMMIT` variable that deployment had.
+- **Rollback time: 22 s** from the request until the API reports the previous commit.
+- **Downtime:** the backend restarts. The API did not answer in the sample at +16 s and was back at +22 s, so the unavailability was shorter than about 20 s (the gap between the last good sample and the first one after).
+- `/healthz` answered `UP` afterwards. Deployment `ef0e6bf4` is `SUCCESS`; the one it replaced (`5d6f4fea`) is `REMOVED`.
+
+### Finding
+
+The rollback restores the code **and the environment variables** of the target deployment: the API served `8da684c` right after it, while the service's `APP_COMMIT` variable still held `drill6-new-version`. The variable was set back to `8da684c` by hand afterwards (without redeploying). Until it is corrected, a manual redeploy would report the wrong commit; a normal CI deploy overwrites `APP_COMMIT` anyway.
+
+The deployments of drill 3 and earlier appear as `REMOVED` in the list, but the Railway API reported `canRollback=true` for them. This drill rolled back to the previous deployment only; rolling back to an older removed one was not tried.
