@@ -1,0 +1,67 @@
+name: Performance validation
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ['feature/**', 'fix/**']
+    paths:
+      - '.github/workflows/performance.yml'
+      - 'infra/k6/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  performance:
+    name: k6 (${{ matrix.profile }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        profile: [load, stress, spike]
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+      - name: Verify result validation
+        run: node --test infra/k6/validate-results.test.mjs infra/k6/stages.test.mjs
+      - name: Record runner and revision
+        env:
+          TEST_PROFILE: ${{ matrix.profile }}
+        run: |
+          mkdir -p infra/k6/results
+          {
+            echo "commit=$GITHUB_SHA"
+            echo "profile=$TEST_PROFILE"
+            date -u --iso-8601=seconds
+            uname -a
+            lscpu
+            free -m
+            docker version
+          } > infra/k6/results/environment.txt
+      - name: Run the complete profile and validate results
+        env:
+          TEST_PROFILE: ${{ matrix.profile }}
+          K6_PROJECT: ci-performance
+          K6_DOWN: '1'
+        run: |
+          set +e
+          bash infra/k6/run.sh "$TEST_PROFILE" > infra/k6/results/run.log 2>&1
+          status=$?
+          set -e
+          tail -n 100 infra/k6/results/run.log
+          node infra/k6/validate-results.mjs "$TEST_PROFILE" "$status"
+      - name: Preserve measurements and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: k6-${{ matrix.profile }}-${{ github.sha }}
+          path: infra/k6/results/
+          retention-days: 30
+          if-no-files-found: error

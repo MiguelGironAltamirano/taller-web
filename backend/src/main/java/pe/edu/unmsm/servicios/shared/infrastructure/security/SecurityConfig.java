@@ -31,6 +31,7 @@ import org.springframework.security.oauth2.server.resource.authentication.JwtGra
 import org.springframework.security.oauth2.server.resource.web.BearerTokenResolver;
 import org.springframework.security.oauth2.server.resource.web.DefaultBearerTokenResolver;
 import org.springframework.security.web.SecurityFilterChain;
+import org.springframework.security.web.csrf.CookieCsrfTokenRepository;
 import org.springframework.security.web.header.writers.ReferrerPolicyHeaderWriter.ReferrerPolicy;
 import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
@@ -49,13 +50,15 @@ class SecurityConfig {
 	@Bean
 	SecurityFilterChain apiSecurity(HttpSecurity http, ProblemDetailsSecurityHandler problems) throws Exception {
 		return http
-				.csrf(csrf -> csrf.disable())
+				.csrf(csrf -> csrf.csrfTokenRepository(new CookieCsrfTokenRepository())
+						.requireCsrfProtectionMatcher(new CookieSessionCsrfMatcher()))
 				.cors(Customizer.withDefaults())
 				.headers(headers -> headers
 						.referrerPolicy(referrer -> referrer.policy(ReferrerPolicy.NO_REFERRER))
 						.frameOptions(frame -> frame.deny()))
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
+						.requestMatchers("/actuator/metrics", "/actuator/metrics/**", "/actuator/prometheus").hasRole("ADMINISTRADOR")
 						.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/v1/auth/password").authenticated()
 						.requestMatchers(PUBLIC_PATHS).permitAll()
 						.anyRequest().authenticated())
@@ -81,7 +84,7 @@ class SecurityConfig {
 			CorsConfiguration cors = new CorsConfiguration();
 			cors.setAllowedOrigins(origins);
 			cors.setAllowedMethods(List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"));
-			cors.setAllowedHeaders(List.of("Authorization", "Content-Type"));
+			cors.setAllowedHeaders(List.of("Authorization", "Content-Type", "X-Requested-With"));
 			cors.setAllowCredentials(true);
 			source.registerCorsConfiguration("/**", cors);
 		}

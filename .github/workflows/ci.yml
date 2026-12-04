@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main, dev]
+    branches: [main, dev, 'feature/**', 'fix/**']
 
 permissions:
   contents: read
@@ -43,7 +43,7 @@ jobs:
           cache: pnpm
           cache-dependency-path: frontend/pnpm-lock.yaml
       - run: pnpm install --frozen-lockfile
-      - run: pnpm audit --prod --audit-level=high
+      - run: pnpm audit --audit-level=high
       - run: pnpm lint
       - run: pnpm typecheck
       - run: pnpm test
@@ -84,12 +84,29 @@ jobs:
             frontend/test-results
           retention-days: 7
 
+  observability:
+    name: metrics and traces
+    needs: backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - name: Verify protected metrics and HTTP trace export
+        run: bash infra/observability/smoke.sh
+      - name: Upload observability evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: observability-evidence
+          path: infra/observability/results/
+          retention-days: 14
+
   # Continuous delivery to staging: only after every check above is green on a push to dev. Each service is a
   # separate job so GitHub shows one deployment per service in the staging environment. The Railway services have
   # no repository source connected; this job is the only way new code reaches them.
   deploy-staging:
     name: deploy ${{ matrix.service }} (staging)
-    needs: [backend, frontend, smoke]
+    needs: [backend, frontend, smoke, observability]
     if: github.event_name == 'push' && github.ref == 'refs/heads/dev'
     runs-on: ubuntu-latest
     timeout-minutes: 25

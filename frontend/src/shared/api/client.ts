@@ -45,8 +45,11 @@ function toUrl(path: string, query?: QueryParams): string {
   return url.toString()
 }
 
-function send(method: Method, path: string, body?: unknown, query?: QueryParams): Promise<Response> {
+function send(method: Method, path: string, body?: unknown, query?: QueryParams, signal?: AbortSignal): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' }
+  if (method === 'POST' && (path === '/auth/refresh' || path === '/auth/logout')) {
+    headers['X-Requested-With'] = 'XMLHttpRequest'
+  }
   const session = sessionStore.get()
   if (session) headers.Authorization = `Bearer ${session.accessToken}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'
@@ -55,6 +58,7 @@ function send(method: Method, path: string, body?: unknown, query?: QueryParams)
     headers,
     credentials: 'include',
     body: body === undefined ? undefined : JSON.stringify(body),
+    signal,
   })
 }
 
@@ -95,17 +99,19 @@ async function toError(response: Response): Promise<ApiError> {
   return new ApiError(response.status, response.statusText)
 }
 
-async function request<T>(method: Method, path: string, body?: unknown, query?: QueryParams): Promise<T> {
-  let response = await send(method, path, body, query)
+async function request<T>(method: Method, path: string, body?: unknown, query?: QueryParams, signal?: AbortSignal): Promise<T> {
+  signal?.throwIfAborted()
+  let response = await send(method, path, body, query, signal)
   if (response.status === 401 && !path.startsWith('/auth/') && (await refreshSession())) {
-    response = await send(method, path, body, query)
+    signal?.throwIfAborted()
+    response = await send(method, path, body, query, signal)
   }
   if (!response.ok) throw await toError(response)
   if (response.status === 204) return undefined as T
   return (await response.json()) as T
 }
 
-export const apiGet = <T>(path: string, query?: QueryParams) => request<T>('GET', path, undefined, query)
+export const apiGet = <T>(path: string, query?: QueryParams, signal?: AbortSignal) => request<T>('GET', path, undefined, query, signal)
 export const apiPost = <T>(path: string, body?: unknown) => request<T>('POST', path, body)
 export const apiPut = <T>(path: string, body?: unknown) => request<T>('PUT', path, body ?? {})
 export const apiPatch = <T>(path: string, body?: unknown) => request<T>('PATCH', path, body ?? {})

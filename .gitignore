@@ -23,3 +23,5 @@ Thumbs.db
 
 # Raw results of the load tests (infra/k6/run.sh); the figures go to docs/calidad/informe-pruebas-carga.md
 infra/k6/results/
+infra/observability/.scrape-password
+infra/observability/results/

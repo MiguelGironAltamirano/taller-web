@@ -23,6 +23,9 @@ public class ManageSystemSettings {
 		if (autoCloseHours <= 0) {
 			throw new InvalidSettingsException(Map.of("autoCloseHours", "Ingresa horas mayores a 0."));
 		}
+		if (emailNotifications) {
+			throw new InvalidSettingsException(Map.of("emailNotifications", "El envío por correo no está disponible. Las notificaciones se reciben dentro de la aplicación."));
+		}
 		SystemSettings settings = new SystemSettings(autoCloseHours, emailNotifications, triageSuggestions);
 		store.save(settings, actorId);
 		return settings;

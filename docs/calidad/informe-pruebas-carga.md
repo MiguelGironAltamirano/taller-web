@@ -1,5 +1,7 @@
 # Informe de pruebas de carga y estrés (k6)
 
+> Seguimiento 2026-12-04: la optimización de consultas está implementada y las mediciones se repitieron. Las secciones 1–6 conservan el informe original de noviembre; la sección 7 presenta los nuevos resultados, entornos y límites. No se comparan porcentajes de mejora entre máquinas diferentes.
+
 Responsable: Lita. Ejecutado el 2026-11-20 sobre `dev` (con la corrección de la sección 5.1). Requerimiento: RNF-10. Plan y umbrales: [plan de pruebas §6](plan-de-pruebas.md#6-pruebas-de-carga-y-estrés-k6). Scripts: [`infra/k6/`](../../infra/k6/).
 
 ## 1. Resumen
@@ -151,3 +153,71 @@ bash infra/k6/run.sh spike     # 4 min
 - **Para apagar la pila al terminar:** `K6_DOWN=1`.
 - **Requisito:** Docker. k6 no se instala, se usa su imagen.
 - **Datos de la pila:** la pila de carga lleva datos de demostración. Nunca se debe apuntar estos scripts a producción.
+
+## 7. Repetición de cierre (2026-12-04)
+
+Código medido: `bd6cdb7767fdaf73cfa904145878995d8b24681a`, con la optimización de `JdbcRequestQueries`. [Workflow 47436646987](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436646987), perfiles completos y separados, sin tráfico intensivo contra Railway. [Evidencia numérica y entornos](../automatizacion/resultados/cierre-2026-12-04.json).
+
+### Entorno y método
+
+- Runners Ubuntu de Actions: 4 CPU virtuales, aproximadamente 16 GB de RAM. Carga: AMD EPYC 9V45; estrés: AMD EPYC 7763; picos: AMD EPYC 9V74. El generador k6 comparte el runner con nginx, backend y MySQL.
+- Imágenes de producción y MySQL 8.4, datos ficticios y 20.066 solicitudes en cada pila. Mismos perfiles y umbrales del plan; k6 1.4.2. Se conservaron JSON y CSV de recursos como artifacts por 30 días, además del resumen versionado.
+- La bajada de picos ahora tiene su propio tramo `drop-150-10`; la recuperación empieza cuando ya hay 10 usuarios. Las etiquetas usan el tiempo del escenario y comparten la definición de etapas con el ejecutor. Siete controles locales verifican límites y aceptación de resultados.
+- No es una comparación controlada con noviembre: cambian máquina, CPU disponible y entorno. No se atribuyen porcentajes de mejora ni se extrapola capacidad de producción/Railway.
+
+### Carga: aprobada
+
+12.933 peticiones; 0 errores; 100 % de checks. 20 usuarios de login y 50 de bandeja con las duraciones originales.
+
+| Métrica | Medición | Umbral |
+|---|---|---|
+| Login p95 | 78,38 ms | < 800 ms |
+| Listado p95 / p99 | 56,37 / 139,57 ms | < 500 / 1.000 ms |
+| Contadores p95 | 23,45 ms | < 400 ms |
+| Errores en ambos escenarios | 0 % | < 1 % |
+
+### Estrés: saturación encontrada y recuperación aprobada
+
+79.639 peticiones; 0 errores; 100 % de checks. Rampa/sostenimiento hasta 200 usuarios durante 10 minutos, 1 minuto de bajada y 2 de recuperación.
+
+| Tramo | Listado p95 | Lectura |
+|---|---|---|
+| 0–50 | 95,51 ms | Cumple < 1 s |
+| 50–100 | 179,70 ms | Cumple |
+| 100–150 | 618,54 ms | Cumple |
+| 150–200 | 1.269,74 ms | Supera 1 s: inicio del tramo de saturación |
+| Sostener 200 | 1.689,03 ms | Saturado |
+| Bajada 200–20 | 1.088,73 ms | Continúa la cola durante la bajada |
+| Recuperación con 20 | 82,98 ms | Cumple < 500 ms y errores < 1 % |
+
+k6 termina con **99** por esos tres umbrales de latencia superados. El job aprueba el criterio ya documentado para estrés: recuperar el servicio al bajar la carga. No convierte los tramos saturados en aprobados; el JSON conserva cada `ok: false` y el código de salida. Se rechazan errores de ejecución, resultados faltantes o recuperación fallida. No se conoce el número exacto de usuarios del punto de quiebre dentro del tramo de 150–200.
+
+### Picos: aprobada
+
+18.417 peticiones; 0 errores; 100 % de checks. Pico de 10 a 150 usuarios en 10 s, sostenimiento y retorno a 10.
+
+| Tramo | Listado p95 | Umbral |
+|---|---|---|
+| Base 10 | 65,93 ms | < 500 ms |
+| Pico 150 | 590,22 ms | < 2.000 ms |
+| Recuperación 10 | 56,19 ms | < 500 ms |
+
+La primera corrida (`87dfa09`) falló: recuperación p95 519,95 ms. Se encontró que incluía peticiones de la bajada, se separaron los tramos y se repitió sin modificar los umbrales. Como los runners también cambian de CPU, no se atribuye toda la diferencia numérica únicamente a esa corrección.
+
+### Recursos
+
+CPU expresada como porcentaje agregado: 100 % equivale a un núcleo lógico. Son muestras periódicas, no un perfilador de consultas.
+
+| Perfil | MySQL CPU media / máxima | Backend CPU media / máxima | Memoria máxima MySQL / backend |
+|---|---|---|---|
+| Carga | 41,44 / 76,53 % | 49,44 / 110,09 % | 503,8 / 513,4 MiB |
+| Estrés | 223,32 / 355,86 % | 27,81 / 78,64 % | 501,6 / 535,6 MiB |
+| Picos | 108,15 / 343,36 % | 28,14 / 89,40 % | 503,7 / 627,1 MiB |
+
+MySQL llega a utilizar gran parte de las cuatro CPU del runner bajo estrés. Esto es consistente con saturación de esa pila, pero no reemplaza un perfilado nuevo de SQL ni demuestra por sí solo la causa de cada petición lenta.
+
+### Reproducción automatizada
+
+El workflow **Performance validation** admite ejecución manual. En ramas `feature/**` y `fix/**` también se ejecuta al modificar `infra/k6/**` o su workflow. Cada perfil usa una pila desechable distinta y publica mediciones, entorno y log. Los comandos locales de la sección 6 siguen disponibles.
+
+Los resultados son evidencia de rendimiento del código indicado. La aceptación con personas y la publicación final se controlan en el [estado de cierre](estado-cierre.md).

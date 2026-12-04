@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { cn } from '../../shared/lib/cn'
 import { normalizeText } from '../../shared/lib/format'
-import { Icon, type IconName } from '../../shared/ui'
+import { Button, Icon, type IconName } from '../../shared/ui'
 
 export type PaletteItem = { label: string; hint: string; icon: IconName; run: () => void }
 
@@ -10,11 +10,14 @@ type Props = {
   items: PaletteItem[]
   /** Resultados de solicitudes según el texto escrito (ya filtrados por el llamador). */
   searchRequests: (query: string) => PaletteItem[]
+  onQueryChange?: (query: string) => void
+  searchState?: 'loading' | 'error' | null
+  onRetry?: () => void
   onClose: () => void
 }
 
 /** Paleta de comandos (Ctrl+K): salta a una solicitud o ejecuta una acción. */
-export function CommandPalette({ items, searchRequests, onClose }: Props) {
+export function CommandPalette({ items, searchRequests, onQueryChange, searchState, onRetry, onClose }: Props) {
   const [query, setQuery] = useState('')
   const [active, setActive] = useState(0)
   const inputRef = useRef<HTMLInputElement>(null)
@@ -60,8 +63,10 @@ export function CommandPalette({ items, searchRequests, onClose }: Props) {
         <input
           ref={inputRef}
           value={query}
+          maxLength={100}
           onChange={(e) => {
             setQuery(e.target.value)
+            onQueryChange?.(e.target.value)
             setActive(0)
           }}
           role="combobox"
@@ -71,8 +76,15 @@ export function CommandPalette({ items, searchRequests, onClose }: Props) {
           placeholder="Busca por código, texto o acción"
           className="h-12 w-full border-0 border-b border-line bg-transparent px-4 text-[15px] outline-none"
         />
-        <div id="palette-list" role="listbox" className="max-h-80 overflow-auto p-1.5">
-          {results.length === 0 && <div className="p-5 text-center text-muted">Sin resultados</div>}
+        {searchState === 'loading' && <p role="status" className="px-4 text-sm text-muted">Buscando solicitudes…</p>}
+        {searchState === 'error' && (
+          <div role="alert" className="flex items-center justify-between gap-2 p-3 text-sm">
+            No pudimos buscar solicitudes.
+            <Button size="sm" onClick={onRetry}>Reintentar</Button>
+          </div>
+        )}
+        <div id="palette-list" role="listbox" aria-busy={searchState === 'loading'} className="max-h-80 overflow-auto p-1.5">
+          {!searchState && results.length === 0 && <div className="p-5 text-center text-muted">Sin resultados</div>}
           {results.map((item, i) => (
             <button
               key={`${item.label}-${i}`}

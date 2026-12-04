@@ -1,6 +1,6 @@
 # Automation and control evidence
 
-One section per automation or drill, with date and author. Plan: [`plan-automatizacion-control.md`](../../plan-automatizacion-control.md).
+One section per automation or drill, with date and author. Responsibilities: [platform plan](../../plan/miguel.md). Current closure status: [technical review](../calidad/estado-cierre.md).
 
 ---
 

@@ -54,6 +54,19 @@ class SecurityHeadersAndCorsTests {
 	}
 
 	@Test
+	void csrfHeaderIsAllowedOnlyForExplicitlyTrustedOrigins() throws Exception {
+		for (String origin : new String[] { "https://staging.example.pe", "https://evil.example.com" }) {
+			HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/refresh"))
+					.header("Origin", origin)
+					.header("Access-Control-Request-Method", "POST")
+					.header("Access-Control-Request-Headers", "X-Requested-With")
+					.method("OPTIONS", HttpRequest.BodyPublishers.noBody()).build();
+			var response = http.send(request, HttpResponse.BodyHandlers.ofString());
+			assertThat(response.statusCode()).isEqualTo(origin.equals("https://staging.example.pe") ? 200 : 403);
+		}
+	}
+
+	@Test
 	void responsesCarrySecurityHeaders() throws Exception {
 		HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/system/info"))
 				.GET().build();

@@ -5,9 +5,12 @@ import headers from '../security-headers.conf?raw'
 // La CSP de nginx (`default-src 'self'`) bloquea lo que no sea del mismo origen y todo script o estilo en línea.
 describe('index.html respects the Content-Security-Policy', () => {
   it('has no inline script', () => {
-    const scripts = [...html.matchAll(/<script\b([^>]*)>/g)].map((m) => m[1])
+    const scripts = new DOMParser().parseFromString(html, 'text/html').querySelectorAll('script')
     expect(scripts.length).toBeGreaterThan(0)
-    for (const attrs of scripts) expect(attrs).toMatch(/\bsrc="/)
+    for (const script of scripts) {
+      expect(script.hasAttribute('src')).toBe(true)
+      expect(script.textContent?.trim()).toBe('')
+    }
   })
 
   it('loads nothing from another origin (fonts are bundled, not taken from Google)', () => {

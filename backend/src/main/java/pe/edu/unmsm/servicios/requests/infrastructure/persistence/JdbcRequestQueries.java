@@ -97,16 +97,36 @@ class JdbcRequestQueries implements RequestQueries, TechnicianWorkload {
 	public PageView<RequestSummaryView> search(RequestScope scope, RequestListCriteria criteria, Instant now) {
 		List<Object> args = new ArrayList<>();
 		String where = scopeClause(scope, args) + filterClause(criteria, scope.isRequester(), now, args);
-		Long total = jdbc.queryForObject("select count(*)" + FROM + " where " + where, Long.class, args.toArray());
+		Long total = jdbc.queryForObject("select count(*)" + searchFrom(criteria, scope.isRequester(), false)
+				+ " where " + where, Long.class, args.toArray());
 
 		List<Object> pageArgs = new ArrayList<>(args);
 		pageArgs.add(criteria.size());
 		pageArgs.add((long) criteria.page() * criteria.size());
 		String order = (scope.isRequester() ? REQUESTER_ORDER : ORDER).get(criteria.sort());
+		// Select a page of ids before enriching it. Otherwise MySQL may join and sort every request just to return ten.
+		String ids = "select r.id" + searchFrom(criteria, scope.isRequester(), true) + " where " + where
+				+ " order by " + order + " limit ? offset ?";
 		List<RequestSummaryView> items = jdbc.query(
-				SELECT + " where " + where + " order by " + order + " limit ? offset ?",
+				SELECT + " join (" + ids + ") page_ids on page_ids.id = r.id order by " + order,
 				(rs, row) -> summary(rs, now), pageArgs.toArray());
 		return new PageView<>(items, criteria.page(), criteria.size(), total == null ? 0 : total);
+	}
+
+	/** Only joins used by a text filter or priority order are needed while counting or selecting page ids. */
+	private static String searchFrom(RequestListCriteria criteria, boolean requester, boolean sorting) {
+		StringBuilder from = new StringBuilder(" from service_requests r");
+		if (criteria.hasText()) {
+			from.append(" join users u on u.id = r.requester_id")
+					.append(" join categories c on c.id = r.category_id")
+					.append(" join locations room on room.id = r.location_id");
+		}
+		if (sorting && criteria.sort() == RequestSort.PRIORITY) {
+			from.append(requester
+					? " join priorities rp on rp.id = coalesce(r.requested_priority_id, r.priority_id)"
+					: " join priorities p on p.id = r.priority_id");
+		}
+		return from.toString();
 	}
 
 	@Override
@@ -184,7 +204,7 @@ class JdbcRequestQueries implements RequestQueries, TechnicianWorkload {
 		}
 		equal(where, args, "r.area_id", criteria.areaId());
 		equal(where, args, "r.category_id", criteria.categoryId());
-		equal(where, args, requester ? "rp.id" : "r.priority_id", criteria.priorityId());
+		equal(where, args, requester ? "coalesce(r.requested_priority_id, r.priority_id)" : "r.priority_id", criteria.priorityId());
 		equal(where, args, "r.technician_id", criteria.technicianId());
 		if (criteria.unassigned()) {
 			where.append(" and r.technician_id is null");

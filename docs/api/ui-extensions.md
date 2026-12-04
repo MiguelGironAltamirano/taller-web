@@ -2,6 +2,12 @@
 
 Complementa [`contrato-v1.md`](contrato-v1.md) (contrato del MVP). Todo lo de este documento **ya está simulado con MSW** en `frontend/src/mocks/` y lo consume el frontend. Antes de implementar cada endpoint se acuerda aquí (o se mueve a `contrato-v1.md`) con el módulo dueño.
 
+## Colecciones completas en el frontend (2026-12-04)
+
+El límite de `GET /requests` sigue siendo 500 **por página**. Inicio, calendario, reportes, exportación CSV y la vista «Requieren mi atención» recorren todas las páginas necesarias con los mismos filtros y permisos del servidor. La bandeja normal continúa paginada y el tablero conserva su límite visible de 100. La paleta de búsqueda consulta al servidor al escribir (250 ms de espera, hasta 5 coincidencias), sin precargar todas las solicitudes desde cada pantalla.
+
+La carga de una colección es secuencial, admite cancelación y solo publica el resultado cuando está completo. Si falla una página, cambia el total o se repiten códigos entre páginas, se rechaza el conjunto y se ofrece reintentar; no se descarga ni se almacena en caché un resultado parcial como completo. Esto detecta desplazamientos comunes de la paginación; no constituye una instantánea transaccional de solicitudes modificadas simultáneamente. Para volúmenes grandes, una evolución posterior es agregar consultas específicas por vista y exportaciones en el servidor.
+
 > **Nota (2026-10-17):** el contrato completo de comentarios, evidencias, notificaciones y cambio de contraseña (módulo AngelCarrasco) está en [`collaboration-notifications-v1.md`](collaboration-notifications-v1.md). Los endpoints correspondientes en la tabla de abajo ya están acordados; se reproduce aquí solo para referencia cruzada.
 
 **Ya implementado en el backend** (módulos `catalog`, `requests`, `workflow`, `collaboration` y `satisfaction`; ver [`contrato-v1.md`](contrato-v1.md#solicitudes)):
@@ -63,7 +69,7 @@ Convenciones: las mismas del contrato v1 (fechas ISO-8601 UTC, errores `applicat
 | `GET /admin/states` | — | Solo lectura (spec §5) |
 | `GET /admin/triage-rules`, `POST`, `PUT /{id}`, `DELETE /{id}` | `{ keywords[], categoryId, priorityId, active? }` | **Implementado.** Gestión de reglas de triage; ver [`contrato-v1.md`](contrato-v1.md#triage) |
 | `GET /admin/audit?q=` | — | **Implementado.** Eventos derivados del historial de cambios (máx. 40, más recientes primero) |
-| `GET /admin/config`, `PUT /admin/config` | `{ autoCloseHours, emailNotifications, triageSuggestions }` | **Implementado.** `autoCloseHours` entero mayor a 0 |
+| `GET /admin/config`, `PUT /admin/config` | `{ autoCloseHours, emailNotifications, triageSuggestions }` | **Implementado.** `autoCloseHours` entero mayor a 0. `emailNotifications` se conserva por compatibilidad, pero solo admite `false`; `true` devuelve `400` con error de campo porque no hay servicio de correo. Las notificaciones son dentro de la aplicación |
 
 #### Lectura de la configuración desde otros módulos
 

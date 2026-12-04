@@ -6,6 +6,8 @@ Fuentes: [enunciado del curso](../enunciado/Proyecto%20-%20Taller%20de%20constru
 
 ## Qué presentan los estudiantes (enunciado, Fase I)
 
+> Este directorio conserva la documentación del análisis y del primer desarrollo. Los estados fechados son históricos. Para el cierre actual consultar [estado técnico](../calidad/estado-cierre.md); varias funciones antes pendientes ya están implementadas.
+
 | N.º | Entregable | Dónde está |
 |---|---|---|
 | 1 | Problema | [01 Problema, objetivos y alcance](01-problema-objetivos-alcance.md#1-problema) |

@@ -2,7 +2,7 @@ import { http, HttpResponse } from 'msw'
 import { describe, expect, it } from 'vitest'
 import { server } from '../../test/msw-server'
 import { sessionStore } from '../session/session-store'
-import { ApiError, apiGet, apiPost } from './client'
+import { ApiError, apiGet, apiPost, refreshSession } from './client'
 
 describe('apiGet', () => {
   it('returns the parsed JSON body on success', async () => {
@@ -32,6 +32,23 @@ describe('apiGet', () => {
 
 describe('session handling', () => {
   const user = { id: 4, fullName: 'Estudiante Demo', email: 'estudiante@unmsm.edu.pe', role: 'SOLICITANTE' as const, areaId: null }
+
+  it('proves cookie session operations came from the API client', async () => {
+    const seen: Array<string | null> = []
+    server.use(
+      http.post('*/api/v1/auth/refresh', ({ request }) => {
+        seen.push(request.headers.get('X-Requested-With'))
+        return HttpResponse.json({ accessToken: 'new', expiresIn: 900, user })
+      }),
+      http.post('*/api/v1/auth/logout', ({ request }) => {
+        seen.push(request.headers.get('X-Requested-With'))
+        return new HttpResponse(null, { status: 204 })
+      }),
+    )
+    await expect(refreshSession()).resolves.toBe(true)
+    await apiPost('/auth/logout')
+    expect(seen).toEqual(['XMLHttpRequest', 'XMLHttpRequest'])
+  })
 
   it('sends the bearer token and a JSON body with apiPost', async () => {
     sessionStore.set({ accessToken: 'abc', user })

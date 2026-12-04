@@ -1,5 +1,5 @@
 import { keepPreviousData, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
-import { apiDelete, apiGet, apiPost, apiPut, type QueryParams } from '../../shared/api/client'
+import { ApiError, apiDelete, apiGet, apiPost, apiPut, type QueryParams } from '../../shared/api/client'
 import {
   notificationsKey,
   requestCountsKey,
@@ -29,16 +29,38 @@ export function toQueryParams(query: RequestListQuery): QueryParams {
   return { ...rest, status: status?.length ? status.join(',') : undefined }
 }
 
-const fetchPage = (query: RequestListQuery) => apiGet<Page<RequestSummary>>('/requests', toQueryParams(query))
+const fetchPage = (query: RequestListQuery, signal?: AbortSignal) => apiGet<Page<RequestSummary>>('/requests', toQueryParams(query), signal)
+
+/** Sequential bounded requests avoid flooding the API. Never cache or export a partial collection. */
+async function fetchCollection(query: RequestListQuery, signal?: AbortSignal): Promise<Page<RequestSummary>> {
+  const params = { ...query, page: 0, size: MAX_REQUEST_PAGE_SIZE }
+  const first = await fetchPage(params, signal)
+  const items = [...first.items]
+  const codes = new Set(items.map((item) => item.code))
+  const changed = () => new ApiError(409, 'Conflict', 'Las solicitudes cambiaron mientras se cargaban. Inténtalo de nuevo.')
+  const pages = Math.ceil(first.total / MAX_REQUEST_PAGE_SIZE)
+
+  for (let page = 1; page < pages; page++) {
+    const next = await fetchPage({ ...params, page }, signal)
+    if (next.total !== first.total || next.page !== page || next.items.length === 0) throw changed()
+    for (const item of next.items) {
+      if (codes.has(item.code)) throw changed()
+      codes.add(item.code)
+      items.push(item)
+    }
+  }
+  if (items.length !== first.total || codes.size !== first.total) throw changed()
+  return { items, page: 0, size: items.length, total: items.length, totalPages: items.length ? 1 : 0 }
+}
 
 /**
- * Todo lo visible para el usuario (hasta 500), para las vistas que agregan sobre el conjunto completo:
+ * Todo lo visible para el usuario, recorriendo páginas de hasta 500, para las vistas que agregan:
  * Inicio, calendario, reportes y el panel "Requieren tu atención". La bandeja paginada usa `useRequestPage`.
  */
 export function useRequestRows() {
   return useQuery({
     queryKey: requestListKey,
-    queryFn: () => fetchPage({ size: MAX_REQUEST_PAGE_SIZE }),
+    queryFn: ({ signal }) => fetchCollection({}, signal),
     select: (page) => page.items.map(toRequestRow),
     refetchInterval: 30_000,
   })
@@ -49,19 +71,19 @@ export function useRequestRows() {
  * de filtros no puede devolver nada o falta un dato del catálogo). Mantiene la página anterior mientras llega la
  * siguiente para que la tabla no parpadee.
  */
-export function useRequestPage(query: RequestListQuery | undefined) {
+export function useRequestPage(query: RequestListQuery | undefined, allPages = false) {
   return useQuery({
-    queryKey: requestPageKey(query ?? {}),
-    queryFn: () => fetchPage(query!),
+    queryKey: [...requestPageKey(query ?? {}), allPages ? 'collection' : 'page'],
+    queryFn: ({ signal }) => allPages ? fetchCollection(query!, signal) : fetchPage(query!, signal),
     enabled: query !== undefined,
     placeholderData: keepPreviousData,
     select: (page) => ({ ...page, items: page.items.map(toRequestRow) }),
   })
 }
 
-/** Exportación: la primera página de 500 con los mismos filtros; `total` dice si quedó algo fuera. */
-export async function fetchAllRequestRows(query: RequestListQuery) {
-  const page = await fetchPage({ ...query, page: 0, size: MAX_REQUEST_PAGE_SIZE })
+/** Exportación completa con los mismos filtros, sin aumentar el límite de página de la API. */
+export async function fetchAllRequestRows(query: RequestListQuery, signal?: AbortSignal) {
+  const page = await fetchCollection(query, signal)
   return { rows: page.items.map(toRequestRow), total: page.total }
 }
 
