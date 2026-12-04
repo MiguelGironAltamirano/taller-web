@@ -63,4 +63,4 @@ La defensa con cabeceras y sus requisitos CORS se contrastaron con [OWASP, preve
 
 La ejecución `47434945600` comprobó el staging servido por `9214613`: disponibilidad, carga ligera de solo lectura y ZAP baseline aprobados. No acredita todavía la rama de cierre desplegada. El intento `47434732322` desde feature fue rechazado por la protección del environment antes de ejecutar pruebas; no fue un fallo funcional ni se relajó la protección.
 
-Pendiente de registrar: nueva ejecución de CodeQL y comprobaciones tras estas correcciones. No se han descartado alertas manualmente para aparentar un resultado limpio.
+Validación posterior sobre `bd6cdb7`: [CodeQL 47436647066](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436647066) aprobado para ambos lenguajes, con 0 alertas abiertas en la rama consultadas después del análisis. El [CI 47436647058](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436647058) aprobó 687 pruebas backend, 421 frontend, 38 recorridos E2E y métricas/trazas. No se descartaron alertas manualmente.

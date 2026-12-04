@@ -40,6 +40,8 @@ Secretos por entorno o Docker secrets; nunca en Git. JWT de acceso en memoria de
 
 Las entradas se validan con Bean Validation y esquemas del frontend. SQL parametrizado y órdenes permitidos. Las evidencias tienen límites de cantidad/tamaño y validación de firma. No registrar cuerpos, tokens ni credenciales.
 
+Renovar o cerrar la sesión requiere la cabecera `X-Requested-With: XMLHttpRequest`, incluida por la SPA, para proteger las operaciones basadas en cookie. Los clientes externos deben seguir el [contrato CSRF](../api/contrato-v1.md#protección-de-operaciones-con-cookie-2026-12-04). CORS permite únicamente los orígenes explícitos de confianza. El scraper conserva la protección CSRF predeterminada de Spring y se limita a lectura.
+
 Contratos: [base](../api/contrato-v1.md), [extensiones](../api/ui-extensions.md), [colaboración](../api/collaboration-notifications-v1.md), [passkeys](../api/passkeys-v1.md). Swagger se desactiva con `APP_API_DOCS_ENABLED=false` en producción. El envío de correo no está implementado: solo se acepta `emailNotifications=false`.
 
 ## Persistencia y recuperación
@@ -48,7 +50,7 @@ Crear migraciones nuevas; no editar las integradas. Producción usa solo `db/mig
 
 Conservar volúmenes de MySQL y evidencias. Preparar y verificar respaldos de ambos antes de cambiar esquema/infraestructura; restaurar primero en un ambiente separado. Un rollback de imagen no revierte automáticamente el esquema ni recupera archivos. No ejecutar `down -v` sobre datos que se quieran conservar; los scripts de prueba sí eliminan sus volúmenes desechables.
 
-La lectura de solicitudes cuenta y pagina identificadores antes de agregar los datos relacionados. Los reportes recorren todas las páginas; no tienen una instantánea transaccional ante cambios simultáneos. Repetir k6 antes de atribuir cifras nuevas de rendimiento a una optimización.
+La lectura de solicitudes cuenta y pagina identificadores antes de agregar los datos relacionados. Los reportes recorren todas las páginas; no tienen una instantánea transaccional ante cambios simultáneos. Las mediciones k6 y sus entornos se conservan en el [informe de carga](../calidad/informe-pruebas-carga.md); no comparar porcentajes de mejora entre máquinas diferentes.
 
 ## Validación y publicación
 

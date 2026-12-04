@@ -27,8 +27,8 @@ Base: `/api/v1`. JSON en UTF-8. Fechas ISO-8601 en UTC. Errores: `application/pr
 |---|---|---|---|
 | `POST /auth/register` | Público | `{ fullName, email, password, requesterType }` | `201` `UserSummary` · `400` validación · `409` correo ya registrado |
 | `POST /auth/login` | Público | `{ email, password }` | `200` `TokenResponse` + cookie `refresh_token` · `401` credenciales inválidas · `429` al superar el límite de intentos, con cabecera `Retry-After` (segundos); por defecto 5 fallos por email+IP y 20 por email en 15 minutos, configurable con `app.auth.login-limit.{max-failures-per-client,max-failures-per-email,window,max-tracked-keys}` |
-| `POST /auth/refresh` | Cookie `refresh_token` | — | `200` `TokenResponse` + cookie rotada · `401`, con `code: "SESSION_REPLACED"` si la sesión se cerró porque el usuario ingresó en otro dispositivo |
-| `POST /auth/logout` | Cookie `refresh_token` | — | `204`, cookie eliminada y sesión cerrada |
+| `POST /auth/refresh` | Cookie `refresh_token` y cabecera AJAX (ver protección CSRF) | — | `200` `TokenResponse` + cookie rotada · `401`, con `code: "SESSION_REPLACED"` si la sesión se cerró porque el usuario ingresó en otro dispositivo · `403` CSRF |
+| `POST /auth/logout` | Cookie `refresh_token` y cabecera AJAX (ver protección CSRF) | — | `204`, cookie eliminada y sesión cerrada · `403` CSRF |
 | `GET /me` | Token | — | `200` `{ id, email, fullName, role, areaId }` |
 
 Reglas de registro: `email` termina en `@unmsm.edu.pe`; `password` de 8 a 72 caracteres con al menos una letra y un dígito; `requesterType` ∈ `ESTUDIANTE`, `DOCENTE`, `ADMINISTRATIVO`; `fullName` de 3 a 150 caracteres.
@@ -374,6 +374,6 @@ Otros campos del detalle:
 
 ## Protección de operaciones con cookie (2026-12-04)
 
-Los clientes deben enviar `X-Requested-With: XMLHttpRequest` en `POST /auth/refresh` y `POST /auth/logout`. Una petición sin esa cabecera se rechaza con `403` antes de renovar o revocar la sesión. La SPA y los helpers de pruebas la incluyen. No es un secreto ni reemplaza la cookie de renovación: un formulario externo no puede agregarla y un script externo necesita aprobar el preflight CORS. Solo se admiten orígenes configurados explícitamente, nunca comodines con credenciales.
+Los clientes deben enviar `X-Requested-With: XMLHttpRequest` en `POST /auth/refresh` y `POST /auth/logout`. Una petición sin esa cabecera pasa por la validación CSRF de Spring y, sin un token CSRF válido, se rechaza con `403` antes de renovar o revocar la sesión. La SPA y los helpers de pruebas incluyen la cabecera. No es un secreto ni reemplaza la cookie de renovación: un formulario externo no puede agregarla y un script externo necesita aprobar el preflight CORS. Solo se admiten orígenes configurados explícitamente, nunca comodines con credenciales.
 
 Las demás operaciones de negocio requieren Bearer JWT; registro, login y passkeys reciben JSON, sin aceptar los tipos simples de un formulario externo. La cookie sigue siendo `HttpOnly`, `Secure` y `SameSite=Strict`. El scraper conserva CSRF de Spring y se autoriza únicamente para GET de Prometheus.

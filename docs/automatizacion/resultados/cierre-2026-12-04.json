@@ -1,0 +1,550 @@
+{
+  "checkedAt": "2026-12-04T22:34:52.845Z",
+  "codeCommit": "bd6cdb7767fdaf73cfa904145878995d8b24681a",
+  "ci": {
+    "run": 47436647058,
+    "url": "https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436647058",
+    "backendTests": 687,
+    "frontendTests": 421,
+    "e2eTests": 38,
+    "conclusion": "success"
+  },
+  "codeql": {
+    "run": 47436647066,
+    "openAlertsInBranch": 0,
+    "manuallyDismissed": 0
+  },
+  "performance": {
+    "run": 47436646987,
+    "url": "https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436646987",
+    "conclusion": "success",
+    "profiles": {
+      "load": {
+        "summaryFile": "load-2026-12-04T22-24-59-750Z.json",
+        "requests": 12933,
+        "requestsPerSecond": 42.01076459102928,
+        "errorRate": 0,
+        "checks": {
+          "rate": 1,
+          "passes": 22108,
+          "fails": 0
+        },
+        "runner": {
+          "cpus": 4,
+          "model": "AMD EPYC 9V45 96-Core Processor",
+          "memoryMiB": 15983
+        },
+        "databaseRequests": 20066,
+        "metrics": {
+          "http_req_duration{scenario:inbox,endpoint:list}": {
+            "values": {
+              "avg": 21.022532197547456,
+              "min": 1.466356,
+              "med": 10.027065,
+              "p(90)": 39.467419,
+              "p(95)": 56.368025,
+              "p(99)": 139.5734508000003,
+              "max": 1093.755788
+            },
+            "thresholds": {
+              "p(99)<1000": {
+                "ok": true
+              },
+              "p(95)<500": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{scenario:login}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 1760
+            },
+            "thresholds": {
+              "rate<0.01": {
+                "ok": true
+              }
+            }
+          },
+          "checks{scenario:login}": {
+            "values": {
+              "rate": 1,
+              "passes": 3520,
+              "fails": 0
+            },
+            "thresholds": {
+              "rate>0.99": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{scenario:login}": {
+            "values": {
+              "min": 51.841742,
+              "med": 61.628429,
+              "p(90)": 71.70674910000001,
+              "p(95)": 78.37858844999998,
+              "p(99)": 211.6627798000014,
+              "max": 957.797496,
+              "avg": 68.37725998522725
+            },
+            "thresholds": {
+              "p(95)<800": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{scenario:inbox}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 11139
+            },
+            "thresholds": {
+              "rate<0.01": {
+                "ok": true
+              }
+            }
+          },
+          "checks{scenario:inbox}": {
+            "values": {
+              "rate": 1,
+              "passes": 18560,
+              "fails": 0
+            },
+            "thresholds": {
+              "rate>0.99": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{scenario:inbox,endpoint:counts}": {
+            "values": {
+              "min": 1.796645,
+              "med": 7.600125500000001,
+              "p(90)": 16.8100614,
+              "p(95)": 23.44989809999999,
+              "p(99)": 108.57974992999905,
+              "max": 544.895753,
+              "avg": 12.439753220817629
+            },
+            "thresholds": {
+              "p(95)<400": {
+                "ok": true
+              }
+            }
+          }
+        },
+        "k6ExitStatus": 0,
+        "acceptance": "all configured thresholds",
+        "failedThresholds": [],
+        "resources": {
+          "frontend": {
+            "samples": 44,
+            "meanCpuPercent": 1.636818181818182,
+            "peakCpuPercent": 4.11,
+            "peakMemoryMiB": 6.379
+          },
+          "backend": {
+            "samples": 44,
+            "meanCpuPercent": 49.442727272727275,
+            "peakCpuPercent": 110.09,
+            "peakMemoryMiB": 513.4
+          },
+          "mysql": {
+            "samples": 44,
+            "meanCpuPercent": 41.44477272727273,
+            "peakCpuPercent": 76.53,
+            "peakMemoryMiB": 503.8
+          }
+        }
+      },
+      "stress": {
+        "summaryFile": "stress-2026-12-04T22-33-08-112Z.json",
+        "requests": 79639,
+        "requestsPerSecond": 101.60559378277816,
+        "errorRate": 0,
+        "checks": {
+          "rate": 1,
+          "passes": 132736,
+          "fails": 0
+        },
+        "runner": {
+          "cpus": 4,
+          "model": "AMD EPYC 7763 64-Core Processor",
+          "memoryMiB": 15983
+        },
+        "databaseRequests": 20066,
+        "metrics": {
+          "http_req_duration{endpoint:list,band:ramp-150-200}": {
+            "values": {
+              "avg": 558.2143268153654,
+              "med": 474.4315535,
+              "p(90)": 1056.1915306000003,
+              "p(95)": 1269.7355120499997,
+              "p(99)": 1760.7097714299998,
+              "max": 4422.716486
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": false
+              }
+            }
+          },
+          "http_req_failed{band:hold-200}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 17187
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:recovery-20}": {
+            "values": {
+              "med": 12.417847,
+              "p(90)": 52.133844200000034,
+              "p(95)": 82.98326499999996,
+              "p(99)": 158.08040260000004,
+              "max": 300.712658,
+              "avg": 23.795311622401375
+            },
+            "thresholds": {
+              "p(95)<500": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:ramp-0-50}": {
+            "values": {
+              "p(90)": 66.12934040000002,
+              "p(95)": 95.5054242,
+              "p(99)": 175.72418830999993,
+              "max": 397.545567,
+              "avg": 29.351389516771476,
+              "med": 15.6778765
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:drop-200-20}": {
+            "values": {
+              "avg": 309.50158370391887,
+              "med": 170.539705,
+              "p(90)": 798.535025,
+              "p(95)": 1088.7341585,
+              "p(99)": 1762.9414473000002,
+              "max": 2942.856587
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": false
+              }
+            }
+          },
+          "http_req_failed{band:drop-200-20}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 6994
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:ramp-50-100}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 12641
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:ramp-150-200}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 17734
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:hold-200}": {
+            "values": {
+              "avg": 773.0976485827952,
+              "med": 676.0946025000001,
+              "p(90)": 1422.7200275,
+              "p(95)": 1689.026587699999,
+              "p(99)": 2240.4782013499994,
+              "max": 3736.019037
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": false
+              }
+            }
+          },
+          "http_req_failed{band:ramp-100-150}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 17234
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:ramp-50-100}": {
+            "values": {
+              "avg": 52.05465005568097,
+              "med": 25.820667,
+              "p(90)": 123.99379880000001,
+              "p(95)": 179.70117729999976,
+              "p(99)": 352.9760039000007,
+              "max": 1187.760074
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:ramp-100-150}": {
+            "values": {
+              "med": 172.69257,
+              "p(90)": 481.757906,
+              "p(95)": 618.5373300000001,
+              "p(99)": 952.2535514000002,
+              "max": 1865.194451,
+              "avg": 226.6617045050913
+            },
+            "thresholds": {
+              "p(95)<1000": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:recovery-20}": {
+            "values": {
+              "rate": 0,
+              "passes": 0,
+              "fails": 3531
+            },
+            "thresholds": {
+              "rate<0.01": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:ramp-0-50}": {
+            "values": {
+              "fails": 4305,
+              "rate": 0,
+              "passes": 0
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          }
+        },
+        "k6ExitStatus": 99,
+        "acceptance": "recovery thresholds; saturation in high load bands is reported",
+        "failedThresholds": [
+          {
+            "metric": "http_req_duration{endpoint:list,band:ramp-150-200}",
+            "expression": "p(95)<1000"
+          },
+          {
+            "metric": "http_req_duration{endpoint:list,band:drop-200-20}",
+            "expression": "p(95)<1000"
+          },
+          {
+            "metric": "http_req_duration{endpoint:list,band:hold-200}",
+            "expression": "p(95)<1000"
+          }
+        ],
+        "resources": {
+          "frontend": {
+            "samples": 112,
+            "meanCpuPercent": 3.8840178571428576,
+            "peakCpuPercent": 8.44,
+            "peakMemoryMiB": 12.9
+          },
+          "backend": {
+            "samples": 112,
+            "meanCpuPercent": 27.80839285714287,
+            "peakCpuPercent": 78.64,
+            "peakMemoryMiB": 535.6
+          },
+          "mysql": {
+            "samples": 112,
+            "meanCpuPercent": 223.32232142857137,
+            "peakCpuPercent": 355.86,
+            "peakMemoryMiB": 501.6
+          }
+        }
+      },
+      "spike": {
+        "summaryFile": "spike-2026-12-04T22-23-45-456Z.json",
+        "requests": 18417,
+        "requestsPerSecond": 79.16809545364312,
+        "errorRate": 0,
+        "checks": {
+          "rate": 1,
+          "passes": 27632,
+          "fails": 0
+        },
+        "runner": {
+          "cpus": 4,
+          "model": "AMD EPYC 9V74 80-Core Processor",
+          "memoryMiB": 15983
+        },
+        "databaseRequests": 20066,
+        "metrics": {
+          "http_req_duration{endpoint:list,band:spike-150}": {
+            "values": {
+              "max": 1810.55016,
+              "avg": 235.42699158069016,
+              "med": 194.312965,
+              "p(90)": 470.9529018,
+              "p(95)": 590.2167837999999,
+              "p(99)": 894.8491302400001
+            },
+            "thresholds": {
+              "p(95)<2000": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:spike-150}": {
+            "values": {
+              "passes": 0,
+              "fails": 14047,
+              "rate": 0
+            },
+            "thresholds": {
+              "rate<0.05": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_failed{band:after-10}": {
+            "values": {
+              "passes": 0,
+              "fails": 1772,
+              "rate": 0
+            },
+            "thresholds": {
+              "rate<0.01": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:after-10}": {
+            "values": {
+              "avg": 15.01100103160271,
+              "med": 7.7405875,
+              "p(90)": 33.6737335,
+              "p(95)": 56.18952675,
+              "p(99)": 71.23585779999999,
+              "max": 163.948945
+            },
+            "thresholds": {
+              "p(95)<500": {
+                "ok": true
+              }
+            }
+          },
+          "http_req_duration{endpoint:list,band:baseline-10}": {
+            "values": {
+              "p(99)": 155.69673160000008,
+              "max": 172.655683,
+              "avg": 22.26857888832488,
+              "med": 12.05072,
+              "p(90)": 52.611638,
+              "p(95)": 65.931593
+            },
+            "thresholds": {
+              "p(95)<500": {
+                "ok": true
+              }
+            }
+          }
+        },
+        "k6ExitStatus": 0,
+        "acceptance": "recovery thresholds; saturation in high load bands is reported",
+        "failedThresholds": [],
+        "resources": {
+          "frontend": {
+            "samples": 34,
+            "meanCpuPercent": 2.233529411764706,
+            "peakCpuPercent": 5.62,
+            "peakMemoryMiB": 8.117
+          },
+          "backend": {
+            "samples": 34,
+            "meanCpuPercent": 28.13882352941177,
+            "peakCpuPercent": 89.4,
+            "peakMemoryMiB": 627.1
+          },
+          "mysql": {
+            "samples": 34,
+            "meanCpuPercent": 108.15205882352939,
+            "peakCpuPercent": 343.36,
+            "peakMemoryMiB": 503.7
+          }
+        }
+      }
+    }
+  },
+  "observability": {
+    "checkedAt": "2026-12-04T22:22:38Z",
+    "prometheusScrape": true,
+    "httpMetrics": true,
+    "traceExport": true,
+    "traceId": "214ffc64c79137ef0bed8628fd3069e2"
+  },
+  "staging": {
+    "run": 47434945600,
+    "servedCommit": "921461371d79da9b0c1815e14bfa08e7f935c469",
+    "conclusion": "success",
+    "readOnlyLoad": {
+      "requests": 581,
+      "errorRate": 0,
+      "p95ms": 31.93
+    },
+    "zap": {
+      "newFailures": 0,
+      "newWarnings": 0,
+      "informational": 4,
+      "ignoredWithPriorJustification": 1,
+      "passed": 63
+    }
+  },
+  "pending": [
+    "human user sessions and NVDA",
+    "peer review and user PR",
+    "integration and post-deployment verification",
+    "final release and separate final environment"
+  ]
+}

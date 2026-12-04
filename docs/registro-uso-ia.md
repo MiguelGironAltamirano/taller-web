@@ -53,6 +53,6 @@ Requisito del enunciado (sección 7): cada uso significativo de IA se registra c
 | Uso | Implementado en `feature/cierre-calidad-observabilidad`; pendiente de revisión humana e integración |
 | Validación | Pruebas de regresión reproducen el truncamiento y opciones incompletas; frontend, compilación backend y pruebas locales; CI con MySQL/Playwright y verificación Prometheus/Jaeger. Ver el estado de cierre para resultados y límites |
 | Modificaciones tras revisión | Se conservó el límite de página, se rechazaron colecciones parciales, se retiró la precarga global, se restringió la cuenta de métricas y se corrigió una etiqueta de imagen inexistente detectada en CI |
-| Responsable | Codex para implementación; revisión pendiente del equipo |
+| Responsable | Angela Estrella Silva Medrano; revisión e integración pendientes del equipo |
 
-No se generaron resultados ficticios de usuarios, NVDA, carga posterior a la optimización ni despliegue de la rama. Las tareas humanas y de publicación permanecen identificadas en [estado de cierre](calidad/estado-cierre.md).
+El seguimiento incorpora las pruebas de carga, estrés y picos en runners aislados, la corrección de las mediciones de recuperación y las siete alertas iniciales de CodeQL. Las validaciones posteriores y sus límites están en el [informe técnico de pruebas](calidad/informe-validacion-tecnica.md). Las sesiones con usuarios, NVDA y publicación conservan su estado pendiente en el [estado de cierre](calidad/estado-cierre.md).
