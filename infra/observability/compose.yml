@@ -1,0 +1,50 @@
+# Optional local/demo stack. Paths are relative to infra/docker-compose.yml, the first Compose file.
+services:
+  backend:
+    environment:
+      APP_ENVIRONMENT: ${APP_ENVIRONMENT:-demo}
+      APP_OBSERVABILITY_SCRAPE_ENABLED: 'true'
+      SPRING_CONFIG_IMPORT: optional:configtree:/run/secrets/
+      APP_TRACING_SAMPLING_PROBABILITY: '1.0'
+      APP_TRACING_EXPORT_ENABLED: 'true'
+      APP_TRACING_OTLP_ENDPOINT: http://jaeger:4318/v1/traces
+    secrets:
+      - source: observability_password
+        target: app.observability.scrape.password
+
+  prometheus:
+    image: prom/prometheus:v3.13.6
+    restart: unless-stopped
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.retention.time=2d
+      - --storage.tsdb.retention.size=256MB
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./observability/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - prometheus-data:/prometheus
+    secrets:
+      - source: observability_password
+        target: scrape_password
+    ports:
+      - '127.0.0.1:${PROMETHEUS_PORT:-9090}:9090'
+    depends_on:
+      backend:
+        condition: service_healthy
+    security_opt:
+      - no-new-privileges:true
+
+  jaeger:
+    image: cr.jaegertracing.io/jaegertracing/jaeger:2.23.0
+    restart: unless-stopped
+    ports:
+      - '127.0.0.1:${JAEGER_PORT:-16686}:16686'
+    security_opt:
+      - no-new-privileges:true
+
+secrets:
+  observability_password:
+    file: ${OBSERVABILITY_PASSWORD_FILE:-./observability/.scrape-password}
+
+volumes:
+  prometheus-data:
