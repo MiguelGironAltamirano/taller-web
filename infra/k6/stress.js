@@ -10,18 +10,7 @@ import { think } from './lib/config.js'
 import { listRequests, requestCounts } from './lib/inbox.js'
 import { browsingSessions } from './lib/session.js'
 import { summaryFor } from './lib/summary.js'
-
-const MINUTE = 60_000
-/** [end of the band in ms since the start, label]: ramp in four 2-minute steps, hold, then recover. */
-const BANDS = [
-  [2 * MINUTE, 'ramp-0-50'],
-  [4 * MINUTE, 'ramp-50-100'],
-  [6 * MINUTE, 'ramp-100-150'],
-  [8 * MINUTE, 'ramp-150-200'],
-  [10 * MINUTE, 'hold-200'],
-  [11 * MINUTE, 'drop-200-20'],
-  [Infinity, 'recovery-20'],
-]
+import { bandAt, k6Stages, stressStages } from './lib/stages.js'
 
 export const options = {
   setupTimeout: '2m',
@@ -30,20 +19,12 @@ export const options = {
       executor: 'ramping-vus',
       exec: 'inboxFlow',
       startVUs: 0,
-      stages: [
-        { duration: '2m', target: 50 },
-        { duration: '2m', target: 100 },
-        { duration: '2m', target: 150 },
-        { duration: '2m', target: 200 },
-        { duration: '2m', target: 200 },
-        { duration: '1m', target: 20 },
-        { duration: '2m', target: 20 },
-      ],
+      stages: k6Stages(stressStages),
       gracefulRampDown: '30s',
     },
   },
   thresholds: Object.fromEntries(
-    BANDS.flatMap(([, band]) => [
+    [...new Set(stressStages.map(s => s.band))].flatMap(band => [
       [`http_req_duration{endpoint:list,band:${band}}`, band === 'recovery-20' ? ['p(95)<500'] : ['p(95)<1000']],
       [`http_req_failed{band:${band}}`, band === 'recovery-20' ? ['rate<0.01'] : ['rate<0.05']],
     ]),
@@ -52,8 +33,7 @@ export const options = {
 }
 
 function currentBand() {
-  const elapsed = exec.instance.currentTestRunDuration
-  return BANDS.find(([end]) => elapsed < end)[1]
+  return bandAt(stressStages, Date.now() - exec.scenario.startTime)
 }
 
 export function setup() {
@@ -62,9 +42,8 @@ export function setup() {
 
 export function inboxFlow(data) {
   const session = data.sessions[(exec.vu.idInTest - 1) % data.sessions.length]
-  const tags = { band: currentBand() }
-  listRequests(session.token, tags)
-  requestCounts(session.token, tags)
+  listRequests(session.token, { band: currentBand() })
+  requestCounts(session.token, { band: currentBand() })
   // Busier users than in the load test: less reading between clicks pushes more requests per user.
   sleep(think(0.5, 1.5))
   listRequests(session.token, { band: currentBand() })

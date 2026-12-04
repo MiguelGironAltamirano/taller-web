@@ -13,7 +13,7 @@ permissions:
 
 concurrency:
   group: performance-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   performance:
@@ -30,7 +30,7 @@ jobs:
         with:
           node-version: '24'
       - name: Verify result validation
-        run: node --test infra/k6/validate-results.test.mjs
+        run: node --test infra/k6/validate-results.test.mjs infra/k6/stages.test.mjs
       - name: Record runner and revision
         env:
           TEST_PROFILE: ${{ matrix.profile }}

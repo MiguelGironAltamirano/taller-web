@@ -7,13 +7,7 @@ import { think } from './lib/config.js'
 import { listRequests, requestCounts } from './lib/inbox.js'
 import { browsingSessions } from './lib/session.js'
 import { summaryFor } from './lib/summary.js'
-
-const SECOND = 1000
-const BANDS = [
-  [60 * SECOND, 'baseline-10'],
-  [130 * SECOND, 'spike-150'],
-  [Infinity, 'after-10'],
-]
+import { bandAt, k6Stages, spikeStages } from './lib/stages.js'
 
 export const options = {
   setupTimeout: '2m',
@@ -22,13 +16,7 @@ export const options = {
       executor: 'ramping-vus',
       exec: 'inboxFlow',
       startVUs: 10,
-      stages: [
-        { duration: '1m', target: 10 },
-        { duration: '10s', target: 150 },
-        { duration: '1m', target: 150 },
-        { duration: '10s', target: 10 },
-        { duration: '1m30s', target: 10 },
-      ],
+      stages: k6Stages(spikeStages),
       gracefulRampDown: '30s',
     },
   },
@@ -43,8 +31,7 @@ export const options = {
 }
 
 function currentBand() {
-  const elapsed = exec.instance.currentTestRunDuration
-  return BANDS.find(([end]) => elapsed < end)[1]
+  return bandAt(spikeStages, Date.now() - exec.scenario.startTime)
 }
 
 export function setup() {
@@ -53,9 +40,8 @@ export function setup() {
 
 export function inboxFlow(data) {
   const session = data.sessions[(exec.vu.idInTest - 1) % data.sessions.length]
-  const tags = { band: currentBand() }
-  listRequests(session.token, tags)
-  requestCounts(session.token, tags)
+  listRequests(session.token, { band: currentBand() })
+  requestCounts(session.token, { band: currentBand() })
   sleep(think(0.5, 1.5))
 }
 
