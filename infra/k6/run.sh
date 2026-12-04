@@ -82,7 +82,7 @@ command -v cygpath >/dev/null 2>&1 && HOST_DIR="$(cygpath -w "$SCRIPT_DIR")"
 
 echo "==> k6 $SCRIPT ($K6_IMAGE)"
 set +e
-MSYS_NO_PATHCONV=1 docker run --rm --network "${PROJECT}_default" \
+MSYS_NO_PATHCONV=1 docker run --rm --user "$(id -u):$(id -g)" --network "${PROJECT}_default" \
   -v "$HOST_DIR:/scripts" -e BASE_URL=http://frontend \
   "$K6_IMAGE" run "/scripts/$SCRIPT.js" "$@"
 STATUS=$?
