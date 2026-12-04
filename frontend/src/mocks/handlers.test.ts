@@ -445,7 +445,8 @@ describe('administración', () => {
     await loginAs(ADMIN)
     expect(await apiGet<AppConfig>('/admin/config')).toEqual({ autoCloseHours: 72, emailNotifications: false, triageSuggestions: true })
     expect(await status(apiPut('/admin/config', { autoCloseHours: 0, emailNotifications: false, triageSuggestions: true }))).toBe(400)
-    const saved = await apiPut<AppConfig>('/admin/config', { autoCloseHours: 48, emailNotifications: true, triageSuggestions: false })
+    expect(await status(apiPut('/admin/config', { autoCloseHours: 48, emailNotifications: true, triageSuggestions: false }))).toBe(400)
+    const saved = await apiPut<AppConfig>('/admin/config', { autoCloseHours: 48, emailNotifications: false, triageSuggestions: false })
     expect(saved.autoCloseHours).toBe(48)
   })
 

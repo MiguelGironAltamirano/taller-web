@@ -11,7 +11,6 @@ import { configSchema } from './schemas/forms'
 function ConfigForm({ config }: { config: AppConfig }) {
   const toast = useToast()
   const save = useSaveConfig()
-  const [email, setEmail] = useState(config.emailNotifications)
   const [triage, setTriage] = useState(config.triageSuggestions)
   const {
     register,
@@ -25,7 +24,7 @@ function ConfigForm({ config }: { config: AppConfig }) {
 
   const onSubmit = handleSubmit(async (v) => {
     try {
-      await save.mutateAsync({ autoCloseHours: Number(v.autoCloseHours), emailNotifications: email, triageSuggestions: triage })
+      await save.mutateAsync({ autoCloseHours: Number(v.autoCloseHours), emailNotifications: false, triageSuggestions: triage })
       toast('Configuración guardada')
     } catch (e) {
       setError('root', { message: errorMessage(e, 'No pudimos guardar la configuración.') })
@@ -38,10 +37,7 @@ function ConfigForm({ config }: { config: AppConfig }) {
         <Field label="Cierre automático tras resolución (horas)" error={errors.autoCloseHours?.message}>
           {(a) => <Input {...a} inputMode="numeric" invalid={!!errors.autoCloseHours} className="max-w-40" {...register('autoCloseHours')} />}
         </Field>
-        <div className="flex items-center gap-3">
-          <Switch checked={email} onChange={setEmail} label="Notificaciones por correo" />
-          <span>Enviar notificaciones por correo</span>
-        </div>
+        <p className="text-sm text-muted">Las notificaciones se envían dentro de la aplicación. El envío por correo no está disponible.</p>
         <div className="flex items-center gap-3">
           <Switch checked={triage} onChange={setTriage} label="Sugerencia automática" />
           <span>Sugerir categoría y prioridad al registrar</span>

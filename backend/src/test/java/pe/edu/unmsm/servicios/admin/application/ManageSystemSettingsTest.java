@@ -20,9 +20,9 @@ class ManageSystemSettingsTest {
 
 	@Test
 	void savesValidSettingsAndRecordsWhoChangedThem() {
-		SystemSettings saved = settings.update(7L, 48, true, false);
+		SystemSettings saved = settings.update(7L, 48, false, false);
 
-		assertThat(saved).isEqualTo(new SystemSettings(48, true, false));
+		assertThat(saved).isEqualTo(new SystemSettings(48, false, false));
 		assertThat(store.current()).isEqualTo(saved);
 		assertThat(store.updatedBy).isEqualTo(7L);
 	}
@@ -35,6 +35,14 @@ class ManageSystemSettingsTest {
 		assertThatThrownBy(() -> settings.update(7L, -5, true, true)).isInstanceOf(InvalidSettingsException.class);
 
 		assertThat(store.current()).isEqualTo(new SystemSettings(72, false, true));
+		assertThat(store.updatedBy).isNull();
+	}
+
+	@Test
+	void rejectsEmailDeliveryUntilThereIsAnEmailService() {
+		assertThatThrownBy(() -> settings.update(7L, 48, true, true))
+				.isInstanceOfSatisfying(InvalidSettingsException.class,
+						ex -> assertThat(ex.errors()).containsKey("emailNotifications"));
 		assertThat(store.updatedBy).isNull();
 	}
 

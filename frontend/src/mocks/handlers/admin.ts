@@ -407,6 +407,9 @@ export const adminHandlers = [
       if (!Number.isInteger(body.autoCloseHours) || body.autoCloseHours <= 0) {
         return problem(400, 'Datos no válidos', 'Ingresa horas mayores a 0.', { autoCloseHours: 'Ingresa horas mayores a 0.' })
       }
+      if (body.emailNotifications) {
+        return problem(400, 'Datos no válidos', 'El envío por correo no está disponible.', { emailNotifications: 'Las notificaciones se reciben dentro de la aplicación.' })
+      }
       getDb().config = { ...body }
       return HttpResponse.json(getDb().config)
     }),

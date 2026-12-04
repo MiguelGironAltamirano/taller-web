@@ -11,7 +11,7 @@ import { REPORTS, buildReport, type ReportId } from './lib/reports'
 
 const COLUMNS = '1.4fr 3fr 170px'
 
-/** Reportes descargables del área del supervisor (CSV; el PDF queda pendiente). */
+/** Reportes CSV completos del área del supervisor. */
 export function ReportsPage() {
   const user = useSessionUser()
   const toast = useToast()
@@ -47,11 +47,8 @@ export function ReportsPage() {
               <div className="font-semibold">{r.title}</div>
               <div>{r.description}</div>
               <div className="flex gap-2">
-                <Button size="sm" onClick={() => download(r.id, r.title)}>
+                <Button size="sm" disabled={rowsQuery.isPending || teamQuery.isPending} onClick={() => download(r.id, r.title)}>
                   CSV
-                </Button>
-                <Button size="sm" onClick={() => toast('La exportación a PDF aún no está disponible.', { tone: 'error' })}>
-                  PDF
                 </Button>
               </div>
             </GridRow>

@@ -69,7 +69,7 @@ Convenciones: las mismas del contrato v1 (fechas ISO-8601 UTC, errores `applicat
 | `GET /admin/states` | — | Solo lectura (spec §5) |
 | `GET /admin/triage-rules`, `POST`, `PUT /{id}`, `DELETE /{id}` | `{ keywords[], categoryId, priorityId, active? }` | **Implementado.** Gestión de reglas de triage; ver [`contrato-v1.md`](contrato-v1.md#triage) |
 | `GET /admin/audit?q=` | — | **Implementado.** Eventos derivados del historial de cambios (máx. 40, más recientes primero) |
-| `GET /admin/config`, `PUT /admin/config` | `{ autoCloseHours, emailNotifications, triageSuggestions }` | **Implementado.** `autoCloseHours` entero mayor a 0 |
+| `GET /admin/config`, `PUT /admin/config` | `{ autoCloseHours, emailNotifications, triageSuggestions }` | **Implementado.** `autoCloseHours` entero mayor a 0. `emailNotifications` se conserva por compatibilidad, pero solo admite `false`; `true` devuelve `400` con error de campo porque no hay servicio de correo. Las notificaciones son dentro de la aplicación |
 
 #### Lectura de la configuración desde otros módulos
 

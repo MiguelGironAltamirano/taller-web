@@ -56,17 +56,25 @@ class AdminSettingsApiTests {
 	}
 
 	@Test
+	void unsupportedEmailDeliveryCannotBeEnabled() throws Exception {
+		HttpResponse<String> response = api.send("PUT", CONFIG,
+				"{\"autoCloseHours\":48,\"emailNotifications\":true,\"triageSuggestions\":true}", admin);
+		assertProblem(response, 400);
+		assertThat(read(response, "$.errors.emailNotifications", String.class)).contains("correo");
+	}
+
+	@Test
 	void theConfigurationIsUpdatedAndVisibleToOtherModulesThroughTheSettingsPort() throws Exception {
 		HttpResponse<String> updated = api.send("PUT", CONFIG,
-				"{\"autoCloseHours\":48,\"emailNotifications\":true,\"triageSuggestions\":false}", admin);
+				"{\"autoCloseHours\":48,\"emailNotifications\":false,\"triageSuggestions\":false}", admin);
 
 		assertThat(updated.statusCode()).as(updated.body()).isEqualTo(200);
 		assertThat(read(updated, "$.autoCloseHours", Integer.class)).isEqualTo(48);
 		HttpResponse<String> current = api.get(CONFIG, admin);
 		assertThat(read(current, "$.autoCloseHours", Integer.class)).isEqualTo(48);
-		assertThat(read(current, "$.emailNotifications", Boolean.class)).isTrue();
+		assertThat(read(current, "$.emailNotifications", Boolean.class)).isFalse();
 		assertThat(read(current, "$.triageSuggestions", Boolean.class)).isFalse();
-		assertThat(settingsProvider.current()).isEqualTo(new SystemSettings(48, true, false));
+		assertThat(settingsProvider.current()).isEqualTo(new SystemSettings(48, false, false));
 	}
 
 	@Test
