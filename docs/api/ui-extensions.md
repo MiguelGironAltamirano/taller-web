@@ -2,6 +2,12 @@
 
 Complementa [`contrato-v1.md`](contrato-v1.md) (contrato del MVP). Todo lo de este documento **ya está simulado con MSW** en `frontend/src/mocks/` y lo consume el frontend. Antes de implementar cada endpoint se acuerda aquí (o se mueve a `contrato-v1.md`) con el módulo dueño.
 
+## Colecciones completas en el frontend (2026-12-04)
+
+El límite de `GET /requests` sigue siendo 500 **por página**. Inicio, calendario, búsqueda, reportes, exportación CSV y la vista «Requieren mi atención» recorren todas las páginas necesarias con los mismos filtros y permisos del servidor. La bandeja normal continúa paginada y el tablero conserva su límite visible de 100.
+
+La carga de una colección es secuencial, admite cancelación y solo publica el resultado cuando está completo. Si falla una página, cambia el total o se repiten códigos entre páginas, se rechaza el conjunto y se ofrece reintentar; no se descarga ni se almacena en caché un resultado parcial como completo. Esto detecta desplazamientos comunes de la paginación; no constituye una instantánea transaccional de solicitudes modificadas simultáneamente. Para volúmenes grandes, una evolución posterior es agregar consultas específicas por vista y exportaciones en el servidor.
+
 > **Nota (2026-10-17):** el contrato completo de comentarios, evidencias, notificaciones y cambio de contraseña (módulo AngelCarrasco) está en [`collaboration-notifications-v1.md`](collaboration-notifications-v1.md). Los endpoints correspondientes en la tabla de abajo ya están acordados; se reproduce aquí solo para referencia cruzada.
 
 **Ya implementado en el backend** (módulos `catalog`, `requests`, `workflow`, `collaboration` y `satisfaction`; ver [`contrato-v1.md`](contrato-v1.md#solicitudes)):

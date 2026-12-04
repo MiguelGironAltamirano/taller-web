@@ -32,7 +32,7 @@ const labelOf = (options: FilterOption[] | null, value: string) => options?.find
  * "Mis solicitudes" / bandeja del técnico / bandeja del área / todas las solicitudes, según el rol.
  * Filtros, orden y paginación se resuelven en el servidor (`GET /requests`); los contadores vienen de
  * `GET /requests/counts`. La vista "Requieren mi atención" depende de las notificaciones sin leer (dato del
- * cliente): el servidor devuelve hasta 500 candidatas con los demás filtros y aquí se refinan y paginan.
+ * cliente): se recorren todas las páginas con los demás filtros y aquí se refinan y paginan.
  */
 export function RequestListPage() {
   const user = useSessionUser()
@@ -98,7 +98,7 @@ export function RequestListPage() {
     if (attentionView) return { ...plan.query, page: 0, size: MAX_REQUEST_PAGE_SIZE }
     return { ...plan.query, page: kanban ? 0 : p.page, size: kanban ? KANBAN_SIZE : p.pageSize }
   }, [plan, attentionView, kanban, p.page, p.pageSize])
-  const list = useRequestPage(query)
+  const list = useRequestPage(query, attentionView)
   const counts = useRequestCounts()
 
   const fetched = useMemo(
