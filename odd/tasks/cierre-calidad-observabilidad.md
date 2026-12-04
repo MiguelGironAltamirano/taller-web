@@ -17,4 +17,6 @@ Rama: `feature/cierre-calidad-observabilidad`, creada desde `dev` (`9214613`). A
 
 ## Dependencias de validación
 
+El CI también se ejecuta al subir ramas `feature/**` y `fix/**`, para validar con Testcontainers y Playwright antes de abrir el PR. Los jobs de despliegue conservan la condición exclusiva de `push` a `dev`; subir esta rama no despliega.
+
 La máquina no tiene Docker ni JDK en PATH. Se prepara un JDK temporal, fuera del repositorio, para compilar y ejecutar pruebas unitarias. Las pruebas con Testcontainers y los E2E completos necesitan Docker; no se deben registrar como aprobados sin ejecutarlos. Las sesiones con usuarios y lector de pantalla requieren participación humana.
