@@ -56,6 +56,7 @@ class SecurityConfig {
 						.frameOptions(frame -> frame.deny()))
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authorizeHttpRequests(auth -> auth
+						.requestMatchers("/actuator/metrics", "/actuator/metrics/**", "/actuator/prometheus").hasRole("ADMINISTRADOR")
 						.requestMatchers(org.springframework.http.HttpMethod.PUT, "/api/v1/auth/password").authenticated()
 						.requestMatchers(PUBLIC_PATHS).permitAll()
 						.anyRequest().authenticated())
