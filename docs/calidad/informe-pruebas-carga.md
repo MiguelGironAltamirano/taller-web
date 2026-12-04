@@ -1,5 +1,7 @@
 # Informe de pruebas de carga y estrés (k6)
 
+> Seguimiento 2026-12-04: la rama `feature/cierre-calidad-observabilidad` implementa conteos con joins mínimos y paginación de identificadores antes de agregar los datos relacionados (§5.2). Las cifras de este informe siguen siendo las de la ejecución original. Falta repetir carga/estrés para medir el efecto; no se atribuye una mejora numérica sin esa repetición.
+
 Responsable: Lita. Ejecutado el 2026-11-20 sobre `dev` (con la corrección de la sección 5.1). Requerimiento: RNF-10. Plan y umbrales: [plan de pruebas §6](plan-de-pruebas.md#6-pruebas-de-carga-y-estrés-k6). Scripts: [`infra/k6/`](../../infra/k6/).
 
 ## 1. Resumen

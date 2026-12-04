@@ -41,4 +41,18 @@ Requisito del enunciado (sección 7): cada uso significativo de IA se registra c
 ## Notas de validación
 
 - La lógica pura (SLA, transiciones, triage, filtros, calendario, reportes, esquemas) se escribió con pruebas; en SLA, transiciones, triage, código, esquemas, filtros y reportes la prueba se vio fallar antes de implementar. En `calendar`, `ui.test`, `files.test` y `handlers.test` las pruebas se escribieron junto con el código.
-- La IA trabaja sobre el repositorio local y sobre bases de prueba (Testcontainers y datos de ejemplo); no tiene acceso a datos reales ni a los entornos de staging o producción.
+- El desarrollo usa el repositorio y bases ficticias de prueba. El 2026-12-04 el responsable autorizó acceso de solo lectura a Railway para revisar configuración, versión, estado y logs; no se modificaron datos ni despliegues. El token no se incorpora al repositorio. Esta excepción actualiza la nota anterior de ausencia de acceso remoto.
+
+## Cierre técnico asistido, 2026-12-04
+
+| Campo | Registro |
+|---|---|
+| Herramienta | Codex |
+| Prompt/objetivo | «continua con lo que falta», trabajando en una rama y subiendo Conventional Commits por partes; el responsable abrirá el PR |
+| Resultado generado | Corrección de colecciones y búsqueda, métricas/trazas con acceso protegido, pila de demostración, pruebas, optimización SQL, parche de dependencia, manuales y protocolo de usuarios |
+| Uso | Implementado en `feature/cierre-calidad-observabilidad`; pendiente de revisión humana e integración |
+| Validación | Pruebas de regresión reproducen el truncamiento y opciones incompletas; frontend, compilación backend y pruebas locales; CI con MySQL/Playwright y verificación Prometheus/Jaeger. Ver el estado de cierre para resultados y límites |
+| Modificaciones tras revisión | Se conservó el límite de página, se rechazaron colecciones parciales, se retiró la precarga global, se restringió la cuenta de métricas y se corrigió una etiqueta de imagen inexistente detectada en CI |
+| Responsable | Codex para implementación; revisión pendiente del equipo |
+
+No se generaron resultados ficticios de usuarios, NVDA, carga posterior a la optimización ni despliegue de la rama. Las tareas humanas y de publicación permanecen identificadas en [estado de cierre](calidad/estado-cierre.md).

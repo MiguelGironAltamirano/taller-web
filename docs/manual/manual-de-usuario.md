@@ -134,3 +134,40 @@ No. Escribe un comentario en la pestaña de comentarios de la solicitud: el téc
 
 **No tengo huella ni passkey en mi dispositivo.**
 Ingresa con tu contraseña; la huella o passkey es opcional.
+
+## 9. Trabajo del supervisor
+
+El supervisor gestiona las solicitudes de su área. En **Solicitudes**, buscar por código o descripción y combinar los filtros. La tabla se pagina; el tablero muestra hasta 100 solicitudes e invita a acotar con filtros. El panel **Requieren tu atención** reúne los casos que necesitan intervención.
+
+1. Abrir una solicitud **Registrada** y elegir **Evaluar** para pasarla a **En evaluación**.
+2. Revisar descripción, ubicación, comentarios y evidencias. Si procede, asignarla a un técnico del área. También se puede cerrar indicando que no procede o está duplicada, con el motivo correspondiente.
+3. Revisar prioridad y plazo. Cambiar la prioridad operativa no modifica la prioridad ni la fecha estimada que eligió y ve el solicitante.
+4. Reasignar cuando corresponda, eligiendo otro técnico del área. Consultar su carga en **Equipo**.
+5. Supervisar las vencidas y su historial. Solo se ofrecen acciones permitidas para el estado actual.
+
+**Dashboard** muestra registradas, pendientes, atendidas, vencidas, porcentaje resuelto, tiempo promedio y distribuciones por categoría, prioridad y responsable. Seleccionar el rango antes de interpretar los resultados. **Reportes** descarga CSV; esperar a que termine la carga. Las exportaciones y resúmenes recorren todas las páginas necesarias.
+
+## 10. Trabajo del técnico
+
+El técnico ve las solicitudes que tiene asignadas.
+
+1. Abrir la notificación de asignación o buscar la solicitud en **Mi bandeja**.
+2. Revisar el detalle e iniciar atención: pasa de **Asignada** a **En atención**.
+3. Añadir comentarios y evidencias del trabajo cuando sea necesario.
+4. Resolver describiendo la solución. El estado pasa a **Resuelta**; corresponde al solicitante confirmar o rechazar.
+5. Si se rechaza, revisar el motivo, continuar la atención y volver a resolver.
+
+El **Calendario** muestra vencimientos de sus solicitudes. El plazo operativo no debe confundirse con la fecha estimada que ve el solicitante.
+
+## 11. Trabajo del administrador
+
+- **Usuarios:** buscar, crear y editar cuentas, asignar rol/área y activar/desactivar. La contraseña temporal se muestra una sola vez; entregarla por un canal privado. No se permite desactivar la propia cuenta ni cambiar el propio rol.
+- **Catálogos:** gestionar áreas, categorías y ambientes y ajustar horas de prioridad. Una eliminación puede rechazarse si existen datos asociados. Los estados son de solo lectura: pertenecen al flujo de atención.
+- **Reglas de triage:** registrar palabras clave y categoría/prioridad sugeridas; activar/desactivar. Las sugerencias no reemplazan la evaluación del supervisor.
+- **Auditoría:** consultar los 40 eventos más recientes que coinciden con la búsqueda. Esta vista no es una exportación completa de todo el historial institucional.
+- **Configuración:** modificar las horas de cierre automático y las sugerencias. Las notificaciones son dentro de la aplicación; el correo no está disponible y no se puede activar.
+- **Dashboard global:** consultar todas las áreas o seleccionar una. Las acciones de atención siguen correspondiendo a los roles de su flujo.
+
+## 12. Descargas
+
+Los reportes se descargan en CSV y se pueden abrir con Excel. No se ofrece un botón PDF sin implementación. Si falla una página o los registros cambian durante la lectura completa, reintentar: no se entrega una exportación parcial como completa.
