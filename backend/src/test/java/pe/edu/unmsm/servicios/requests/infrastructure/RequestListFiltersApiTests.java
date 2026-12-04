@@ -281,6 +281,27 @@ class RequestListFiltersApiTests {
 	}
 
 	// ───── Validation ─────
+	@Test
+	void pagedResultsKeepTheSameOrderAndVisibilityForEverySort() throws Exception {
+		for (long priority : List.of(LOW, HIGH, CRITICAL, HIGH, LOW)) {
+			String code = create(STUDENT, ELECTRICITY, ROOM_101, "Revisar instalación eléctrica de la sala", priority);
+			set(code, "technician_id = ?", TECHNICIAN_ID);
+		}
+		create(OTHER_STUDENT, NETWORK, LIBRARY, "Revisar instalación eléctrica de otra área", CRITICAL);
+		for (String user : List.of(STUDENT, TECHNICIAN, SUPERVISOR, ADMIN)) {
+			for (String sort : List.of("newest", "oldest", "priority", "due")) {
+				String query = "?sort=" + sort + "&q=" + encode("Revisar");
+				List<String> complete = codes(user, query + "&size=500");
+				List<String> paged = new java.util.ArrayList<>();
+				for (int page = 0; page < (complete.size() + 1) / 2; page++) {
+					var response = list(user, query + "&size=2&page=" + page);
+					assertThat(ApiClient.<Integer>read(response, "$.total")).isEqualTo(complete.size());
+					paged.addAll(ApiClient.<List<String>>read(response, "$.items[*].code"));
+				}
+				assertThat(paged).as(user + " / " + sort).containsExactlyElementsOf(complete).doesNotHaveDuplicates();
+			}
+		}
+	}
 
 	@Test
 	void invalidParametersAreReportedTogetherAsProblemDetails() throws Exception {
