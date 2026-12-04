@@ -73,6 +73,7 @@ class SingleSessionApiTests {
 			throws Exception {
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
 				.header("Content-Type", "application/json")
+				.header("X-Requested-With", "XMLHttpRequest")
 				.method(method, json == null ? BodyPublishers.noBody() : BodyPublishers.ofString(json));
 		if (bearer != null) {
 			builder.header("Authorization", "Bearer " + bearer);

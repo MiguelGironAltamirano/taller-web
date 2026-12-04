@@ -47,6 +47,9 @@ function toUrl(path: string, query?: QueryParams): string {
 
 function send(method: Method, path: string, body?: unknown, query?: QueryParams, signal?: AbortSignal): Promise<Response> {
   const headers: Record<string, string> = { Accept: 'application/json' }
+  if (method === 'POST' && (path === '/auth/refresh' || path === '/auth/logout')) {
+    headers['X-Requested-With'] = 'XMLHttpRequest'
+  }
   const session = sessionStore.get()
   if (session) headers.Authorization = `Bearer ${session.accessToken}`
   if (body !== undefined) headers['Content-Type'] = 'application/json'

@@ -371,3 +371,9 @@ Otros campos del detalle:
 - `rating`: `null` hasta que el solicitante califica. Calificar no cambia el estado; la solicitud ya se cerró con la transición `RESUELTA → CERRADA`.
 - `closureReason = 'AUTOMATICA'`: cierre automático por falta de confirmación. El backend cierra las solicitudes que permanecen en `RESUELTA` al menos `autoCloseHours` horas (configuración del administrador, `72` por defecto) contadas desde la última entrada a `RESUELTA` según el historial. La entrada de historial la registra el sistema: `actorName` es `Sistema` y `reason` es `Cierre automático: el solicitante no confirmó la solución en <N> h`. Una solicitud cerrada así no se puede calificar (`409`). Detalles en [`ui-extensions.md`](ui-extensions.md#cierre-automático).
 - `history[].actorName`: nombre del usuario que hizo el cambio, o `Sistema` cuando lo hizo el backend (cierre automático). Lo mismo aplica a `AuditEvent.actorName`.
+
+## Protección de operaciones con cookie (2026-12-04)
+
+Los clientes deben enviar `X-Requested-With: XMLHttpRequest` en `POST /auth/refresh` y `POST /auth/logout`. Una petición sin esa cabecera se rechaza con `403` antes de renovar o revocar la sesión. La SPA y los helpers de pruebas la incluyen. No es un secreto ni reemplaza la cookie de renovación: un formulario externo no puede agregarla y un script externo necesita aprobar el preflight CORS. Solo se admiten orígenes configurados explícitamente, nunca comodines con credenciales.
+
+Las demás operaciones de negocio requieren Bearer JWT; registro, login y passkeys reciben JSON, sin aceptar los tipos simples de un formulario externo. La cookie sigue siendo `HttpOnly`, `Secure` y `SameSite=Strict`. El scraper conserva CSRF de Spring y se autoriza únicamente para GET de Prometheus.

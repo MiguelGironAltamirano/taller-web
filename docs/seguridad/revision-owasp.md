@@ -50,3 +50,17 @@ Además de esta revisión del código, staging se analiza con el **ZAP *baseline
 - **A06 / A08 / A09:** los riesgos residuales medios dependen de pasos fuera del código: el release a `main` (activa Dependabot), la protección de ramas en GitHub y la observabilidad centralizada (Fase IV).
 - **A05:** Swagger UI y `/v3/api-docs` son públicos en local y staging (solo describen la API; las operaciones siguen exigiendo JWT) y se desactivan en producción con `APP_API_DOCS_ENABLED=false` (`OpenApiDocsTests`).
 - La revisión se realizó con asistencia de IA (Claude Sonnet 4.6 y, en la revisión de la PR #36, Claude Opus 5.5; 2026-11-20). Las afirmaciones de A02, A06 y A08 se corrigieron en esa revisión. Ver `docs/registro-uso-ia.md`.
+
+## Revisión de cierre — 2026-12-04
+
+Se amplió CodeQL a las ramas de trabajo. La ejecución `47434537089` completó el análisis y notificó siete alertas; completar el workflow no equivalía a tener cero hallazgos.
+
+- CSRF: se elimina la desactivación global. Las operaciones basadas en cookie (`refresh` y `logout`) exigen una cabecera AJAX; las peticiones sin ella pasan por la protección CSRF de Spring y se rechazan. CORS permite la cabecera únicamente para orígenes confiables explícitos. Las restantes mutaciones requieren Bearer JWT o JSON; las pruebas verifican que login no acepte los tipos simples de formularios. Prometheus recupera la protección predeterminada y solo autoriza GET.
+- Pruebas/frontend: el chequeo CSP ahora analiza HTML con DOMParser en vez de una expresión que podía omitir variantes de etiquetas. Los identificadores E2E usan UUID. El generador de contraseñas del mock usa alfabetos de tamaño potencia de dos y selección uniforme; el generador real del servidor conserva su implementación.
+- Dependencias: la auditoría de pnpm incluye desarrollo; `undici` está fijado a la versión corregida mediante el workspace. Las alertas de la rama por defecto requieren integrar la corrección.
+
+La defensa con cabeceras y sus requisitos CORS se contrastaron con [OWASP, prevención CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html#employing-custom-request-headers-for-ajaxapi) y la [configuración CSRF de Spring Security](https://docs.spring.io/spring-security/reference/servlet/exploits/csrf.html). Las pruebas de API comprueban que un formulario no pueda renovar o cerrar una sesión ni suplantar la cabecera con un parámetro.
+
+La ejecución `47434945600` comprobó el staging servido por `9214613`: disponibilidad, carga ligera de solo lectura y ZAP baseline aprobados. No acredita todavía la rama de cierre desplegada. El intento `47434732322` desde feature fue rechazado por la protección del environment antes de ejecutar pruebas; no fue un fallo funcional ni se relajó la protección.
+
+Pendiente de registrar: nueva ejecución de CodeQL y comprobaciones tras estas correcciones. No se han descartado alertas manualmente para aparentar un resultado limpio.

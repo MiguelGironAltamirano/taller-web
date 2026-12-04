@@ -65,6 +65,7 @@ class AdminUsersApiTests {
 
 	private HttpResponse<String> refresh(String cookie) throws Exception {
 		HttpRequest request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/refresh"))
+				.header("X-Requested-With", "XMLHttpRequest")
 				.header("Cookie", "refresh_token=" + cookie).POST(BodyPublishers.noBody()).build();
 		return http.send(request, HttpResponse.BodyHandlers.ofString());
 	}

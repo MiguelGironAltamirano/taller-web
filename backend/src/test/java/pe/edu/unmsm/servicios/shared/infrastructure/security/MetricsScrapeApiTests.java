@@ -36,6 +36,15 @@ class MetricsScrapeApiTests {
 	}
 
 	@Test
+	void machineAccountCannotSubmitChanges() throws Exception {
+		var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/actuator/prometheus"))
+				.header("Authorization", "Basic " + Base64.getEncoder().encodeToString(
+						"prometheus:test-only-scrape-password-0123456789abcdef".getBytes(StandardCharsets.UTF_8)))
+				.POST(HttpRequest.BodyPublishers.noBody()).build();
+		assertThat(HttpClient.newHttpClient().send(request, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
+	}
+
+	@Test
 	void machineAccountCanOnlyReadPrometheusMetrics() throws Exception {
 		String password = "test-only-scrape-password-0123456789abcdef";
 		assertThat(get("/actuator/prometheus", null).statusCode()).isEqualTo(401);

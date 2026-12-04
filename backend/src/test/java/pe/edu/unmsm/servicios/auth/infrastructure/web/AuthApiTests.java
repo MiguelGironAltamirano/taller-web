@@ -45,6 +45,7 @@ class AuthApiTests {
 	private HttpResponse<String> post(String path, String json, String refreshCookie) throws Exception {
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
 				.header("Content-Type", "application/json")
+				.header("X-Requested-With", "XMLHttpRequest")
 				.POST(json == null ? BodyPublishers.noBody() : BodyPublishers.ofString(json));
 		if (refreshCookie != null) {
 			builder.header("Cookie", "refresh_token=" + refreshCookie);
@@ -205,6 +206,31 @@ class AuthApiTests {
 	}
 
 	@Test
+	void loginRejectsTheSimpleContentTypesAvailableToCrossOriginForms() throws Exception {
+		for (String type : new String[] { "text/plain", "application/x-www-form-urlencoded" }) {
+			var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + "/api/v1/auth/login"))
+					.header("Content-Type", type)
+					.POST(BodyPublishers.ofString(loginBody(DEMO_EMAIL, DEMO_PASSWORD))).build();
+			assertThat(http.send(request, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(415);
+		}
+	}
+
+	@Test
+	void cookieSessionCannotBeRefreshedOrLoggedOutByASimpleForm() throws Exception {
+		String token = refreshCookieOf(loginDemo());
+		for (String operation : new String[] { "refresh", "logout" }) {
+			HttpRequest forged = HttpRequest.newBuilder(URI.create("http://localhost:" + port
+					+ "/api/v1/auth/" + operation))
+					.header("Cookie", "refresh_token=" + token)
+					.header("Content-Type", "application/x-www-form-urlencoded")
+					.POST(BodyPublishers.ofString("X-Requested-With=XMLHttpRequest")).build();
+			assertThat(http.send(forged, HttpResponse.BodyHandlers.ofString()).statusCode()).isEqualTo(403);
+		}
+		// The rejected operations must not rotate or revoke the legitimate session.
+		assertThat(post("/api/v1/auth/refresh", null, token).statusCode()).isEqualTo(200);
+	}
+
+	@Test
 	void refreshWithoutOrWithUnknownCookieIsUnauthorized() throws Exception {
 		assertThat(post("/api/v1/auth/refresh", null, null).statusCode()).isEqualTo(401);
 		assertThat(post("/api/v1/auth/refresh", null, "desconocido").statusCode()).isEqualTo(401);
@@ -243,6 +269,7 @@ class AuthApiTests {
 	private HttpResponse<String> put(String path, String json, String accessToken) throws Exception {
 		HttpRequest.Builder builder = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
 				.header("Content-Type", "application/json")
+				.header("X-Requested-With", "XMLHttpRequest")
 				.PUT(json == null ? BodyPublishers.noBody() : BodyPublishers.ofString(json));
 		if (accessToken != null) {
 			builder.header("Authorization", "Bearer " + accessToken);

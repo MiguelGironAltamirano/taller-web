@@ -71,15 +71,16 @@ const emailTaken = (email: string, ignoreId?: number) =>
 const emailConflict = () =>
   problem(409, 'Conflict', 'El correo ya está registrado', { email: 'El correo ya está registrado' })
 
-const PASSWORD_LETTERS = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz'
-const PASSWORD_ALPHABET = PASSWORD_LETTERS + '23456789'
+// Power-of-two alphabets keep every selected character uniformly distributed.
+const PASSWORD_LETTERS = 'ABCDEFGHJKLMNPQR'
+const PASSWORD_ALPHABET = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'
 
-/** 12 caracteres con al menos una letra y un dígito, como la contraseña temporal del backend. */
+/** Mock only: 12 characters with at least one letter and digit, like the backend contract. */
 function temporaryPassword(): string {
-  const random = crypto.getRandomValues(new Uint32Array(12))
-  const chars = Array.from(random, (n) => PASSWORD_ALPHABET[n % PASSWORD_ALPHABET.length])
-  chars[random[0] % 6] = PASSWORD_LETTERS[random[1] % PASSWORD_LETTERS.length]
-  chars[6 + (random[2] % 6)] = String(2 + (random[3] % 8))
+  const random = crypto.getRandomValues(new Uint8Array(12))
+  const chars = Array.from(random, n => PASSWORD_ALPHABET[n & 31])
+  chars[0] = PASSWORD_LETTERS[random[0] & 15]
+  chars[1] = '23456789'[random[1] & 7]
   return chars.join('')
 }
 

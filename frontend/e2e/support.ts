@@ -7,7 +7,7 @@ import { accounts, DEMO_PASSWORD } from './demoUsers.ts'
  */
 
 /** Short unique marker so every test creates and finds its own data, even when the suite runs again on the same stack. */
-export const uniqueTag = () => `e2e${Date.now().toString(36)}${Math.floor(Math.random() * 1e4).toString(36)}`
+export const uniqueTag = () => `e2e${crypto.randomUUID().replaceAll('-', '')}`
 
 /** Demo catalog ids (V3__catalog_seed.sql). */
 export const catalog = {
@@ -52,7 +52,7 @@ export class Api {
 
   /** Joins the session of a logged-in page (its refresh cookie), so the page stays logged in. */
   static async of(page: Page): Promise<Api> {
-    const response = await page.request.post('/api/v1/auth/refresh')
+    const response = await page.request.post('/api/v1/auth/refresh', { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
     expect(response.status(), 'refresh of the page session').toBe(200)
     const body = (await response.json()) as TokenBody
     return new Api(page.request, body.accessToken, body.user.id, null)

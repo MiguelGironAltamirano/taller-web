@@ -31,10 +31,11 @@ class MetricsScrapeSecurityConfig {
 		var provider = new DaoAuthenticationProvider(users);
 		provider.setPasswordEncoder(encoder);
 		return http.securityMatcher("/actuator/prometheus")
-				.csrf(csrf -> csrf.disable())
 				.sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
 				.authenticationProvider(provider)
-				.authorizeHttpRequests(auth -> auth.anyRequest().hasRole("METRICS_SCRAPER"))
+				.authorizeHttpRequests(auth -> auth
+						.requestMatchers(org.springframework.http.HttpMethod.GET, "/actuator/prometheus").hasRole("METRICS_SCRAPER")
+						.anyRequest().denyAll())
 				.httpBasic(Customizer.withDefaults()).build();
 	}
 }
