@@ -40,7 +40,7 @@ jobs:
     environment: staging
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Same k6 version as infra/k6/run.sh, so local and staging figures are comparable.
       - uses: grafana/setup-k6-action@v1
         with:
@@ -57,7 +57,7 @@ jobs:
           k6 run infra/k6/staging.js
       - name: Upload the k6 summary
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: k6-staging
           path: k6-results/
@@ -71,7 +71,7 @@ jobs:
     environment: staging
     timeout-minutes: 20
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       # Passive scan: ZAP crawls and inspects the responses, it does not attack. Every alert fails the job until it is
       # fixed or triaged in .zap/rules.tsv, with the reason in docs/seguridad/revision-owasp.md.
       - uses: zaproxy/action-baseline@v0.15.0

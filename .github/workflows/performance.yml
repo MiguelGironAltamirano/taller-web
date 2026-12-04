@@ -25,8 +25,8 @@ jobs:
       matrix:
         profile: [load, stress, spike]
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
         with:
           node-version: '24'
       - name: Verify result validation
@@ -59,7 +59,7 @@ jobs:
           node infra/k6/validate-results.mjs "$TEST_PROFILE" "$status"
       - name: Preserve measurements and diagnostics
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: k6-${{ matrix.profile }}-${{ github.sha }}
           path: infra/k6/results/
