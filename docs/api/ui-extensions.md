@@ -4,7 +4,7 @@ Complementa [`contrato-v1.md`](contrato-v1.md) (contrato del MVP). Todo lo de es
 
 ## Colecciones completas en el frontend (2026-12-04)
 
-El límite de `GET /requests` sigue siendo 500 **por página**. Inicio, calendario, búsqueda, reportes, exportación CSV y la vista «Requieren mi atención» recorren todas las páginas necesarias con los mismos filtros y permisos del servidor. La bandeja normal continúa paginada y el tablero conserva su límite visible de 100.
+El límite de `GET /requests` sigue siendo 500 **por página**. Inicio, calendario, reportes, exportación CSV y la vista «Requieren mi atención» recorren todas las páginas necesarias con los mismos filtros y permisos del servidor. La bandeja normal continúa paginada y el tablero conserva su límite visible de 100. La paleta de búsqueda consulta al servidor al escribir (250 ms de espera, hasta 5 coincidencias), sin precargar todas las solicitudes desde cada pantalla.
 
 La carga de una colección es secuencial, admite cancelación y solo publica el resultado cuando está completo. Si falla una página, cambia el total o se repiten códigos entre páginas, se rechaza el conjunto y se ofrece reintentar; no se descarga ni se almacena en caché un resultado parcial como completo. Esto detecta desplazamientos comunes de la paginación; no constituye una instantánea transaccional de solicitudes modificadas simultáneamente. Para volúmenes grandes, una evolución posterior es agregar consultas específicas por vista y exportaciones en el servidor.
 

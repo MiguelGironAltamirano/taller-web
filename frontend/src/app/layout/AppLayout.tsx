@@ -2,11 +2,12 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Outlet, useLocation, useNavigate } from 'react-router'
 import { normalizeText } from '../../shared/lib/format'
 import { usePersistedFlag } from '../../shared/hooks/usePersistedFlag'
+import { useDebouncedValue } from '../../shared/hooks/useDebouncedValue'
 import { useTheme } from '../../shared/hooks/useTheme'
 import { ChangePasswordModal, PasskeysModal, consumeWelcome, useAuth, useSessionUser } from '../../features/auth'
 import { useToast } from '../../shared/ui'
 import { NotificationsPanel, useUnreadCount } from '../../features/notifications'
-import { useRequestRows } from '../../features/requests'
+import { useRequestPage } from '../../features/requests/api'
 import { NAV } from '../navigation'
 import { CommandPalette, type PaletteItem } from './CommandPalette'
 import { BottomNav, MobileDrawer } from './MobileNav'
@@ -33,8 +34,14 @@ export function AppLayout() {
   const mainRef = useRef<HTMLElement>(null)
   const bellRef = useRef<HTMLButtonElement>(null)
 
-  // La paleta de comandos busca entre las solicitudes ya cargadas (la misma consulta que usa Inicio).
-  const rows = useRequestRows().data
+  // Search only when requested: an administrator should not preload the whole database on every route.
+  const [paletteQuery, setPaletteQuery] = useState('')
+  const debouncedSearch = useDebouncedValue(paletteQuery.trim(), 250)
+  const requestSearch = useRequestPage(
+    overlay === 'palette' && debouncedSearch && debouncedSearch === paletteQuery.trim()
+      ? { q: debouncedSearch, size: 5, sort: 'newest' }
+      : undefined,
+  )
   const unread = useUnreadCount()
 
   // Bienvenida tras un inicio de sesión (no al restaurar la sesión): aviso breve, no bloqueante.
@@ -110,9 +117,8 @@ export function AppLayout() {
   const searchRequests = useCallback(
     (query: string): PaletteItem[] => {
       const q = normalizeText(query)
-      return (rows ?? [])
-        .filter((r) => normalizeText(`${r.code} ${r.description} ${r.category}`).includes(q))
-        .slice(0, 5)
+      if (q !== normalizeText(debouncedSearch) || requestSearch.isPlaceholderData) return []
+      return (requestSearch.data?.items ?? [])
         .map((r) => ({
           label: `${r.code} · ${r.category}`,
           hint: r.state,
@@ -120,7 +126,7 @@ export function AppLayout() {
           run: () => navigate(`/solicitudes/${r.code}`),
         }))
     },
-    [rows, navigate],
+    [debouncedSearch, requestSearch.data, requestSearch.isPlaceholderData, navigate],
   )
 
   return (
@@ -183,7 +189,13 @@ export function AppLayout() {
           onLogout={doLogout}
         />
       )}
-      {overlay === 'palette' && <CommandPalette items={paletteItems} searchRequests={searchRequests} onClose={close} />}
+      {overlay === 'palette' && (
+        <CommandPalette items={paletteItems} searchRequests={searchRequests} onQueryChange={setPaletteQuery}
+          searchState={paletteQuery.trim() && (debouncedSearch !== paletteQuery.trim() || requestSearch.isFetching)
+            ? 'loading' : requestSearch.isError ? 'error' : null}
+          onRetry={() => { void requestSearch.refetch() }}
+          onClose={() => { setPaletteQuery(''); close() }} />
+      )}
       <ChangePasswordModal open={passwordOpen} onClose={() => setPasswordOpen(false)} />
       <PasskeysModal open={passkeysOpen} onClose={() => setPasskeysOpen(false)} />
     </div>
