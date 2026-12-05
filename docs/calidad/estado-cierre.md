@@ -21,7 +21,7 @@ El [informe consolidado de pruebas y cierre](informe-validacion-tecnica.md) es l
 
 1. Validación local concluida: 425 frontend, 687 backend, 56 E2E y tres regresiones de diálogos aprobados; no quedan fallos importantes confirmados en el alcance revisado.
 2. Revisar requisitos, resultados y documentación; conservar la separación entre evidencia comprobada y ejemplos hipotéticos.
-3. Los cambios están preparados localmente. La publicación permanece detenida hasta resolver los pendientes importantes.
+3. La rama fix/cierre-validacion-final está publicada para revisión. Su subida no integra ni despliega los cambios.
 4. Validar el CI de la rama, obtener la revisión del equipo e integrar mediante PR.
 5. Comprobar la versión nueva desplegada, flujos autenticados y persistencia; definir el ambiente final y completar presentación y ensayo de demostración.
 

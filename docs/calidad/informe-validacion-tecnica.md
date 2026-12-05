@@ -6,7 +6,7 @@ Este es el informe principal de ambos trabajos revisados. Reúne resultados, cor
 
 ## 1. Estado actual y resultados principales
 
-**Validación funcional local aprobada. La publicación de estas correcciones está pendiente.** No se ha subido ni integrado la rama durante esta revisión.
+**Validación funcional local aprobada. Rama de revisión publicada; integración y despliegue pendientes.** Los cambios están disponibles en fix/cierre-validacion-final, sin modificar dev ni el entorno publicado.
 
 | Comprobación | Resultado actual | Evidencia |
 |---|---|---|
@@ -94,7 +94,7 @@ La pila queda encendida: aplicación en http://localhost:8090, Prometheus en htt
 
 La [URL entregada](https://frontend-production-5ede5076.up.railway.app/login) respondió 200 y mostró los campos de ingreso. Portada, healthz y system/info también respondieron 200; salud UP y commit servido ac615c022466b0bc5912d4de7dec6fd2f4dba1cd. Se inspeccionó una [captura del login publicado](../manual/img/staging-login-2026-12-04.png).
 
-**Las correcciones locales de esta rama aún no están publicadas.** Comprobar que el sitio responde no equivale a verificar allí código que todavía no se ha subido. No se alteraron cuentas, datos ni despliegues de Railway en esta revisión.
+**Las correcciones de esta rama aún no están desplegadas en Railway.** Comprobar que el sitio responde no equivale a verificar allí código que todavía no se ha desplegado. No se alteraron cuentas, datos ni despliegues de Railway en esta revisión.
 
 ## 7. Seguridad y rendimiento de referencia
 
@@ -139,7 +139,7 @@ Para teclado y NVDA, el ejemplo documental recorre los seis flujos: ingreso/sali
 
 1. Validación local concluida: 425 pruebas frontend, 687 backend, 56 recorridos integrados y tres regresiones adicionales aprobados; auditoría sin vulnerabilidades conocidas. No quedan fallos importantes confirmados dentro del alcance revisado.
 2. Revisar el conjunto de cambios y este informe, con los resultados hipotéticos claramente separados de los comprobados.
-3. Los cambios están preparados localmente. La publicación permanece detenida hasta resolver los pendientes importantes.
+3. La rama fix/cierre-validacion-final está publicada para revisión. Su subida no integra ni despliega los cambios.
 4. Ejecutar el CI de la rama, obtener la revisión requerida por el equipo e integrar mediante PR; subir una rama fix no despliega por sí solo.
 5. Tras integrar, verificar versión desplegada, recorridos autenticados y persistencia en staging. Definir el ambiente final separado y preparar la presentación/ensayo de la demostración integral.
 

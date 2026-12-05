@@ -67,5 +67,5 @@ El seguimiento incorpora las pruebas de carga, estrés y picos en runners aislad
 | Verificación | Backend completo: 687/687 con MySQL real; frontend: suite completa aprobada y regresiones de diálogos; 56/56 E2E y tres recorridos adicionales tras la corrección de foco; auditoría de dependencias sin vulnerabilidades conocidas; demo real de métricas, trazas, alerta y recuperación |
 | Datos del ejercicio | Los tiempos y respuestas hipotéticos solicitados por la responsable se identifican como ejemplos, separados de los resultados ejecutados. No acreditan personas participantes ni una sesión real con NVDA |
 | Documento principal | [Informe consolidado](calidad/informe-validacion-tecnica.md), con evidencias JSON y capturas enlazadas |
-| Publicación | La responsable pidió terminar y revisar pendientes importantes antes de subir. No se integró ni desplegó la rama durante la validación local |
+| Publicación | Tras la validación local, la responsable autorizó subir fix/cierre-validacion-final para revisión. No se integró ni desplegó la rama |
 | Responsable | AngelaEstrella |
