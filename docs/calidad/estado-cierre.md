@@ -1,6 +1,6 @@
 # Estado del cierre técnico
 
-Fecha: 2026-12-04. Rama `feature/cierre-calidad-observabilidad`, basada en `dev` (`9214613`). El responsable abrirá el PR: no se integra ni se despliega esta rama directamente. Este registro prepara las evidencias para el posterior informe del curso.
+Fecha: 2026-12-04. Rama `feature/cierre-calidad-observabilidad`, basada en `dev` (`9214613`). La rama se integró a `dev` el 2026-12-04 con la PR #86 (commit de merge `d7d7621`; CI y CodeQL en verde). La única aprobación registrada en la PR es la del autor de la rama, no la de otro integrante. Este registro prepara las evidencias para el posterior informe del curso.
 
 ## Requisitos y acciones
 
@@ -28,12 +28,12 @@ Fecha: 2026-12-04. Rama `feature/cierre-calidad-observabilidad`, basada en `dev`
 - CI: las ramas `feature/**` y `fix/**` ejecutan los checks antes del PR; los despliegues siguen restringidos a `dev`. Consultar la ejecución del commit final para aceptar la rama: un resultado anterior no acredita cambios posteriores.
 - La primera prueba de infraestructura detectó una etiqueta Prometheus inexistente; se sustituyó por `v3.16.0` con digest comprobado en Docker Hub. No se registró esa primera ejecución como aprobada.
 
-Resultados, alcance y límites: [informe de validación técnica](informe-validacion-tecnica.md). [Seguimiento técnico](../../odd/tasks/cierre-calidad-observabilidad.md). La rama no se ha desplegado en Railway.
+Resultados, alcance y límites: [informe de validación técnica](informe-validacion-tecnica.md). [Seguimiento técnico](../../odd/tasks/cierre-calidad-observabilidad.md). Tras la integración, el staging de Railway sirve `d7d7621` (`/api/v1/system/info` y `/healthz` comprobados el 2026-12-04); los recorridos por rol en ese despliegue siguen pendientes.
 
 ## Pendientes para terminar la entrega
 
-1. Revisar e integrar el PR con CI completo en verde y revisión de otro integrante.
-2. Después de integrar: verificar commit desplegado y flujo por roles en staging. Conectar el collector OTLP en Railway si la demostración de trazas se hará en nube; la pila local es una alternativa reproducible de demostración.
+1. ~~Integrar el PR con CI completo en verde~~ Hecho (PR #86). Pendiente: revisión de otro integrante, o dejar constancia de que el equipo acepta la excepción.
+2. Commit desplegado verificado (`d7d7621`). Pendiente: flujo por roles en staging, persistencia tras reinicio, revisión de logs y de Uptime Kuma, y guardar la evidencia con fecha. Conectar el collector OTLP en Railway si la demostración de trazas se hará en nube; la pila local es una alternativa reproducible de demostración.
 3. Ejecutar las [pruebas con usuarios y accesibilidad](protocolo-pruebas-usuario.md), corregir defectos y documentar repetición.
 4. Preparar la versión definitiva y definir/configurar el ambiente final separado del staging. El nombre `production` de Railway no demuestra esa separación.
 5. Añadir los resultados humanos y del despliegue al informe técnico de pruebas; después preparar el informe final, presentación y ensayo de sustentación.
