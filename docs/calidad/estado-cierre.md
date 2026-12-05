@@ -1,41 +1,28 @@
-# Estado del cierre técnico
+# Estado del cierre del proyecto
 
-Fecha: 2026-12-04. Rama `feature/cierre-calidad-observabilidad`, basada en `dev` (`9214613`). La rama se integró a `dev` el 2026-12-04 con la PR #86 (commit de merge `d7d7621`; CI y CodeQL en verde). La única aprobación registrada en la PR es la del autor de la rama, no la de otro integrante. Este registro prepara las evidencias para el posterior informe del curso.
+Actualizado: 2026-12-04. Responsable: AngelaEstrella. Rama de trabajo: fix/cierre-validacion-final, basada en ac615c0.
 
-## Requisitos y acciones
+El [informe consolidado de pruebas y cierre](informe-validacion-tecnica.md) es la fuente principal para resultados, correcciones, accesibilidad, observabilidad y despliegue. El anterior documento de recorrido remite a ese mismo informe.
 
-| Área | Estado y evidencia |
+| Área | Estado actual |
 |---|---|
-| Cinco módulos mínimos | Ya implementados en la base: autenticación, solicitudes, workflow, dashboard y administración |
-| Solicitudes y exportaciones completas | Corregido el truncamiento de 500; páginas secuenciales con cancelación, filtros y rechazo de resultados parciales |
-| Búsqueda global | Consulta al escribir; 5 coincidencias del servidor. No descarga toda la base al entrar a cualquier pantalla |
-| Métricas y trazas | Instrumentación, acceso protegido y pila Prometheus/Jaeger implementados. El job `metrics and traces` verifica scraping real y exportación de una traza HTTP |
-| Logs y monitoreo existentes | Railway revisado en solo lectura: servicios activos, API/health/OpenAPI disponibles, Kuma con tres monitores. No se cambió el despliegue |
-| Opciones incompletas | Reportes CSV disponibles; retirado botón PDF sin implementación. Correo no disponible; no se puede activar desde API ni interfaz |
-| Rendimiento | Carga y picos aprobados; estrés encuentra saturación desde 150–200 usuarios y recupera con p95 82,98 ms, sin errores. Medición completada y límites conservados en el informe de validación |
-| Seguridad de dependencias | `undici` actualizado a 8.12.2; auditoría incluye desarrollo. Auditoría local completa: 0 hallazgos. Las alertas de la rama por defecto permanecen hasta integrar la corrección |
-| SAST y CSRF | Siete alertas iniciales corregidas; CodeQL posterior con 0 alertas abiertas en la rama. Operaciones con cookie protegidas y scraper limitado a lectura |
-| Manuales | Usuario ampliado a los cuatro roles, manual técnico general y operación de observabilidad |
-| Pruebas con usuarios/accesibilidad manual | Protocolo listo; ejecución y resultados humanos pendientes |
+| Correcciones de ambos trabajos | Conservadas, integradas localmente y verificadas juntas |
+| Frontend | 425/425 pruebas; tipos, lint y build aprobados |
+| Recorridos integrados | 56/56 aprobados contra API y MySQL reales |
+| Backend | 687/687 aprobadas con MySQL real; Maven verify BUILD SUCCESS |
+| Observabilidad | Demo local aprobada con métricas, logs, trazas, alerta y recuperación |
+| Dependencias frontend | Auditoría actual: ninguna vulnerabilidad conocida |
+| Ejercicio por perfiles | Guion y datos hipotéticos separados de la evidencia ejecutada, en el informe principal |
+| Accesibilidad | Axe, móvil y temas comprobados; no se atribuye una sesión real de NVDA o una revisión manual completa que no se realizó |
+| Sitio publicado | Disponible, salud UP; sirve ac615c0 |
+| Cambios nuevos en Railway | Aún no publicados |
 
-## Validaciones
+## Condiciones antes de subir y cerrar el release
 
-- Frontend: tipos, tipos E2E, lint y build aprobados. Suite local y CI: 421/421 en 55 archivos; local con 2 workers.
-- Una corrida local con muchos procesos agotó el tiempo en dos pruebas previas de usuarios; al limitar concurrencia aprobaron. No se amplió el tiempo límite para ocultar fallos.
-- Backend: 388 pruebas locales sin Docker. En [CI 47436647058](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436647058), código `bd6cdb7`: 687/687 con MySQL, sin fallos, errores ni omisiones; frontend, 38 recorridos E2E y métricas/trazas aprobados.
-- Observabilidad en esa ejecución: scraping autenticado, métricas HTTP, tres reglas válidas y la traza HTTP correspondiente recibida por Jaeger. Las pruebas intensivas se ejecutan en pilas desechables separadas.
-- [CodeQL 47436647066](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47436647066): ambos lenguajes aprobados y 0 alertas abiertas en la rama. [Staging quality 47434945600](https://github.com/MiguelGironAltamirano/taller-web/actions/runs/47434945600): disponibilidad, carga de lectura y ZAP aprobados sobre el staging existente `9214613`.
-- CI: las ramas `feature/**` y `fix/**` ejecutan los checks antes del PR; los despliegues siguen restringidos a `dev`. Consultar la ejecución del commit final para aceptar la rama: un resultado anterior no acredita cambios posteriores.
-- La primera prueba de infraestructura detectó una etiqueta Prometheus inexistente; se sustituyó por `v3.16.0` con digest comprobado en Docker Hub. No se registró esa primera ejecución como aprobada.
+1. Validación local concluida: 425 frontend, 687 backend, 56 E2E y tres regresiones de diálogos aprobados; no quedan fallos importantes confirmados en el alcance revisado.
+2. Revisar requisitos, resultados y documentación; conservar la separación entre evidencia comprobada y ejemplos hipotéticos.
+3. Los cambios están preparados localmente. La publicación permanece detenida hasta resolver los pendientes importantes.
+4. Validar el CI de la rama, obtener la revisión del equipo e integrar mediante PR.
+5. Comprobar la versión nueva desplegada, flujos autenticados y persistencia; definir el ambiente final y completar presentación y ensayo de demostración.
 
-Resultados, alcance y límites: [informe de validación técnica](informe-validacion-tecnica.md). [Seguimiento técnico](../../odd/tasks/cierre-calidad-observabilidad.md). Tras la integración, el staging de Railway sirve `d7d7621` (`/api/v1/system/info` y `/healthz` comprobados el 2026-12-04); los recorridos por rol en ese despliegue siguen pendientes.
-
-## Pendientes para terminar la entrega
-
-1. ~~Integrar el PR con CI completo en verde~~ Hecho (PR #86). Pendiente: revisión de otro integrante, o dejar constancia de que el equipo acepta la excepción.
-2. Commit desplegado verificado (`d7d7621`). Pendiente: flujo por roles en staging, persistencia tras reinicio, revisión de logs y de Uptime Kuma, y guardar la evidencia con fecha. Conectar el collector OTLP en Railway si la demostración de trazas se hará en nube; la pila local es una alternativa reproducible de demostración.
-3. Ejecutar las [pruebas con usuarios y accesibilidad](protocolo-pruebas-usuario.md), corregir defectos y documentar repetición.
-4. Preparar la versión definitiva y definir/configurar el ambiente final separado del staging. El nombre `production` de Railway no demuestra esa separación.
-5. Añadir los resultados humanos y del despliegue al informe técnico de pruebas; después preparar el informe final, presentación y ensayo de sustentación.
-
-Los documentos de Fase I y evidencias antiguas contienen estados históricos, no pendientes técnicos vigentes. No volver a implementar funciones únicamente porque allí figuraban pendientes.
+El cierre local de las correcciones y de la demo no equivale a un release publicado. Los resultados, evidencias y límites completos están en el informe principal.
