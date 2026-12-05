@@ -45,8 +45,10 @@ export function DashboardPage() {
   const { data, isLoading } = indicators
 
   const exportCsv = () => {
-    if (!data) return
+    if (!data || indicators.isFetching || indicators.isError) return
     const lines: (string | number)[][] = [
+      ['Periodo', range === 'mes' ? `Este mes (${data.rangeDays} días)` : `Últimos ${data.rangeDays} días`],
+      ['Área', data.areaName ?? 'Todas las áreas'],
       ...KPI_META.map((k) => [k.label, `${data.kpis[k.key].value}${k.suffix}`]),
       ['Cumplimiento de SLA', `${data.slaCompliancePct}%`],
       ...data.byCategory.map((d) => [`Categoría: ${d.label}`, d.value]),
@@ -84,7 +86,7 @@ export function DashboardPage() {
                 ))}
               </Select>
             )}
-            <Button onClick={exportCsv} disabled={!data}>
+            <Button onClick={exportCsv} disabled={!data || indicators.isFetching || indicators.isError}>
               <Icon name="download" size={16} />
               Exportar
             </Button>
