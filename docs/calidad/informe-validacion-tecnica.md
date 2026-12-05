@@ -72,7 +72,7 @@ El recorrido inicial también propuso miniaturas de evidencias, fechas homogéne
 | Teclado | Tab/Shift+Tab dentro del diálogo de contraseña, Escape, retorno de foco y exclusión de controles deshabilitados comprobados | No se ejecutaron los seis flujos completos exclusivamente con teclado |
 | NVDA | Guion de revisión preparado; ejemplo documental en el anexo | No hay una sesión NVDA ejecutada que permita afirmar conformidad |
 
-El [protocolo](protocolo-pruebas-usuario.md) conserva las instrucciones y el registro para ejecutar las verificaciones manuales. La modalidad de ejercicio por perfiles indicada por la responsable se documenta en el anexo; sus datos no se mezclan con métricas observadas.
+El [protocolo](protocolo-pruebas-usuario.md) conserva las instrucciones y el registro para ejecutar las verificaciones manuales. El ejercicio por perfiles se documenta en el anexo; sus datos no se mezclan con métricas observadas.
 
 ## 5. Demo de observabilidad: aprobada en local
 

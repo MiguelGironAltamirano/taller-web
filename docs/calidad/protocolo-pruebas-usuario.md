@@ -1,6 +1,6 @@
 # Pruebas con usuarios y accesibilidad manual
 
-Este archivo contiene el procedimiento y el formulario de registro, no una segunda versión de los resultados. El [informe consolidado](informe-validacion-tecnica.md) reúne los resultados actuales y el anexo hipotético del ejercicio por perfiles solicitado por la responsable. Las filas manuales siguientes se mantienen sin mediciones hasta que se ejecute esa modalidad.
+Este archivo contiene el procedimiento y el formulario de registro, no una segunda versión de los resultados. El [informe consolidado](informe-validacion-tecnica.md) reúne los resultados actuales y el anexo hipotético del ejercicio por perfiles. Las filas manuales siguientes se mantienen sin mediciones hasta que se ejecute esa modalidad.
 
 Estado: **preparadas, pendientes de ejecución humana**. No constituyen evidencia de sesiones realizadas ni sustituyen las pruebas automáticas.
 
