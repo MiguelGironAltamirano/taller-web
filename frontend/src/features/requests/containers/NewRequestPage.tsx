@@ -289,6 +289,7 @@ export function NewRequestPage() {
                 id="description"
                 rows={5}
                 invalid={!!errors.description}
+                aria-invalid={!!errors.description}
                 aria-describedby="description-help"
                 placeholder="Describe el problema y desde cuándo ocurre"
                 {...register('description', { onChange: () => setIgnored(false) })}
