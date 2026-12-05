@@ -172,7 +172,7 @@ export function UsersPage() {
       )}
 
       {created && (
-        <Modal open onClose={() => setCreated(null)} title="Usuario creado" subtitle={created.email}>
+        <Modal open dismissible={false} onClose={() => setCreated(null)} title="Usuario creado" subtitle={created.email}>
           <p className="m-0">Comparte esta contraseña temporal con {created.fullName}. Podrá cambiarla después de ingresar.</p>
           <code data-testid="temporary-password" className="select-all rounded-lg bg-surface2 px-3 py-2 text-center text-lg tracking-wider">
             {created.temporaryPassword}

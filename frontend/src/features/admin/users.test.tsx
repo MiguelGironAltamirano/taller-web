@@ -9,8 +9,10 @@ const ADMIN = 'rsalazar@unmsm.edu.pe'
 
 async function signInAsAdmin() {
   const user = userEvent.setup()
-  await user.type(await screen.findByLabelText('Correo'), ADMIN)
-  await user.type(screen.getByLabelText('Contraseña'), 'Demo12345!')
+  await user.click(await screen.findByLabelText('Correo'))
+  await user.paste(ADMIN)
+  await user.click(screen.getByLabelText('Contraseña'))
+  await user.paste('Demo12345!')
   await user.click(screen.getByRole('button', { name: 'Ingresar' }))
   return user
 }
@@ -26,8 +28,10 @@ describe('Usuarios (administración)', () => {
     const user = await signInAsAdmin()
 
     await user.click(await screen.findByRole('button', { name: 'Nuevo usuario' }))
-    await user.type(screen.getByLabelText('Nombre completo'), 'Nuevo Técnico')
-    await user.type(screen.getByLabelText('Correo institucional'), 'ntecnico@unmsm.edu.pe')
+    await user.click(screen.getByLabelText('Nombre completo'))
+    await user.paste('Nuevo Técnico')
+    await user.click(screen.getByLabelText('Correo institucional'))
+    await user.paste('ntecnico@unmsm.edu.pe')
     await user.selectOptions(screen.getByLabelText('Rol'), 'TECNICO')
     await user.selectOptions(screen.getByLabelText(/^Área/), screen.getAllByRole('option', { name: /Mantenimiento/ })[0])
     await user.click(screen.getByRole('button', { name: 'Guardar' }))

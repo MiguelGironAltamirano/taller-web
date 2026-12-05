@@ -40,6 +40,43 @@ describe('Field', () => {
 })
 
 describe('Modal', () => {
+  it('returns keyboard focus to the opener when Escape closes the dialog', async () => {
+    const user = userEvent.setup()
+    function Harness() {
+      const [open, setOpen] = useState(false)
+      return <>
+        <button onClick={() => setOpen(true)}>Open dialog</button>
+        <Modal open={open} title="Focus return" onClose={() => setOpen(false)}><button>Inside</button></Modal>
+      </>
+    }
+    render(<Harness />)
+    const opener = screen.getByRole('button', { name: 'Open dialog' })
+    await user.click(opener)
+    expect(screen.getByRole('button', { name: 'Inside' })).toHaveFocus()
+    await user.keyboard('{Escape}')
+    expect(screen.queryByRole('dialog')).not.toBeInTheDocument()
+    expect(opener).toHaveFocus()
+  })
+
+  it('keeps keyboard focus inside the dialog and skips disabled controls', async () => {
+    const user = userEvent.setup()
+    render(
+      <>
+        <button>Outside</button>
+        <Modal open title="Keyboard dialog" onClose={() => {}}>
+          <input aria-label="Unavailable" disabled />
+          <button>First</button>
+          <button>Last</button>
+        </Modal>
+      </>,
+    )
+    expect(screen.getByRole('button', { name: 'First' })).toHaveFocus()
+    await user.tab({ shift: true })
+    expect(screen.getByRole('button', { name: 'Last' })).toHaveFocus()
+    await user.tab()
+    expect(screen.getByRole('button', { name: 'First' })).toHaveFocus()
+  })
+
   it('se cierra con Escape y tiene rol de diálogo', async () => {
     const onClose = vi.fn()
     render(

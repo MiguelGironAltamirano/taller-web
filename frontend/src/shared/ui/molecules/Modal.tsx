@@ -13,12 +13,22 @@ type ModalProps = {
   /** Si se pasa, el contenido se envuelve en un `<form>`. */
   onSubmit?: (e: React.FormEvent<HTMLFormElement>) => void
   width?: string
+  /** `false`: ni Escape ni el fondo lo cierran; para datos que se pierden al cerrar. */
+  dismissible?: boolean
 }
 
-const FOCUSABLE = 'input, select, textarea, button:not([data-modal-close]), [href]'
+const FOCUSABLE = 'input:not([type="hidden"]), select, textarea, button:not([data-modal-close]), [href], [tabindex]'
+
+function focusableControls(panel: HTMLElement) {
+  return Array.from(panel.querySelectorAll<HTMLElement>(FOCUSABLE)).filter((element) => {
+    const style = getComputedStyle(element)
+    return element.tabIndex >= 0 && !element.matches(':disabled') && !element.closest('[hidden], [inert]')
+      && style.display !== 'none' && style.visibility !== 'hidden'
+  })
+}
 
 /** Diálogo accesible con fondo oscuro, cierre con Escape y foco inicial en el primer control. */
-export function Modal({ open, onClose, title, subtitle, children, variant = 'center', onSubmit, width = 'min(440px,92%)' }: ModalProps) {
+export function Modal({ open, onClose, title, subtitle, children, variant = 'center', onSubmit, width = 'min(440px,92%)', dismissible = true }: ModalProps) {
   const panelRef = useRef<HTMLElement | null>(null)
   // Si `onClose` fuera dependencia del efecto, un padre que la recrea en cada render (campos controlados) movería el
   // foco al primer control con cada tecla.
@@ -30,16 +40,31 @@ export function Modal({ open, onClose, title, subtitle, children, variant = 'cen
   useEffect(() => {
     if (!open) return
     const previous = document.activeElement as HTMLElement | null
-    panelRef.current?.querySelector<HTMLElement>(FOCUSABLE)?.focus()
+    const panel = panelRef.current
+    if (panel) (focusableControls(panel)[0] ?? panel).focus()
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onCloseRef.current()
+      if (e.key === 'Escape' && dismissible) onCloseRef.current()
+      if (e.key !== 'Tab' || !panel) return
+      const controls = focusableControls(panel)
+      const first = controls[0]
+      const last = controls.at(-1)
+      if (!first || !last) {
+        e.preventDefault()
+        panel.focus()
+      } else if (e.shiftKey && (document.activeElement === first || !panel.contains(document.activeElement))) {
+        e.preventDefault()
+        last.focus()
+      } else if (!e.shiftKey && (document.activeElement === last || !panel.contains(document.activeElement))) {
+        e.preventDefault()
+        first.focus()
+      }
     }
     document.addEventListener('keydown', onKey)
     return () => {
       document.removeEventListener('keydown', onKey)
       previous?.focus?.()
     }
-  }, [open])
+  }, [open, dismissible])
 
   if (!open) return null
 
@@ -59,11 +84,12 @@ export function Modal({ open, onClose, title, subtitle, children, variant = 'cen
 
   return createPortal(
     <>
-      <div className="fixed inset-0 z-[70] bg-black/45" onClick={onClose} aria-hidden="true" />
+      <div className="fixed inset-0 z-[70] bg-black/45" onClick={dismissible ? onClose : undefined} aria-hidden="true" />
       {onSubmit ? (
         <form
           ref={panelRef as React.Ref<HTMLFormElement>}
           role="dialog"
+          tabIndex={-1}
           aria-modal="true"
           aria-label={title}
           noValidate
@@ -77,6 +103,7 @@ export function Modal({ open, onClose, title, subtitle, children, variant = 'cen
         <div
           ref={panelRef as React.Ref<HTMLDivElement>}
           role="dialog"
+          tabIndex={-1}
           aria-modal="true"
           aria-label={title}
           className={panelClass}
