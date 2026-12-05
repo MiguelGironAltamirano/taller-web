@@ -97,7 +97,7 @@ describe('CommentsTab', () => {
     expect(input).toHaveValue('')
   })
 
-  it('shows toast when server rejects the comment', async () => {
+  it('keeps a rejected comment and describes its error beside the form', async () => {
     server.use(
       http.post('*/api/v1/requests/:code/comments', () => {
         return HttpResponse.json(
@@ -120,5 +120,9 @@ describe('CommentsTab', () => {
     await user.click(screen.getByRole('button', { name: 'Enviar' }))
 
     expect(await screen.findByText('El comentario no puede superar los 1000 caracteres.')).toBeInTheDocument()
+    expect(input).toHaveValue('Texto rechazado')
+    expect(input).toHaveAttribute('aria-invalid', 'true')
+    expect(input).toHaveAccessibleDescription('El comentario no puede superar los 1000 caracteres.')
+    expect(screen.queryByRole('button', { name: 'Cerrar aviso' })).not.toBeInTheDocument()
   })
 })

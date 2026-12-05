@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test'
 import { accounts } from './demoUsers.ts'
-import { login } from './support.ts'
+import { login, uniqueTag } from './support.ts'
 
 /**
  * Clear error messages (guía de mensajes de error): when the server or the connection fails, the screen says what
@@ -41,6 +41,7 @@ test.describe('Error messages', () => {
   })
 
   test('without connection a failed action says so instead of a technical error', async ({ page, context }) => {
+    const text = `¿Hay novedades? ${uniqueTag()}`
     await login(page, accounts.estudiante)
     await page.goto('/solicitudes')
     await page.getByRole('table', { name: 'Solicitudes' }).getByRole('row').nth(1).click()
@@ -48,13 +49,20 @@ test.describe('Error messages', () => {
 
     await context.setOffline(true)
     try {
-      await page.getByRole('textbox', { name: 'Escribe un comentario' }).fill('¿Hay novedades?')
+      await page.getByRole('textbox', { name: 'Escribe un comentario' }).fill(text)
       await page.getByRole('button', { name: 'Enviar' }).click()
       await expect(page.getByRole('alert').filter({ hasText: 'No pudimos conectar con el servidor' })).toBeVisible()
       await expect(page.getByText(/Failed to fetch|NetworkError/)).toBeHidden()
+      // The error stays beside the form; it must not require dismissing a toast before retrying.
+      await expect(page.getByRole('button', { name: 'Cerrar aviso' })).toHaveCount(0)
     } finally {
       await context.setOffline(false)
     }
+    // The same pending comment can be submitted after the connection returns.
+    await page.getByRole('button', { name: 'Enviar', exact: true }).click()
+    await expect(page.getByRole('textbox', { name: 'Escribe un comentario' })).toHaveValue('')
+    await expect(page.getByRole('tabpanel')).toContainText(text)
+    await expect(page.getByRole('alert').filter({ hasText: 'No pudimos conectar con el servidor' })).toBeHidden()
   })
 
   test('an unknown API route answers in Spanish, never with the framework text', async ({ page, request }) => {
