@@ -1,0 +1,687 @@
+{
+  "checkedAt": "2026-12-05T03:43:38.177910+00:00",
+  "command": "./mvnw -B verify inside Java 25 Docker container; Testcontainers MySQL 8.4; TESTCONTAINERS_HOST_OVERRIDE=host.docker.internal",
+  "exitCode": 0,
+  "finishedAt": "2026-12-05T03:43:20.205728534Z",
+  "testClasses": 84,
+  "totals": {
+    "tests": 687,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "classes": [
+    {
+      "name": "pe.edu.unmsm.servicios.ArchitectureTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.312"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.DemoSeedTests",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.376"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.FlywayBaselineTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.026"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.SchemaMigrationTests",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "22.868"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.SeedlessStartupTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.893"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.ServiciosApplicationTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.022"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.application.AdminUserUseCasesTest",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.02"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.application.ListAuditEventsTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.application.ManageCatalogsTest",
+      "tests": "17",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.028"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.application.ManageSystemSettingsTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.application.TemporaryPasswordGeneratorTest",
+      "tests": "51",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.075"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.domain.UserAccountRulesTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.infrastructure.web.AdminAuditApiTests",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "37.992"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.infrastructure.web.AdminCatalogsApiTests",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "6.605"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.infrastructure.web.AdminSettingsApiTests",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "24.254"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.admin.infrastructure.web.AdminUsersApiTests",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "29.48"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.application.BootstrapAdminTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.application.ChangePasswordTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.002"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.application.LoginAttemptLimiterTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.infrastructure.BootstrapAdminStartupTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.348"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.infrastructure.web.AuthApiTests",
+      "tests": "19",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.224"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.infrastructure.web.LoginAttemptLimitTests",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "52.496"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.infrastructure.web.PasskeyApiTests",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.32"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.auth.infrastructure.web.SingleSessionApiTests",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "11.714"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.catalog.infrastructure.CatalogApiTests",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.855"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.application.CollaborationUseCasesTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.application.EvidenceUseCasesTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.domain.CommentTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.domain.EvidenceRulesTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.domain.FileTypeValidatorTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.infrastructure.CollaborationApiTests",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "3.371"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.collaboration.infrastructure.EvidenceApiTests",
+      "tests": "12",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "30.073"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.dashboard.application.DashboardUseCasesTest",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.024"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.dashboard.domain.DashboardRangeTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.dashboard.domain.IndicatorsCalculatorTest",
+      "tests": "13",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.037"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.dashboard.domain.TeamLoadCalculatorTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.005"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.dashboard.infrastructure.DashboardApiTests",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.564"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.notifications.application.NotificationUseCasesTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.01"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.notifications.domain.NotificationRecipientsTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.notifications.domain.NotificationTextTest",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.notifications.infrastructure.NotificationsApiTests",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.649"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.application.ChangePriorityTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.014"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.application.CreateRequestTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.023"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.application.GetAndListRequestsTest",
+      "tests": "18",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.035"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.application.RequestAnalyticsRowTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.application.RequestListCriteriaTest",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.018"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.domain.RequestCodeTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.domain.ServiceRequestTest",
+      "tests": "16",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.107"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.domain.SlaTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.infrastructure.RequestAnalyticsQueryTests",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.313"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.infrastructure.RequestDetailExtensionsApiTests",
+      "tests": "11",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "64.597"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.infrastructure.RequestListFiltersApiTests",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "18.391"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.infrastructure.RequestsApiTests",
+      "tests": "25",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "34.943"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.requests.infrastructure.web.RequestDraftApiTests",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "5.892"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.satisfaction.application.RateRequestTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.satisfaction.domain.RatingTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.014"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.satisfaction.infrastructure.SatisfactionApiTests",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "12.709"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.domain.AccessPolicyTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.012"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.domain.event.RequestTransitionedEventTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.003"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.AuthorizationFailureTests",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "21.81"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.CookieSessionCsrfMatcherTest",
+      "tests": "3",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.007"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.CorsDisabledByDefaultTests",
+      "tests": "1",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "22.32"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.CorsOriginsValidationTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.004"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.MetricsScrapeApiTests",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.43"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.SecurityFoundationTests",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "51.371"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.security.SecurityHeadersAndCorsTests",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "22.431"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.web.ApiConventionsTests",
+      "tests": "5",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "1.633"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.web.GeneralErrorsApiTests",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "47.101"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.web.ObservabilityApiTests",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.359"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.web.OpenApiDocsTests",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "23.155"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.shared.infrastructure.web.RequestDiagnosticsFilterTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.571"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.triage.application.SuggestTriageTest",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.006"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.triage.domain.TriageKeywordsTest",
+      "tests": "4",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.008"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.triage.domain.TriageMatcherTest",
+      "tests": "8",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.013"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.triage.infrastructure.TriageApiTests",
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "7.195"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.application.AutoCloseUnconfirmedRequestsTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.016"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.application.ListTechniciansAndAllowedTransitionsTest",
+      "tests": "6",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.013"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.application.TransitionRequestTest",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.029"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.domain.StateMachineTest",
+      "tests": "69",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.109"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.infrastructure.AutoCloseApiTests",
+      "tests": "7",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "13.041"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.infrastructure.CancelRestoreApiTests",
+      "tests": "9",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "8.563"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.infrastructure.WorkflowApiTests",
+      "tests": "22",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "25.815"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.infrastructure.scheduling.AutoCloseJobTests",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.009"
+    },
+    {
+      "name": "pe.edu.unmsm.servicios.workflow.infrastructure.scheduling.AutoCloseJobWiringTests",
+      "tests": "2",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "0.078"
+    }
+  ]
+}
