@@ -23,6 +23,29 @@ const KPIS = [
 ] as const
 
 test.describe('Supervisor', () => {
+  test('U06 downloads a CSV with the displayed indicator values', async ({ page }, testInfo) => {
+    await login(page, accounts.supervisorAdministrativo)
+    const api = await Api.of(page)
+    const data = await api.get<Indicators>('/dashboard/indicators?range=30')
+    await expect(page.getByText(`Últimos ${data.rangeDays} días · Servicios Administrativos`)).toBeVisible()
+    await expect(page.getByRole('group', { name: 'Solicitudes registradas' })).toContainText(String(data.kpis.registered.value))
+    const downloaded = page.waitForEvent('download')
+    await page.getByRole('button', { name: 'Exportar', exact: true }).click()
+    const file = await downloaded
+    expect(await file.failure()).toBeNull()
+    expect(file.suggestedFilename()).toMatch(/^dashboard-\d{4}-\d{2}-\d{2}\.csv$/)
+    const stream = await file.createReadStream()
+    if (!stream) throw new Error('The downloaded CSV could not be opened')
+    const chunks: Buffer[] = []
+    for await (const chunk of stream) chunks.push(Buffer.from(chunk))
+    const content = Buffer.concat(chunks).toString('utf8')
+    expect(content.replace(/^\uFEFF/, '')).toContain('Indicador,Valor\n')
+    expect(content).toContain(`Periodo,Últimos ${data.rangeDays} días\n`)
+    expect(content).toContain('Área,Servicios Administrativos\n')
+    for (const k of KPIS) expect(content).toContain(`${k.label},${data.kpis[k.key].value}${k.suffix}`)
+    await testInfo.attach('dashboard.csv', { body: content, contentType: 'text/csv' })
+  })
+
   test('filters the area inbox by status, technician and priority', async ({ page }) => {
     await login(page, accounts.supervisor)
     await page.getByRole('link', { name: /^Bandeja del área/ }).click()

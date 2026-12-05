@@ -153,7 +153,13 @@ export function RequestListPage() {
       <PageHeader
         icon="file"
         title={LIST_TITLES[user.role]}
-        subtitle={`${total} de ${strip.total} solicitudes`}
+        subtitle={
+          isError
+            ? 'No se pudo cargar el listado'
+            : counts.data
+              ? `${total} de ${strip.total} solicitudes`
+              : `${total} solicitudes`
+        }
         actions={
           <>
             <Button onClick={exportCsv} disabled={total === 0 || exporting}>
@@ -168,6 +174,19 @@ export function RequestListPage() {
           </>
         }
       />
+      {/* Arriba de todo: debajo del panel y los filtros quedaba fuera de la pantalla y la lista parecía vacía. */}
+      {(isError || counts.isError) && (
+        <Card>
+          <QueryErrorState
+            what={isError ? 'las solicitudes' : 'los contadores'}
+            query={{
+              error: isError ? list.error : counts.error,
+              isFetching: list.isFetching || counts.isFetching,
+              refetch: () => Promise.all([isError && list.refetch(), counts.refetch()]),
+            }}
+          />
+        </Card>
+      )}
       {!attentionView && (
         <AttentionPanel
           items={attentionItems}
@@ -179,6 +198,7 @@ export function RequestListPage() {
       <Card className="overflow-hidden" aria-busy={list.isFetching}>
         <StatusStrip
           counts={strip}
+          unknown={!counts.data}
           value={filters.status}
           showOverdue={seesDue}
           onChange={(status) => p.setFilters({ status })}
@@ -211,9 +231,6 @@ export function RequestListPage() {
           />
         </div>
         {isLoading && <SkeletonRows count={5} rowClass={p.density === 'comfy' ? 'h-12' : 'h-10'} />}
-        {isError && (
-          <QueryErrorState what="las solicitudes" query={list} />
-        )}
         {!isLoading && !isError && total === 0 && (
           <EmptyState
             title="Sin resultados"
@@ -221,7 +238,7 @@ export function RequestListPage() {
             action={<Button onClick={p.clearFilters}>Limpiar filtros</Button>}
           />
         )}
-        {!isLoading && total > 0 && kanban && (
+        {!isLoading && !isError && total > 0 && kanban && (
           <>
             {total > rows.length && (
               <p role="status" className="px-4 pt-3 text-[13px] text-muted">
@@ -231,7 +248,7 @@ export function RequestListPage() {
             <KanbanBoard items={rows} role={user.role} onOpen={open} attentionOf={attentionOf} unseen={unseen} />
           </>
         )}
-        {!isLoading && total > 0 && !kanban && (
+        {!isLoading && !isError && total > 0 && !kanban && (
           <>
             {isMobile ? (
               <RequestCards rows={rows} onOpen={open} attentionOf={attentionOf} unseen={unseen} />

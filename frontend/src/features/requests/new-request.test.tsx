@@ -106,6 +106,7 @@ describe('Nueva solicitud', () => {
     expect(await screen.findByText('Selecciona una categoría.')).toBeInTheDocument()
     expect(screen.getByText('Selecciona la facultad.')).toBeInTheDocument()
     expect(screen.getByText('Selecciona una prioridad.')).toBeInTheDocument()
+    expect(screen.getByLabelText('Descripción *')).toHaveAttribute('aria-invalid', 'true')
     expect(createCalls).toBe(0)
   })
 

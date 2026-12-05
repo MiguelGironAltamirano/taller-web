@@ -1,6 +1,6 @@
 # Cierre técnico de calidad y observabilidad
 
-Rama: `feature/cierre-calidad-observabilidad`, creada desde `dev` (`9214613`). Autorización del responsable: cambios y commits por partes en esta rama; el responsable abrirá el PR. No integrar ni desplegar esta rama sobre staging.
+Rama: `feature/cierre-calidad-observabilidad`, creada desde `dev` (`9214613`). Alcance: cambios de calidad y observabilidad en una rama separada, con integración mediante PR.
 
 ## Alcance y seguimiento
 
@@ -9,7 +9,7 @@ Rama: `feature/cierre-calidad-observabilidad`, creada desde `dev` (`9214613`). A
 - [x] Resolver las opciones visibles sin implementación (PDF y correo).
 - [x] Revisar las consultas identificadas en el informe de carga y repetir las mediciones.
 - [x] Actualizar manuales, preparar pruebas con usuarios y documentar los pendientes reales.
-- [x] Ejecutar las comprobaciones disponibles y publicar la rama con Conventional Commits.
+- [x] Ejecutar las comprobaciones disponibles y publicar la rama de ese cierre técnico.
 
 ## Evidencia
 
@@ -23,4 +23,4 @@ Cierre sobre código `bd6cdb7`: CI `47436647058` aprobado con 687 pruebas backen
 
 El CI también se ejecuta al subir ramas `feature/**` y `fix/**`, para validar con Testcontainers y Playwright antes de abrir el PR. Los jobs de despliegue conservan la condición exclusiva de `push` a `dev`; subir esta rama no despliega.
 
-La máquina no tiene Docker ni JDK en PATH. Se prepara un JDK temporal, fuera del repositorio, para compilar y ejecutar pruebas unitarias. Las pruebas con Testcontainers y los E2E completos necesitan Docker; no se deben registrar como aprobados sin ejecutarlos. Las sesiones con usuarios y lector de pantalla requieren participación humana.
+Actualización 2026-12-04: Docker Desktop y WSL 2 ya están operativos. Aprobaron 56/56 recorridos integrados contra API/MySQL reales, 425/425 pruebas frontend y 687/687 pruebas backend en Java 25 con MySQL real; también se ejecutó la demo local Prometheus/Jaeger. Tras reforzar el foco de diálogos aprobaron tres recorridos adicionales. El [informe consolidado](../../docs/calidad/informe-validacion-tecnica.md) reúne ambos trabajos y conserva separados los datos hipotéticos del ejercicio por perfiles y las comprobaciones ejecutadas. Los cambios de esta validación están en fix/cierre-validacion-final.

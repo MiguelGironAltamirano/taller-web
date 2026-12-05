@@ -1,0 +1,1598 @@
+{
+  "recordedAt": "2026-12-05T03:47:48.147903+00:00",
+  "baseCommit": "ac615c022466b0bc5912d4de7dec6fd2f4dba1cd",
+  "environment": "Windows / Chromium / real Compose stack at localhost:8090; local source changes",
+  "unitVerification": {
+    "command": "node node_modules/vitest/vitest.mjs run --maxWorkers=2",
+    "filesPassed": 55,
+    "testsPassed": 425,
+    "failed": 0,
+    "durationSeconds": 195.62
+  },
+  "runs": [
+    {
+      "phase": "before-accessibility-fix",
+      "stats": {
+        "startTime": "2026-12-05T02:51:30.929Z",
+        "duration": 293169.412,
+        "expected": 55,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / requester key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 10449
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / supervisor key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 8802
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / technician key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 5986
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / administrator key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 12515
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / request detail has no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 6029
+        },
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "failed",
+          "durationMs": 9437,
+          "error": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByLabel('Descripción *')\nExpected: \"true\"\nReceived: \"\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByLabel('Descripción *') with timeout 5000ms\n  - waiting for getByLabel('Descripción *')\n    14 × locator resolved to <textarea rows=\"5\" id=\"description\" name=\"description\" aria-describedby=\"description-help\" placeholder=\"Describe el problema y desde cuándo ocurre\" class=\"rounded-lg border bg-surface text-fg placeholder:text-muted transition-[border-color,box-shadow] hover:border-line-strong focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 aria-[invalid=true]:border-err-fg aria-[invalid=true]:focus:border-err-fg aria-[invalid=true]:focus:ring-err-fg/20 disabled:cursor-not-allowed disabled:opac…></textarea>\n       - unexpected value \"null\"\n"
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates a user, sees the temporary password once and deactivates the account",
+          "status": "passed",
+          "durationMs": 4599
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates and deletes an area and a category in the catalogs",
+          "status": "passed",
+          "durationMs": 15611
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates, tries, edits, deactivates and deletes a triage rule",
+          "status": "passed",
+          "durationMs": 8513
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / searches the audit log by request code",
+          "status": "passed",
+          "durationMs": 2822
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / changes the automatic closure period and the requester sees the new deadline",
+          "status": "passed",
+          "durationMs": 7236
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / logs out from the profile menu and the session cannot be restored",
+          "status": "passed",
+          "durationMs": 2710
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / a login on another device closes the first session at once and tells why",
+          "status": "passed",
+          "durationMs": 7180
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / changes the password of a fresh account and logs in with the new one",
+          "status": "passed",
+          "durationMs": 7063
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Cancel and restore a request / the requester cancels with a reason, undoes it, cancels again and restores it",
+          "status": "passed",
+          "durationMs": 6496
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Draft of a new request / what was typed is kept when leaving and can be picked up from the home page",
+          "status": "passed",
+          "durationMs": 4587
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3597
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4164
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4162
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4042
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3689
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3766
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3912
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 4111
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 3545
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4437
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4991
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4294
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 3845
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4401
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 5544
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 5204
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / a screen whose data fails to load explains it and recovers with \"Reintentar\"",
+          "status": "passed",
+          "durationMs": 6293
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 4217
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / an unknown API route answers in Spanish, never with the framework text",
+          "status": "passed",
+          "durationMs": 2122
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the requester gets the bottom navigation and no sideways scroll on the key pages",
+          "status": "passed",
+          "durationMs": 2304
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the bell opens a quick panel that fits the phone and leads to the full page",
+          "status": "passed",
+          "durationMs": 2764
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the Menú tab opens only the account actions",
+          "status": "passed",
+          "durationMs": 2168
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the login page fits the phone and offers the passkey option",
+          "status": "passed",
+          "durationMs": 625
+        },
+        {
+          "file": "passkeys.e2e.ts",
+          "name": "passkeys.e2e.ts / Fingerprint or passkey / registers a passkey from the profile and logs in with it without a password",
+          "status": "passed",
+          "durationMs": 5502
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / registers a request applying the triage suggestion and finds it in \"Mis solicitudes\"",
+          "status": "passed",
+          "durationMs": 5199
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / filters, searches and paginates \"Mis solicitudes\" on the server",
+          "status": "passed",
+          "durationMs": 3969
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3841
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / confirms a resolved request and rates the attention",
+          "status": "passed",
+          "durationMs": 4220
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / rejects the proposed solution and the request goes back to \"En atención\"",
+          "status": "passed",
+          "durationMs": 4301
+        },
+        {
+          "file": "search.e2e.ts",
+          "name": "search.e2e.ts / the command palette searches the real API without preloading every request",
+          "status": "passed",
+          "durationMs": 3097
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / estudiante logs in and lands on /inicio",
+          "status": "passed",
+          "durationMs": 1987
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / administrador logs in and lands on /dashboard",
+          "status": "passed",
+          "durationMs": 2228
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / login page has no WCAG 2.1 AA accessibility violations",
+          "status": "passed",
+          "durationMs": 1775
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 3209
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / filters the area inbox by status, technician and priority",
+          "status": "passed",
+          "durationMs": 3181
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / evaluates a request, assigns a technician showing the load and changes the priority",
+          "status": "passed",
+          "durationMs": 5633
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / dashboard shows the real indicators for 7 days, 30 days and this month",
+          "status": "passed",
+          "durationMs": 4179
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / team page shows the current load of every technician of the area",
+          "status": "passed",
+          "durationMs": 3129
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / starts the attention and resolves the request with a solution",
+          "status": "passed",
+          "durationMs": 12699
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "passed",
+          "durationMs": 5904
+        }
+      ]
+    },
+    {
+      "phase": "shared-request-after-fix",
+      "stats": {
+        "startTime": "2026-12-05T02:59:20.974Z",
+        "duration": 33004.987,
+        "expected": 1,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "passed",
+          "durationMs": 30605,
+          "sharedRequest": {
+            "code": "SOL-2026-000078",
+            "tag": "e2e24b466403d7f4dc6ac9ab27fa7301f6c"
+          }
+        }
+      ]
+    },
+    {
+      "phase": "after-accessibility-fix",
+      "stats": {
+        "startTime": "2026-12-05T03:00:09.415Z",
+        "duration": 327279.435,
+        "expected": 55,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / requester key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 9291
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / supervisor key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 8203
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / technician key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 5852
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / administrator key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 11837
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / request detail has no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 5603
+        },
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "passed",
+          "durationMs": 29129,
+          "sharedRequest": {
+            "code": "SOL-2026-000079",
+            "tag": "e2e0258b41f8c2d406b8247588b05751afe"
+          }
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates a user, sees the temporary password once and deactivates the account",
+          "status": "passed",
+          "durationMs": 4377
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates and deletes an area and a category in the catalogs",
+          "status": "passed",
+          "durationMs": 15530
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates, tries, edits, deactivates and deletes a triage rule",
+          "status": "passed",
+          "durationMs": 8686
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / searches the audit log by request code",
+          "status": "passed",
+          "durationMs": 2831
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / changes the automatic closure period and the requester sees the new deadline",
+          "status": "passed",
+          "durationMs": 7503
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / logs out from the profile menu and the session cannot be restored",
+          "status": "passed",
+          "durationMs": 2738
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / a login on another device closes the first session at once and tells why",
+          "status": "passed",
+          "durationMs": 6817
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / changes the password of a fresh account and logs in with the new one",
+          "status": "passed",
+          "durationMs": 6917
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Cancel and restore a request / the requester cancels with a reason, undoes it, cancels again and restores it",
+          "status": "passed",
+          "durationMs": 6267
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Draft of a new request / what was typed is kept when leaving and can be picked up from the home page",
+          "status": "passed",
+          "durationMs": 4639
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3535
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3997
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4118
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4397
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3563
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3972
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 4031
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 4135
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 3820
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4277
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4870
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4456
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 3800
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4293
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 5086
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4751
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / a screen whose data fails to load explains it and recovers with \"Reintentar\"",
+          "status": "passed",
+          "durationMs": 5982
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 3776
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / an unknown API route answers in Spanish, never with the framework text",
+          "status": "passed",
+          "durationMs": 2098
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the requester gets the bottom navigation and no sideways scroll on the key pages",
+          "status": "passed",
+          "durationMs": 2322
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the bell opens a quick panel that fits the phone and leads to the full page",
+          "status": "passed",
+          "durationMs": 2833
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the Menú tab opens only the account actions",
+          "status": "passed",
+          "durationMs": 2160
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the login page fits the phone and offers the passkey option",
+          "status": "passed",
+          "durationMs": 644
+        },
+        {
+          "file": "passkeys.e2e.ts",
+          "name": "passkeys.e2e.ts / Fingerprint or passkey / registers a passkey from the profile and logs in with it without a password",
+          "status": "passed",
+          "durationMs": 5510
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / registers a request applying the triage suggestion and finds it in \"Mis solicitudes\"",
+          "status": "passed",
+          "durationMs": 4569
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / filters, searches and paginates \"Mis solicitudes\" on the server",
+          "status": "passed",
+          "durationMs": 3937
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3875
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / confirms a resolved request and rates the attention",
+          "status": "passed",
+          "durationMs": 4223
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / rejects the proposed solution and the request goes back to \"En atención\"",
+          "status": "passed",
+          "durationMs": 4298
+        },
+        {
+          "file": "search.e2e.ts",
+          "name": "search.e2e.ts / the command palette searches the real API without preloading every request",
+          "status": "passed",
+          "durationMs": 3374
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / estudiante logs in and lands on /inicio",
+          "status": "passed",
+          "durationMs": 2120
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / administrador logs in and lands on /dashboard",
+          "status": "passed",
+          "durationMs": 2371
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / login page has no WCAG 2.1 AA accessibility violations",
+          "status": "passed",
+          "durationMs": 1895
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 3016
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / filters the area inbox by status, technician and priority",
+          "status": "passed",
+          "durationMs": 3399
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / evaluates a request, assigns a technician showing the load and changes the priority",
+          "status": "passed",
+          "durationMs": 5194
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / dashboard shows the real indicators for 7 days, 30 days and this month",
+          "status": "passed",
+          "durationMs": 3539
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / team page shows the current load of every technician of the area",
+          "status": "passed",
+          "durationMs": 2742
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / starts the attention and resolves the request with a solution",
+          "status": "passed",
+          "durationMs": 12144
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "timedOut",
+          "durationMs": 30857,
+          "error": "Test timeout of 30000ms exceeded."
+        }
+      ]
+    },
+    {
+      "phase": "notifications-repeated-twice",
+      "stats": {
+        "startTime": "2026-12-05T03:06:11.273Z",
+        "duration": 11804.872000000001,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "passed",
+          "durationMs": 3931
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "passed",
+          "durationMs": 3779
+        }
+      ]
+    },
+    {
+      "phase": "third-integrated-run",
+      "stats": {
+        "startTime": "2026-12-05T03:06:36.177Z",
+        "duration": 336528.321,
+        "expected": 55,
+        "skipped": 0,
+        "unexpected": 1,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / requester key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 10072
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / supervisor key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 8682
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / technician key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 6231
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / administrator key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 13136
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / request detail has no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 5835
+        },
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "passed",
+          "durationMs": 28451,
+          "sharedRequest": {
+            "code": "SOL-2026-000095",
+            "tag": "e2e2a6ba93ac0d54c0fb1350c56090aa670"
+          }
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates a user, sees the temporary password once and deactivates the account",
+          "status": "passed",
+          "durationMs": 4336
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates and deletes an area and a category in the catalogs",
+          "status": "passed",
+          "durationMs": 15578
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates, tries, edits, deactivates and deletes a triage rule",
+          "status": "passed",
+          "durationMs": 8476
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / searches the audit log by request code",
+          "status": "passed",
+          "durationMs": 2775
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / changes the automatic closure period and the requester sees the new deadline",
+          "status": "passed",
+          "durationMs": 7229
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / logs out from the profile menu and the session cannot be restored",
+          "status": "passed",
+          "durationMs": 2617
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / a login on another device closes the first session at once and tells why",
+          "status": "passed",
+          "durationMs": 6722
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / changes the password of a fresh account and logs in with the new one",
+          "status": "passed",
+          "durationMs": 6799
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Cancel and restore a request / the requester cancels with a reason, undoes it, cancels again and restores it",
+          "status": "passed",
+          "durationMs": 6057
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Draft of a new request / what was typed is kept when leaving and can be picked up from the home page",
+          "status": "passed",
+          "durationMs": 4578
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3474
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3934
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3882
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4082
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3434
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3853
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3929
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 4133
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 3641
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4168
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4691
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4314
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 3643
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4101
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4730
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4287
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / a screen whose data fails to load explains it and recovers with \"Reintentar\"",
+          "status": "passed",
+          "durationMs": 5889
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "timedOut",
+          "durationMs": 37526,
+          "error": "Test timeout of 30000ms exceeded."
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / an unknown API route answers in Spanish, never with the framework text",
+          "status": "passed",
+          "durationMs": 2145
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the requester gets the bottom navigation and no sideways scroll on the key pages",
+          "status": "passed",
+          "durationMs": 2301
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the bell opens a quick panel that fits the phone and leads to the full page",
+          "status": "passed",
+          "durationMs": 2879
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the Menú tab opens only the account actions",
+          "status": "passed",
+          "durationMs": 2103
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the login page fits the phone and offers the passkey option",
+          "status": "passed",
+          "durationMs": 621
+        },
+        {
+          "file": "passkeys.e2e.ts",
+          "name": "passkeys.e2e.ts / Fingerprint or passkey / registers a passkey from the profile and logs in with it without a password",
+          "status": "passed",
+          "durationMs": 4799
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / registers a request applying the triage suggestion and finds it in \"Mis solicitudes\"",
+          "status": "passed",
+          "durationMs": 4885
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / filters, searches and paginates \"Mis solicitudes\" on the server",
+          "status": "passed",
+          "durationMs": 3800
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3828
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / confirms a resolved request and rates the attention",
+          "status": "passed",
+          "durationMs": 4231
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / rejects the proposed solution and the request goes back to \"En atención\"",
+          "status": "passed",
+          "durationMs": 4317
+        },
+        {
+          "file": "search.e2e.ts",
+          "name": "search.e2e.ts / the command palette searches the real API without preloading every request",
+          "status": "passed",
+          "durationMs": 3212
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / estudiante logs in and lands on /inicio",
+          "status": "passed",
+          "durationMs": 2036
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / administrador logs in and lands on /dashboard",
+          "status": "passed",
+          "durationMs": 2235
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / login page has no WCAG 2.1 AA accessibility violations",
+          "status": "passed",
+          "durationMs": 1651
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 2883
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / filters the area inbox by status, technician and priority",
+          "status": "passed",
+          "durationMs": 3088
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / evaluates a request, assigns a technician showing the load and changes the priority",
+          "status": "passed",
+          "durationMs": 5087
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / dashboard shows the real indicators for 7 days, 30 days and this month",
+          "status": "passed",
+          "durationMs": 3235
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / team page shows the current load of every technician of the area",
+          "status": "passed",
+          "durationMs": 2581
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / starts the attention and resolves the request with a solution",
+          "status": "passed",
+          "durationMs": 11762
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "passed",
+          "durationMs": 3406
+        }
+      ]
+    },
+    {
+      "phase": "network-recovery-repeated-twice",
+      "stats": {
+        "startTime": "2026-12-05T03:12:48.220Z",
+        "duration": 12424.146,
+        "expected": 2,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 4162
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 4204
+        }
+      ]
+    },
+    {
+      "phase": "two-improvements-fixed",
+      "stats": {
+        "startTime": "2026-12-05T03:18:48.270Z",
+        "duration": 25728.41,
+        "expected": 6,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 3797
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 3835
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3775
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3842
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 3043
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 2980
+        }
+      ]
+    },
+    {
+      "phase": "consolidated-final",
+      "stats": {
+        "startTime": "2026-12-05T03:28:35.764Z",
+        "duration": 296494.18899999995,
+        "expected": 56,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / requester key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 10767
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / supervisor key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 8775
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / technician key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 6278
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / administrator key pages have no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 13168
+        },
+        {
+          "file": "a11y.e2e.ts",
+          "name": "a11y.e2e.ts / request detail has no WCAG 2.1 A/AA violations",
+          "status": "passed",
+          "durationMs": 5884
+        },
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "passed",
+          "durationMs": 28501,
+          "sharedRequest": {
+            "code": "SOL-2026-000110",
+            "tag": "e2efa28cc7c9e194b83a25646cc553ddded"
+          }
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates a user, sees the temporary password once and deactivates the account",
+          "status": "passed",
+          "durationMs": 4364
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates and deletes an area and a category in the catalogs",
+          "status": "passed",
+          "durationMs": 15390
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates, tries, edits, deactivates and deletes a triage rule",
+          "status": "passed",
+          "durationMs": 8379
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / searches the audit log by request code",
+          "status": "passed",
+          "durationMs": 2920
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / changes the automatic closure period and the requester sees the new deadline",
+          "status": "passed",
+          "durationMs": 7570
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / logs out from the profile menu and the session cannot be restored",
+          "status": "passed",
+          "durationMs": 2669
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / a login on another device closes the first session at once and tells why",
+          "status": "passed",
+          "durationMs": 7287
+        },
+        {
+          "file": "auth.e2e.ts",
+          "name": "auth.e2e.ts / Authentication / changes the password of a fresh account and logs in with the new one",
+          "status": "passed",
+          "durationMs": 6983
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Cancel and restore a request / the requester cancels with a reason, undoes it, cancels again and restores it",
+          "status": "passed",
+          "durationMs": 6338
+        },
+        {
+          "file": "cancel-and-drafts.e2e.ts",
+          "name": "cancel-and-drafts.e2e.ts / Draft of a new request / what was typed is kept when leaving and can be picked up from the home page",
+          "status": "passed",
+          "durationMs": 4635
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in light mode",
+          "status": "passed",
+          "durationMs": 3435
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4016
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4014
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in light mode",
+          "status": "passed",
+          "durationMs": 4038
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3583
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3998
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3959
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 375px in dark mode",
+          "status": "passed",
+          "durationMs": 3992
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 3544
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4321
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4635
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in light mode",
+          "status": "passed",
+          "durationMs": 4280
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / requester at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 3599
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / supervisor at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 3999
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / technician at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4638
+        },
+        {
+          "file": "display-matrix.e2e.ts",
+          "name": "display-matrix.e2e.ts / administrator at 1440px in dark mode",
+          "status": "passed",
+          "durationMs": 4186
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / a screen whose data fails to load explains it and recovers with \"Reintentar\"",
+          "status": "passed",
+          "durationMs": 5971
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / without connection a failed action says so instead of a technical error",
+          "status": "passed",
+          "durationMs": 3591
+        },
+        {
+          "file": "errors.e2e.ts",
+          "name": "errors.e2e.ts / Error messages / an unknown API route answers in Spanish, never with the framework text",
+          "status": "passed",
+          "durationMs": 1953
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the requester gets the bottom navigation and no sideways scroll on the key pages",
+          "status": "passed",
+          "durationMs": 2193
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the bell opens a quick panel that fits the phone and leads to the full page",
+          "status": "passed",
+          "durationMs": 2870
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the Menú tab opens only the account actions",
+          "status": "passed",
+          "durationMs": 1966
+        },
+        {
+          "file": "mobile.e2e.ts",
+          "name": "mobile.e2e.ts / Mobile layout / the login page fits the phone and offers the passkey option",
+          "status": "passed",
+          "durationMs": 607
+        },
+        {
+          "file": "passkeys.e2e.ts",
+          "name": "passkeys.e2e.ts / Fingerprint or passkey / registers a passkey from the profile and logs in with it without a password",
+          "status": "passed",
+          "durationMs": 4838
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / registers a request applying the triage suggestion and finds it in \"Mis solicitudes\"",
+          "status": "passed",
+          "durationMs": 5098
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / filters, searches and paginates \"Mis solicitudes\" on the server",
+          "status": "passed",
+          "durationMs": 3817
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / opens the detail, reads the history and adds a comment",
+          "status": "passed",
+          "durationMs": 3717
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / confirms a resolved request and rates the attention",
+          "status": "passed",
+          "durationMs": 4071
+        },
+        {
+          "file": "requester.e2e.ts",
+          "name": "requester.e2e.ts / Requester / rejects the proposed solution and the request goes back to \"En atención\"",
+          "status": "passed",
+          "durationMs": 4055
+        },
+        {
+          "file": "search.e2e.ts",
+          "name": "search.e2e.ts / the command palette searches the real API without preloading every request",
+          "status": "passed",
+          "durationMs": 3262
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / estudiante logs in and lands on /inicio",
+          "status": "passed",
+          "durationMs": 1989
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / administrador logs in and lands on /dashboard",
+          "status": "passed",
+          "durationMs": 2186
+        },
+        {
+          "file": "smoke.e2e.ts",
+          "name": "smoke.e2e.ts / login page has no WCAG 2.1 AA accessibility violations",
+          "status": "passed",
+          "durationMs": 1687
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / U06 downloads a CSV with the displayed indicator values",
+          "status": "passed",
+          "durationMs": 2900
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / filters the area inbox by status, technician and priority",
+          "status": "passed",
+          "durationMs": 3202
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / evaluates a request, assigns a technician showing the load and changes the priority",
+          "status": "passed",
+          "durationMs": 4770
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / dashboard shows the real indicators for 7 days, 30 days and this month",
+          "status": "passed",
+          "durationMs": 3414
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / team page shows the current load of every technician of the area",
+          "status": "passed",
+          "durationMs": 2680
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / starts the attention and resolves the request with a solution",
+          "status": "passed",
+          "durationMs": 11910
+        },
+        {
+          "file": "technician.e2e.ts",
+          "name": "technician.e2e.ts / Technician / sees the assignment in the notifications badge and list, and marks it as read",
+          "status": "passed",
+          "durationMs": 3543
+        }
+      ]
+    },
+    {
+      "phase": "dialog-keyboard-after-fix",
+      "stats": {
+        "startTime": "2026-12-05T03:44:51.097Z",
+        "duration": 41197.365000000005,
+        "expected": 3,
+        "skipped": 0,
+        "unexpected": 0,
+        "flaky": 0
+      },
+      "tests": [
+        {
+          "file": "acceptance-chain.e2e.ts",
+          "name": "acceptance-chain.e2e.ts / U01–U04 share one request through rejection, second resolution and rating",
+          "status": "passed",
+          "durationMs": 28822,
+          "sharedRequest": {
+            "code": "SOL-2026-000123",
+            "tag": "e2e744c946f68a847509f16e83b7f2d264a"
+          }
+        },
+        {
+          "file": "admin.e2e.ts",
+          "name": "admin.e2e.ts / Administrator / creates a user, sees the temporary password once and deactivates the account",
+          "status": "passed",
+          "durationMs": 4585
+        },
+        {
+          "file": "supervisor.e2e.ts",
+          "name": "supervisor.e2e.ts / Supervisor / evaluates a request, assigns a technician showing the load and changes the priority",
+          "status": "passed",
+          "durationMs": 5125
+        }
+      ]
+    }
+  ],
+  "followupVerification": {
+    "changes": [
+      "inline comment submission error without overlapping the send control",
+      "CSV period and area metadata; export disabled while refreshing or on error"
+    ],
+    "unitCommand": "node node_modules/vitest/vitest.mjs run src/features/collaboration/CommentsTab.test.tsx src/features/dashboard/lib/reports.test.ts",
+    "unitTestsPassed": 9,
+    "unitFilesPassed": 2,
+    "unitDurationSeconds": 7.25,
+    "applicationTypesPassed": true,
+    "e2eTypesPassed": true,
+    "lintPassed": true,
+    "frontendImageId": "sha256:6817d4a5eeb1a64f1ec7c1269960264120a77338ee919d9d170cc8e0aef6aee0"
+  },
+  "branch": "fix/cierre-validacion-final",
+  "finalFrontendImageId": "sha256:85825abeee0d7c307907cb2557c06006897b7aa2ac36bcd7a6044b9eefb1225d"
+}

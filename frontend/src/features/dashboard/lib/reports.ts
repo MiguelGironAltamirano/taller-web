@@ -8,7 +8,7 @@ export type ReportId = 'estado' | 'sla' | 'carga' | 'vencidas'
 
 export const REPORTS: { id: ReportId; title: string; description: string }[] = [
   { id: 'estado', title: 'Solicitudes por estado', description: 'Totales y detalle por estado en el periodo' },
-  { id: 'sla', title: 'Cumplimiento de SLA', description: 'Solicitudes dentro y fuera de plazo por prioridad' },
+  { id: 'sla', title: 'Vencimientos por prioridad', description: 'Solicitudes vencidas y no vencidas hoy, por prioridad' },
   { id: 'carga', title: 'Carga por técnico', description: 'Asignaciones y tiempos promedio por técnico' },
   { id: 'vencidas', title: 'Solicitudes vencidas', description: 'Listado con tiempo de retraso y responsable' },
 ]
@@ -25,14 +25,13 @@ export function buildReport(id: ReportId, rows: RowView[], team: TeamMemberLoad[
       }
     case 'sla':
       return {
-        filename: `cumplimiento-sla-${today()}.csv`,
+        filename: `vencimientos-por-prioridad-${today()}.csv`,
         csv: buildCsv(
-          ['Prioridad', 'Total', 'Dentro de plazo', 'Fuera de plazo', 'Cumplimiento (%)'],
+          ['Prioridad', 'Total', 'No vencidas', 'Vencidas'],
           PRIORITIES.map((p) => {
             const list = rows.filter((r) => r.priority === p)
             const late = list.filter((r) => r.sla.overdue).length
-            const pct = list.length ? Math.round(((list.length - late) / list.length) * 100) : 100
-            return [p, list.length, list.length - late, late, pct]
+            return [p, list.length, list.length - late, late]
           }),
         ),
       }

@@ -1,9 +1,9 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { errorMessage } from '../../shared/api/errors'
 import { QueryErrorState } from '../../shared/api/QueryErrorState'
 import type { CommentItem, RequestDetailView } from '../../shared/domain'
 import { dateLong } from '../../shared/lib/format'
-import { Avatar, Icon, Input, useToast } from '../../shared/ui'
+import { Alert, Avatar, Icon, Input } from '../../shared/ui'
 import { useAddComment, useComments } from './api'
 
 type Props = { request: RequestDetailView; currentUserName: string }
@@ -12,7 +12,8 @@ const MAX_LENGTH = 1000
 
 /** Pestaña "Comentarios": conversación de la solicitud y campo para escribir. */
 export function CommentsTab({ request, currentUserName }: Props) {
-  const toast = useToast()
+  const errorId = useId()
+  const [submitError, setSubmitError] = useState<string | null>(null)
   const add = useAddComment(request.code)
   const commentsQuery = useComments(request.code)
   const { data: remoteComments } = commentsQuery
@@ -31,11 +32,12 @@ export function CommentsTab({ request, currentUserName }: Props) {
     e.preventDefault()
     const value = text.trim()
     if (!value) return
+    setSubmitError(null)
     try {
       await add.mutateAsync({ text: value })
       setText('')
     } catch (err) {
-      toast(errorMessage(err, 'No pudimos enviar el comentario.'), { tone: 'error' })
+      setSubmitError(errorMessage(err, 'No pudimos enviar el comentario.'))
     }
   }
 
@@ -57,12 +59,15 @@ export function CommentsTab({ request, currentUserName }: Props) {
           </div>
         </div>
       ))}
+      {submitError && <div id={errorId}><Alert>{submitError}</Alert></div>}
       <form onSubmit={submit} className="mt-1 flex gap-2">
         <Input
           value={text}
           maxLength={MAX_LENGTH}
           onChange={(e) => setText(e.target.value)}
           aria-label="Escribe un comentario"
+          aria-invalid={!!submitError}
+          aria-describedby={submitError ? errorId : undefined}
           placeholder="Escribe un comentario"
           className="min-w-0 flex-1"
         />

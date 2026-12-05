@@ -37,11 +37,11 @@ describe('buildReport', () => {
     expect(csv).toContain('Cerrada,0')
   })
 
-  it('"Cumplimiento de SLA" separa dentro y fuera de plazo por prioridad', () => {
+  it('"Vencimientos por prioridad" no publica un cumplimiento distinto al del panel', () => {
     const { csv } = buildReport('sla', rows, team)
-    expect(csv.split('\n')[0]).toBe('Prioridad,Total,Dentro de plazo,Fuera de plazo,Cumplimiento (%)')
-    expect(csv).toContain('Alta,2,1,1,50')
-    expect(csv).toContain('Baja,1,1,0,100')
+    expect(csv.split('\n')[0]).toBe('Prioridad,Total,No vencidas,Vencidas')
+    expect(csv).toContain('Alta,2,1,1')
+    expect(csv).toContain('Baja,1,1,0')
   })
 
   it('"Carga por técnico" usa los datos del equipo', () => {

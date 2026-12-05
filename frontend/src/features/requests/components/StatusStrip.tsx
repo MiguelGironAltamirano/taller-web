@@ -5,12 +5,19 @@ import { OVERDUE_STATUS } from '../lib/filters'
 
 type Counts = { total: number; overdue: number; byState: Record<string, number> }
 /** `showOverdue`: el solicitante no ve vencimientos, así que no tiene la pestaña de vencidas. */
-type Props = { counts: Counts; value: string; showOverdue?: boolean; onChange: (status: string) => void }
+type Props = {
+  counts: Counts
+  /** Sin contadores del servidor se muestra «—», no un cero. */
+  unknown?: boolean
+  value: string
+  showOverdue?: boolean
+  onChange: (status: string) => void
+}
 
 type Item = { id: string; label: string; n: number; icon: IconName; danger?: boolean }
 
 /** Pestañas de estado con contador: resumen de la bandeja que también la filtra. */
-export function StatusStrip({ counts, value, showOverdue = true, onChange }: Props) {
+export function StatusStrip({ counts, unknown, value, showOverdue = true, onChange }: Props) {
   const items: Item[] = [
     { id: '', label: 'Todas', n: counts.total, icon: 'folder' },
     ...REQUEST_STATES.map((s: RequestState) => ({ id: s, label: s, n: counts.byState[s] ?? 0, icon: stateIcon(s) })),
@@ -51,7 +58,7 @@ export function StatusStrip({ counts, value, showOverdue = true, onChange }: Pro
                     : 'bg-surface2 text-muted',
               )}
             >
-              {it.n}
+              {unknown ? '—' : it.n}
             </span>
           </button>
         )

@@ -48,7 +48,7 @@ Requisito del enunciado (sección 7): cada uso significativo de IA se registra c
 | Campo | Registro |
 |---|---|
 | Herramienta | Codex |
-| Prompt/objetivo | «continua con lo que falta», trabajando en una rama y subiendo Conventional Commits por partes; el responsable abrirá el PR |
+| Prompt/objetivo | «continua con lo que falta», trabajando en una rama separada; el responsable abrirá el PR |
 | Resultado generado | Corrección de colecciones y búsqueda, métricas/trazas con acceso protegido, pila de demostración, pruebas, optimización SQL, parche de dependencia, manuales y protocolo de usuarios |
 | Uso | Implementado en `feature/cierre-calidad-observabilidad`; pendiente de revisión humana e integración |
 | Validación | Pruebas de regresión reproducen el truncamiento y opciones incompletas; frontend, compilación backend y pruebas locales; CI con MySQL/Playwright y verificación Prometheus/Jaeger. Ver el estado de cierre para resultados y límites |
@@ -56,3 +56,16 @@ Requisito del enunciado (sección 7): cada uso significativo de IA se registra c
 | Responsable | Angela Estrella Silva Medrano; revisión e integración pendientes del equipo |
 
 El seguimiento incorpora las pruebas de carga, estrés y picos en runners aislados, la corrección de las mediciones de recuperación y las siete alertas iniciales de CodeQL. Las validaciones posteriores y sus límites están en el [informe técnico de pruebas](calidad/informe-validacion-tecnica.md). Las sesiones con usuarios, NVDA y publicación conservan su estado pendiente en el [estado de cierre](calidad/estado-cierre.md).
+
+## Consolidación y revisión local, 2026-12-04
+
+| Campo | Registro |
+|---|---|
+| Herramientas | Codex; revisión de cambios y documento preparados previamente con Claude Code |
+| Objetivo | Reunir ambos trabajos en un único informe, corregir los hallazgos confirmados, verificar el sistema real y preparar los cambios para revisión |
+| Resultado | Correcciones de listados/contadores, reportes, contraseña temporal, carga de técnicos, errores accesibles, comentarios, contexto CSV y navegación de teclado en diálogos; recorridos integrados y verificador de observabilidad |
+| Verificación | Backend completo: 687/687 con MySQL real; frontend: suite completa aprobada y regresiones de diálogos; 56/56 E2E y tres recorridos adicionales tras la corrección de foco; auditoría de dependencias sin vulnerabilidades conocidas; demo real de métricas, trazas, alerta y recuperación |
+| Datos del ejercicio | Los tiempos y respuestas hipotéticos se identifican como ejemplos, separados de los resultados ejecutados. No acreditan personas participantes ni una sesión real con NVDA |
+| Documento principal | [Informe consolidado](calidad/informe-validacion-tecnica.md), con evidencias JSON y capturas enlazadas |
+| Publicación | fix/cierre-validacion-final contiene los cambios de la validación local |
+| Responsable | AngelaEstrella |

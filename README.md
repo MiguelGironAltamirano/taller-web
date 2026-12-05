@@ -12,7 +12,7 @@ Monorepo del proyecto del curso Taller de Construcción de Software Web (UNMSM).
 ## Documentación
 
 - [Estado del cierre técnico](docs/calidad/estado-cierre.md): cambios, verificaciones y pendientes reales de la entrega.
-- [Informe de validación técnica](docs/calidad/informe-validacion-tecnica.md): resultados reales de CI, seguridad y rendimiento, con sus límites.
+- [Informe consolidado de pruebas y cierre](docs/calidad/informe-validacion-tecnica.md): resultados vigentes de ambos trabajos, correcciones, evidencias y condiciones de publicación.
 - [Manual de usuario](docs/manual/manual-de-usuario.md) y [manual técnico general](docs/manual/manual-tecnico.md).
 - [Observabilidad](docs/manual/observabilidad.md): métricas, trazas y demostración reproducible.
 - [Pruebas con usuarios](docs/calidad/protocolo-pruebas-usuario.md): protocolo y registro pendientes de ejecución humana.

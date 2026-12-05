@@ -22,6 +22,28 @@ beforeEach(() => {
 })
 
 describe('ActionModal', () => {
+  it('explains a technician load failure and retries without treating it as an empty list', async () => {
+    let down = true
+    server.use(http.get('*/api/v1/users/technicians', () => down
+      ? HttpResponse.json({ detail: 'Servicio no disponible' }, { status: 503 })
+      : HttpResponse.json([{ id: 3, fullName: 'Técnico recuperado', activeRequests: 0 }]),
+    ))
+    const user = userEvent.setup()
+    render(
+      <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
+        <ToastProvider>
+          <ActionModal action="assign" target={{ code: 'SOL-2026-000001', area: getDb().areas[0]!.name, priority: 'Media', technician: null, createdAt: Date.now() }} onClose={() => {}} />
+        </ToastProvider>
+      </QueryClientProvider>,
+    )
+    expect(await screen.findByText('No pudimos cargar los técnicos del área')).toBeInTheDocument()
+    expect(screen.getByLabelText('Técnico del área')).toBeDisabled()
+    down = false
+    await user.click(screen.getByRole('button', { name: 'Reintentar' }))
+    expect(await screen.findByRole('option', { name: /Técnico recuperado/ })).toBeInTheDocument()
+    expect(screen.getByLabelText('Técnico del área')).toBeEnabled()
+  })
+
   it('keeps the reason typed before the catalogs finished loading', async () => {
     let release: () => void = () => {}
     const catalogsArrive = new Promise<void>((resolve) => (release = resolve))

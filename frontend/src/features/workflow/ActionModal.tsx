@@ -5,6 +5,7 @@ import { useForm, useWatch } from 'react-hook-form'
 import { ApiError, apiPost } from '../../shared/api/client'
 import { errorMessage } from '../../shared/api/errors'
 import { useCatalogs } from '../../shared/api/catalogs'
+import { QueryErrorState } from '../../shared/api/QueryErrorState'
 import { notificationsKey, requestsKey } from '../../shared/api/keys'
 import type { RequestStatus } from '../../shared/api/types'
 import type { Priority, WorkflowActionId } from '../../shared/domain'
@@ -30,7 +31,8 @@ export function ActionModal({ action, target, restoreTo, onClose }: Props) {
   const config = ACTION_CONFIG[action]
   const toast = useToast()
   const client = useQueryClient()
-  const { data: catalogs } = useCatalogs()
+  const catalogQuery = useCatalogs()
+  const catalogs = catalogQuery.data
   const areaId = catalogs?.areas.find((a) => a.name === target.area)?.id
   const technicians = useTechnicians(config.needTech ? areaId : undefined)
   const run = useWorkflowAction(target.code)
@@ -55,6 +57,9 @@ export function ActionModal({ action, target, restoreTo, onClose }: Props) {
   const chosenPriority = catalogs?.priorities.find((p) => String(p.id) === chosenId)
   const newDue = chosenPriority ? dateLong(target.createdAt + chosenPriority.slaHours * 3_600_000) : ''
   const techOptions = (technicians.data ?? []).filter((t) => t.fullName !== target.technician)
+  const needsCatalogs = config.needTech || config.needPrio
+  const catalogsUnavailable = needsCatalogs && (!catalogs || catalogQuery.isError)
+  const techniciansUnavailable = config.needTech && (!technicians.isSuccess || technicians.isFetching)
 
   /** «Deshacer» de la cancelación: la restaura al estado que tenía. Corre aunque el diálogo ya se haya cerrado. */
   const undoCancel = async (to: RequestStatus) => {
@@ -107,10 +112,14 @@ export function ActionModal({ action, target, restoreTo, onClose }: Props) {
   return (
     <Modal open onClose={onClose} title={config.title} subtitle={target.code} onSubmit={onSubmit}>
       {config.message && <div className="text-muted">{config.message}</div>}
+      {needsCatalogs && catalogQuery.isError && <QueryErrorState what="los catálogos" query={catalogQuery} compact />}
+      {config.needTech && technicians.isError && <QueryErrorState what="los técnicos del área" query={technicians} compact />}
+      {needsCatalogs && catalogQuery.isPending && <p role="status">Cargando catálogos…</p>}
+      {config.needTech && areaId !== undefined && technicians.isFetching && <p role="status">Cargando técnicos…</p>}
       {config.needTech && (
         <Field label="Técnico del área" error={errors.technicianId?.message}>
           {(a) => (
-            <Select {...a} invalid={!!errors.technicianId} {...register('technicianId')}>
+            <Select {...a} disabled={!!catalogsUnavailable || !!techniciansUnavailable} invalid={!!errors.technicianId} {...register('technicianId')}>
               <option value="">Selecciona un técnico</option>
               {techOptions.map((t) => (
                 <option key={t.id} value={t.id}>
@@ -125,7 +134,7 @@ export function ActionModal({ action, target, restoreTo, onClose }: Props) {
       {config.needPrio && (
         <Field label="Nueva prioridad" error={errors.priorityId?.message} hint={newDue && `Nuevo vencimiento: ${newDue}`}>
           {(a) => (
-            <Select {...a} invalid={!!errors.priorityId} {...register('priorityId')}>
+            <Select {...a} disabled={!!catalogsUnavailable} invalid={!!errors.priorityId} {...register('priorityId')}>
               {(catalogs?.priorities ?? []).map((p) => (
                 <option key={p.id} value={p.id}>
                   {p.name} · {p.slaHours} h
@@ -144,7 +153,7 @@ export function ActionModal({ action, target, restoreTo, onClose }: Props) {
       <ModalActions>
         {/* «Cancelar» junto a «Cancelar solicitud» confundiría: aquí el botón para salir dice «Volver». */}
         <Button onClick={onClose}>{action === 'cancel' ? 'Volver' : 'Cancelar'}</Button>
-        <Button type="submit" variant={config.danger ? 'danger' : 'primary'} loading={isSubmitting}>
+        <Button type="submit" variant={config.danger ? 'danger' : 'primary'} loading={isSubmitting} disabled={!!catalogsUnavailable || !!techniciansUnavailable}>
           {config.cta}
         </Button>
       </ModalActions>

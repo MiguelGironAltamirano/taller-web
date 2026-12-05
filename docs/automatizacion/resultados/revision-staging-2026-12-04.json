@@ -1,0 +1,44 @@
+{
+  "checkedAt": "2026-12-05T03:25:51.000933+00:00",
+  "scope": "read-only public deployment checks; no authenticated writes",
+  "results": [
+    {
+      "url": "https://frontend-production-5ede5076.up.railway.app/api/v1/system/info",
+      "status": 200,
+      "contentType": "application/json",
+      "body": {
+        "name": "servicios",
+        "version": "0.0.1-SNAPSHOT",
+        "commit": "ac615c022466b0bc5912d4de7dec6fd2f4dba1cd"
+      }
+    },
+    {
+      "url": "https://frontend-production-5ede5076.up.railway.app/healthz",
+      "status": 200,
+      "contentType": "application/vnd.spring-boot.actuator.v3+json",
+      "body": {
+        "groups": [
+          "liveness",
+          "readiness"
+        ],
+        "status": "UP"
+      }
+    },
+    {
+      "url": "https://frontend-production-5ede5076.up.railway.app/",
+      "status": 200,
+      "contentType": "text/html",
+      "scriptAssets": [
+        "/theme-init.js",
+        "/assets/index-DerQgjU0.js"
+      ]
+    },
+    {
+      "url": "https://frontend-production-5ede5076.up.railway.app/login",
+      "status": 200,
+      "contentType": "text/html",
+      "spaRootPresent": true,
+      "checkedAt": "2026-12-05T03:27:22.487163+00:00"
+    }
+  ]
+}
