@@ -146,4 +146,15 @@ El detalle del backend todavía no incluye comentarios, evidencias, solución ni
 
 - **Los datos de los mocks no son los de la semilla real:** los mocks usan los datos del diseño (3 áreas, 8 categorías, 6 facultades) y la semilla del backend define 4 áreas, 7 categorías y 8 ubicaciones. Con el backend real la interfaz funciona igual, pero las listas son las de la semilla.
 - **Campos que el backend ya devuelve además del contrato v1:** `description`, `requesterName`, `areaName`, `technicianName`, `facultyName`, `pavilionName` y `roomName` en cada solicitud (ver `docs/api/ui-extensions.md`).
-- **Pruebas de aceptación (Lita) y revisión de otro integrante:** pendientes (semanas 13–14). Los filtros avanzados y los manuales están en `feature/requests-filtros-avanzados`, aún sin PR; ningún PR de este módulo recibió revisión hasta ahora.
+- **Pruebas de aceptación (Lita) y revisión de otro integrante:** pendientes (semanas 13–14). Los filtros avanzados (PR #17) y los manuales ya están en `dev`; las PR #7, #8 y #17 se fusionaron sin ninguna revisión registrada en GitHub.
+
+## 11. Automatización y control (diciembre de 2026)
+
+Tareas del plan de automatización y control (`plan-automatizacion-control.md`) a cargo de Sevan. Evidencia en [`docs/automatizacion/evidencias.md`](../docs/automatizacion/evidencias.md).
+
+- [x] 2.1 Commit desplegado en `GET /api/v1/system/info` (PR #64)
+- [x] 2.2 Verificación post-despliegue de que la API sirve el commit desplegado (PR #69)
+- [x] Simulacro 2: el build falla (PR #80). La versión anterior sigue activa y no hay caída
+- [x] Simulacro 3: la versión nueva no arranca (PR #80). Con el volumen del `backend`, Railway detiene la versión anterior y hay unos 10 min de caída
+- [x] Simulacro 6: rollback (PR #83). 22 s hasta que la API vuelve al commit anterior
+- [ ] Cerrar sin fusionar la PR #85 (borrador del simulacro del test de frontend que falla), si ya se mostró que el CI bloquea el merge
