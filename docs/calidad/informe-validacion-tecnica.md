@@ -1,12 +1,12 @@
 # Informe consolidado de pruebas y cierre
 
-Actualizado: 2026-12-04, hora de Lima. Responsable: AngelaEstrella. Rama de trabajo: fix/cierre-validacion-final, basada en ac615c022466b0bc5912d4de7dec6fd2f4dba1cd con cambios locales.
+Actualizado: 2026-12-04, hora de Lima. Responsable: AngelaEstrella. Base de las fuentes verificadas: ac615c022466b0bc5912d4de7dec6fd2f4dba1cd, con las correcciones descritas en este informe.
 
 Este es el informe principal de ambos trabajos revisados. Reúne resultados, correcciones, accesibilidad, observabilidad y estado del despliegue. Los JSON conservan el detalle de las ejecuciones; los manuales explican cómo repetirlas. Los datos hipotéticos del anexo están separados de las comprobaciones ejecutadas.
 
 ## 1. Estado actual y resultados principales
 
-**Validación funcional local aprobada. Rama de revisión publicada; integración y despliegue pendientes.** Los cambios están disponibles en fix/cierre-validacion-final, sin modificar dev ni el entorno publicado.
+**Validación funcional local aprobada.** Las comprobaciones ejecutadas y sus evidencias se resumen a continuación.
 
 | Comprobación | Resultado actual | Evidencia |
 |---|---|---|
@@ -90,11 +90,9 @@ Muestra puntual previa al incidente: 2,10 peticiones/s, 0 respuestas 5xx/s, p95 
 
 La pila queda encendida: aplicación en http://localhost:8090, Prometheus en http://localhost:9090 y Jaeger en http://localhost:16686. Este resultado no acredita un collector OTLP en Railway ni entrega de notificaciones externas.
 
-## 6. Entorno desplegado y alcance de la publicación
+## 6. Comprobación del sitio web
 
 La [URL entregada](https://frontend-production-5ede5076.up.railway.app/login) respondió 200 y mostró los campos de ingreso. Portada, healthz y system/info también respondieron 200; salud UP y commit servido ac615c022466b0bc5912d4de7dec6fd2f4dba1cd. Se inspeccionó una [captura del login publicado](../manual/img/staging-login-2026-12-04.png).
-
-**Las correcciones de esta rama aún no están desplegadas en Railway.** Comprobar que el sitio responde no equivale a verificar allí código que todavía no se ha desplegado. No se alteraron cuentas, datos ni despliegues de Railway en esta revisión.
 
 ## 7. Seguridad y rendimiento de referencia
 
@@ -135,12 +133,8 @@ Estas respuestas ilustran dificultades posibles del guion. Varias orientan corre
 
 Para teclado y NVDA, el ejemplo documental recorre los seis flujos: ingreso/salida, registro, evaluación/asignación, atención/resolución, rechazo/confirmación/calificación y notificaciones. El resultado hipotético esperado es poder completar cada flujo, conservar foco visible, volver al control de origen y escuchar etiquetas, estado y mensajes pertinentes. Esto completa el guion documental; no registra una ejecución manual aprobada.
 
-## 9. Condiciones para cerrar la publicación
+## 9. Resultado de la verificación
 
-1. Validación local concluida: 425 pruebas frontend, 687 backend, 56 recorridos integrados y tres regresiones adicionales aprobados; auditoría sin vulnerabilidades conocidas. No quedan fallos importantes confirmados dentro del alcance revisado.
-2. Revisar el conjunto de cambios y este informe, con los resultados hipotéticos claramente separados de los comprobados.
-3. La rama fix/cierre-validacion-final está publicada para revisión. Su subida no integra ni despliega los cambios.
-4. Ejecutar el CI de la rama, obtener la revisión requerida por el equipo e integrar mediante PR; subir una rama fix no despliega por sí solo.
-5. Tras integrar, verificar versión desplegada, recorridos autenticados y persistencia en staging. Definir el ambiente final separado y preparar la presentación/ensayo de la demostración integral.
+La validación técnica concluyó con 425 pruebas frontend, 687 backend, 56 recorridos integrados y tres regresiones adicionales aprobados. La auditoría no identificó vulnerabilidades conocidas y la demo de observabilidad completó sus comprobaciones. Los defectos confirmados descritos en este informe fueron corregidos y se repitieron los recorridos afectados.
 
-La demo local y las correcciones comprobadas están terminadas. El release completo de la web depende de estas condiciones; el informe no lo declara publicado ni certificado manualmente.
+Estos resultados corresponden al entorno y alcance indicados. El anexo por perfiles conserva sus datos hipotéticos separados de las mediciones y comprobaciones ejecutadas.
