@@ -219,3 +219,46 @@ Plan step "merge a harmless visible change" was replaced by a marker: the drill 
 The rollback restores the code **and the environment variables** of the target deployment: the API served `8da684c` right after it, while the service's `APP_COMMIT` variable still held `drill6-new-version`. The variable was set back to `8da684c` by hand afterwards (without redeploying). Until it is corrected, a manual redeploy would report the wrong commit; a normal CI deploy overwrites `APP_COMMIT` anyway.
 
 The deployments of drill 3 and earlier appear as `REMOVED` in the list, but the Railway API reported `canRollback=true` for them. This drill rolled back to the previous deployment only; rolling back to an older removed one was not tried.
+
+---
+
+## Staging verification of the integrated version (`d7d7621`)
+
+**Author:** David Sevan · 2026-12-05 (UTC; 2026-12-04 evening in Lima) · staging, `https://frontend-production-5ede5076.up.railway.app`
+
+Check of the version served after PR #86 was merged into `dev`. Railway was read through its API with a workspace token (read-only queries, plus one `deploymentRestart` mutation for the persistence check). The two requests created for the check carry the text `[VERIF 2026-12-05]`.
+
+### Version and availability
+
+| Check | Result |
+|---|---|
+| `GET /api/v1/system/info` | `commit: d7d7621a460b8077bba6c7c78c59f55bde78e51d`, the merge commit of PR #86 |
+| Deployments | `backend` `1b75cc2a` and `frontend` `6bc24574` are `SUCCESS` (2026-12-04 23:24 and 23:26 UTC) |
+| `/`, `/healthz`, `/v3/api-docs`, `/swagger-ui/index.html` | `200` |
+| `GET /api/v1/requests` without a token | `401` |
+| `/actuator/health`, `/actuator/prometheus` from outside | serve the SPA HTML, no metrics exposed |
+| Uptime Kuma | Web, API and Salud `UP`, 100 % over 24 h |
+| Open code scanning and Dependabot alerts on `dev` | 0 and 0 |
+
+### Journeys with the demo accounts (26 of 26 checks passed)
+
+- Session: login, `POST /auth/refresh` with the cookie (`200`), without `X-Requested-With` (`403`), logout (`204`), refresh after logout (`401`).
+- `SOL-2026-000069`: requester registers, uploads a PNG evidence, supervisor evaluates and assigns, technician starts, comments and resolves, requester confirms (`CERRADA`, `CONFIRMADA`) and rates 5. Another requester gets `404` when downloading the evidence.
+- `SOL-2026-000070`: same path up to `RESUELTA`, then the requester rejects the solution and the request goes back to `EN_ATENCION`.
+- Filter plus text search, counters, notifications of the three roles, supervisor dashboard, and the admin pages (`200` for the administrator, `403` for a requester).
+
+### Controlled restart (persistence)
+
+| Event | Time (UTC) | Source |
+|---|---|---|
+| `deploymentRestart` of the active backend deployment `1b75cc2a` | 00:32:59 | Railway API |
+| `/healthz` answers `503` | +0 s | curl, every 2 s |
+| `/healthz` answers `200` again | +11 s | curl |
+
+After the restart the request is still `CERRADA` with its rating and comment, and the downloaded evidence is byte-identical to the uploaded file, so the data and the volume survive. The outage was shorter than Kuma's 60 s interval, so it raised no alert.
+
+### Findings
+
+1. **A warning every minute in the backend log.** `Failed to publish metrics to OTLP receiver (url=http://localhost:4318/v1/metrics)`: 64 lines in about one hour, because metrics are exported to a collector that does not exist on Railway. Harmless, but it adds noise.
+2. **Logs are not structured on Railway.** 0 of 176 lines are JSON: `LOGGING_STRUCTURED_FORMAT_CONSOLE=logstash` is not set on the `backend` service (see section 2.4; PR #84 only documents it).
+3. **Not covered:** the automatic closure after 72 h, and the administration screens beyond their read endpoints.
