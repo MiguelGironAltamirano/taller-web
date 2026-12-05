@@ -51,6 +51,11 @@ test.describe('Technician', () => {
     const code = await createRequest(requester, { description: `Se desprendió la tapa del tablero eléctrico (${uniqueTag()}).` })
     await advance({ requester, supervisor, technician }, code, 'ASIGNADA')
 
+    // Keep a second unread item of this run for the bulk action. Demo notifications may already
+    // have been read by an earlier execution against the same stack.
+    const anotherCode = await createRequest(requester, { description: `El tomacorriente del pasadizo no funciona (${uniqueTag()}).` })
+    await advance({ requester, supervisor, technician }, anotherCode, 'ASIGNADA')
+
     // The assigned technician gets only the assignment notification, not the generic status change one.
     const assigned = new RegExp(`^Se te asignó la solicitud ${code}\\.`)
 
