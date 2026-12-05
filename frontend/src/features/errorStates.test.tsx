@@ -1,4 +1,5 @@
 import { screen } from '@testing-library/react'
+import userEvent from '@testing-library/user-event'
 import { http, HttpResponse } from 'msw'
 import { beforeEach, describe, expect, it } from 'vitest'
 import { getDb } from '../mocks/db'
@@ -76,6 +77,22 @@ describe('Estados de error de las pantallas', () => {
     expect(await screen.findByRole('alert', {}, { timeout: 8000 })).toHaveTextContent('No pudimos cargar los indicadores')
     expect(screen.queryByRole('status', { name: 'Cargando indicadores' })).not.toBeInTheDocument()
   }, 15_000)
+
+  it('the request list shows no zero totals when loading fails, and retry restores them', async () => {
+    signedIn(REQUESTER)
+    let down = true
+    server.use(
+      http.get('*/api/v1/requests', () => (down ? unavailable() : undefined)),
+      http.get('*/api/v1/requests/counts', () => (down ? unavailable() : undefined)),
+    )
+    renderApp('/solicitudes')
+
+    expect(await screen.findByText('No pudimos cargar las solicitudes', {}, { timeout: 8000 })).toBeInTheDocument()
+    expect(screen.queryByText(/0 de 0 solicitudes/)).not.toBeInTheDocument()
+    down = false
+    await userEvent.click(screen.getByRole('button', { name: 'Reintentar' }))
+    expect(await screen.findByText(/^[1-9][0-9]* de [1-9][0-9]* solicitudes$/, {}, { timeout: 8000 })).toBeInTheDocument()
+  }, 20_000)
 
   it('without connection the message says so', async () => {
     signedIn(ADMIN)
