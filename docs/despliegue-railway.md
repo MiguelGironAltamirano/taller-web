@@ -56,6 +56,7 @@ Solo `frontend` tiene dominio público. La SPA llama `/api/` en el mismo origen;
    | `APP_EVIDENCES_STORAGE_PATH` | `/app/evidences` |
    | `APP_AUTH_REFRESH_COOKIE_SECURE` | `true` |
    | `APP_CORS_ALLOWED_ORIGINS` | vacío |
+   | `LOGGING_STRUCTURED_FORMAT_CONSOLE` | `logstash`: una línea JSON por evento en los logs. Railway no lee `docker-compose.yml`, así que se configura aquí |
    | `APP_AUTH_WEBAUTHN_RP_ID` | dominio público del `frontend`, sin `https://` ni puerto (en staging, `frontend-production-5ede5076.up.railway.app`) |
    | `APP_AUTH_WEBAUTHN_ALLOWED_ORIGINS` | el mismo dominio con `https://`. Una passkey solo funciona en el dominio donde se creó: si cambia, actualizar ambas variables |
    | `APP_BOOTSTRAP_ADMIN_EMAIL` | vacío en demo; en producción sin seeds, el correo `@unmsm.edu.pe` del primer administrador (se crea solo si no existe ninguno) |
